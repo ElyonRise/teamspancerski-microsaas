@@ -1,13 +1,16 @@
-:root{--r:#e11d2e;--g:#22c55e;--c:#141414;--l:#2a2a2a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#0f2a16 0,#0b0b0b 55%) fixed;color:#fff;font:16px/1.5 system-ui,sans-serif}
-a{color:inherit}main{max-width:1000px;margin:auto;padding:14px}
-.h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--l);flex-wrap:wrap;gap:8px}.h nav a{margin-left:14px;text-decoration:none;opacity:.85;font-size:14px}
-.hero{padding:30px 0}.hero h1{font-size:clamp(26px,6vw,44px);line-height:1.1;margin:0 0 10px}.hero span{color:var(--g)}
-input,select,textarea,button,.b{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #333;background:#1b1b1b;color:#fff;font:inherit}
-button,.b{background:var(--r);border:0;font-weight:700;cursor:pointer;display:block;text-align:center;text-decoration:none}.s{background:#262626}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap');
+:root{--ink:#0C1609;--sf:#141F10;--sf2:#1B2817;--bd:#33422C;--tx:#E4ECDC;--mu:#8FA083;--ac:#39FF6A;--pu:#B6A6FF;--dg:#FF6B6B}
+*{box-sizing:border-box}body{margin:0;color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;background:radial-gradient(circle at 12% -10%,rgba(57,255,106,.10),transparent 45%),var(--ink) fixed}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}a{color:inherit}main{max-width:1000px;margin:auto;padding:14px}
+.h{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid var(--bd);flex-wrap:wrap;gap:8px}.h nav a{margin-left:14px;text-decoration:none;color:var(--mu);font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}.h nav a:hover{color:var(--ac)}
+.hero{padding:30px 0}.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:0 0 10px}.hero span{color:var(--ac)}
+input,select,textarea,button,.b{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font:inherit}
+button,.b{background:var(--ac);color:var(--ink);border:0;font-weight:800;cursor:pointer;display:block;text-align:center;text-decoration:none}.s{background:var(--sf2);color:var(--tx);border:1px solid var(--bd)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card,.r{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px;margin:10px 0}.card{margin:0;overflow:hidden;padding:0}.card>div{padding:12px}.card img{width:100%;display:block}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chips button{width:auto;padding:8px 14px;background:#1b1b1b;border:1px solid #333}.chips .on{background:var(--r);border-color:var(--r)}
-.p{color:var(--g);font-weight:800;font-size:20px}small,.n{opacity:.7;font-size:13px}.r a.b{width:auto;display:inline-block;padding:8px 14px}
-label.c{display:flex;gap:8px;align-items:center;font-size:12px;opacity:.75}label.c input{width:auto}
-.tg{display:inline-block;background:#1f1f1f;border:1px solid #333;border-radius:99px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+.card,.r{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0}.card{margin:0;overflow:hidden;padding:0}.card>div{padding:12px}.card img{width:100%;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chips button{width:auto;padding:8px 14px;background:var(--sf2);color:var(--tx);border:1px solid var(--bd)}.chips .on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
+.p{color:var(--ac);font:700 22px 'Space Grotesk',sans-serif}small,.n{color:var(--mu);font-size:13px}.r a.b{width:auto;display:inline-block;padding:8px 14px}
+label.c{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu)}label.c input{width:auto}
+.tg{display:inline-block;background:var(--sf2);border:1px solid var(--bd);color:var(--pu);border-radius:99px;padding:2px 10px;font:500 11px 'JetBrains Mono',monospace;margin:2px 4px 2px 0;text-transform:uppercase}
+.ft{text-align:center;padding:26px 10px;border-top:1px solid var(--bd);margin-top:30px;font:500 12px 'JetBrains Mono',monospace}.ft a{color:var(--mu);text-decoration:none}.ft a:hover{color:var(--ac)}
+.ok{border-color:var(--ac)}

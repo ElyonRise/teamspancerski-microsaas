@@ -7,4 +7,5 @@ function capa(p){return p.img||'img/capa-'+(C[p.categoria]?p.categoria:'qualidad
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','ref'].forEach(function(k){try{if(q.get(k))localStorage.setItem(k,q.get(k));if(localStorage.getItem(k))o[k]=localStorage.getItem(k)}catch(e){}});return o}
 function funil(t,id){var o=utm();o.tipo=t;o.id=id||'';o.t=Date.now();DB('funil').push(o)}
 function login(){return firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+document.addEventListener('DOMContentLoaded',function(){var f=document.createElement('footer');f.className='ft';f.innerHTML='<a href="admin.html">Acesso do treinador</a> &nbsp;·&nbsp; © Team Spancerski';document.body.appendChild(f)});
 function zap(m){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(m)}

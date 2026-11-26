@@ -18,7 +18,8 @@ export default {
     for (const id in prods) {
       const g = prods[id].gatilho;
       if (!g || !raw.includes(g)) continue;
-      await put('acessos/' + K + '/' + id, ok);
+      const ids = [id].concat(String(prods[id].inclui || '').split(',').map(s => s.trim()).filter(Boolean));
+      for (const x of ids) await put('acessos/' + K + '/' + x, ok);
       await put('vendas/' + oid + '_' + id + '_' + (ok ? 'ok' : 'no'), { email, produto: id, preco: prods[id].preco || 0, status: ok ? 'ok' : 'no', t: Date.now() });
     }
     return new Response('ok');
