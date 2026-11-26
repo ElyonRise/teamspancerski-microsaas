@@ -1,0 +1,1 @@
+var firebaseConfig={apiKey:'AIzaSyDWVz8BsekZJ4xXKeVG5ka9-jvGal5iTxI',authDomain:'teamspancerski-microsaas.firebaseapp.com',databaseURL:'https://teamspancerski-microsaas-default-rtdb.firebaseio.com',projectId:'teamspancerski-microsaas',appId:'1:177536970887:web:778210ad8ecd8b16918822'};firebase.initializeApp(firebaseConfig);var ZAP='5549991901800';

@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Team Spancerski</title><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="img/icon-192.png"><link rel="stylesheet" href="style.css"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js"></script></head><body><header class="h"><a href="index.html"><img src="img/logo.svg" height="34" alt="Team Spancerski"></a><nav><a href="index.html#programas">Programas</a><a href="index.html#quiz">Descubra seu programa</a><a href="cliente.html">Área do aluno</a></nav></header><main><button id="lg">Entrar com Google (admin)</button>
+<div id="app" style="display:none"><h1>Painel</h1><p id="met" class="n">Carregando indicadores…</p>
+<div class="r"><h2>Programas</h2><select id="ps"></select><button id="seed" class="s">Importar catálogo-modelo (27 rascunhos)</button>
+<input id="pid" placeholder="id curto (ex: treino-20)"><input id="pt" placeholder="Título comercial">
+<select id="pc"><option value="estetica">Estética e transformação</option><option value="emagrecimento">Emagrecimento</option><option value="casa">Treino em casa</option><option value="academia">Academia</option><option value="mulheres">Mulheres e fases da vida</option><option value="qualidade">Qualidade de vida</option></select>
+<input id="pp" placeholder="Preço (ex: 49,90)"><select id="pn"><option>iniciante</option><option>intermediario</option><option>avancado</option></select><select id="pm"><option>casa</option><option>academia</option><option>ambos</option></select>
+<input id="pd" placeholder="Duração (ex: 4 semanas)"><input id="po" placeholder="Objetivos separados por vírgula: emagrecer,forca,hipertrofia,mobilidade">
+<textarea id="pdesc" rows="5" placeholder="Descrição, para quem é, o que inclui"></textarea><input id="pl" placeholder="Link de checkout (Kiwify/Hotmart)"><input id="pg" placeholder="Gatilho: ID ou nome do produto na plataforma de pagamento"><input id="pi" placeholder="URL da imagem (opcional)">
+<label class="c"><input type="checkbox" id="pa"> Ativo (visível na vitrine)</label>
+<textarea id="pit" rows="7" placeholder="Um exercício por linha:&#10;Agachamento | 3 | 12 | 45s | https://youtu.be/XXXXXXXXXXX"></textarea><button id="sv">Salvar programa e treino</button></div>
+<div class="r"><h2>Liberar acesso manual (Pix)</h2><input id="ae" type="email" placeholder="E-mail do cliente"><input id="ap" placeholder="id do programa"><button id="ab">Liberar</button></div>
+<div class="r"><h2>Leads</h2><input id="q" placeholder="Buscar"><button id="csv" class="s">Exportar CSV</button><details><summary>Importar em massa (nome;whatsapp;email)</summary><textarea id="imp" rows="5"></textarea><input type="file" id="f" accept=".csv,.txt"><button id="go">Importar</button></details><div id="l"></div></div></div></main>
+<script>
+var SEED=`corpo-sem-flacidez|Projeto Corpo Sem Flacidez|estetica|forca|ambos|iniciante
+gluteos|Projeto Glúteos|estetica|forca,hipertrofia|ambos|intermediario
+abdomen-forte|Abdômen Forte|estetica|forca|casa|iniciante
+pernas-firmes|Pernas Firmes|estetica|forca|ambos|intermediario
+bracos-definidos|Braços Definidos|estetica|hipertrofia|academia|intermediario
+costas-fortes|Costas Fortes|estetica|forca|academia|intermediario
+emagrecimento-30|Emagrecimento 30 Dias|emagrecimento|emagrecer|ambos|iniciante
+emagrecimento-60|Emagrecimento 60 Dias|emagrecimento|emagrecer|ambos|intermediario
+queima-em-casa|Queima de Calorias em Casa|emagrecimento|emagrecer|casa|iniciante
+reducao-medidas|Fortalecimento para Redução de Medidas|emagrecimento|emagrecer,forca|ambos|iniciante
+treino-casa|Treino em Casa Sem Equipamentos|casa|forca,emagrecer|casa|iniciante
+treino-15|Treino de 15 Minutos|casa|forca,emagrecer|casa|iniciante
+treino-20|Treino de 20 Minutos|casa|forca,emagrecer|casa|iniciante
+treino-30|Treino de 30 Minutos|casa|forca,emagrecer|casa|intermediario
+elasticos|Treino com Elásticos|casa|forca|casa|iniciante
+halteres-casa|Treino com Halteres em Casa|casa|forca,hipertrofia|casa|intermediario
+hipertrofia-fem|Hipertrofia Feminina|academia|hipertrofia|academia|intermediario
+hipertrofia-masc|Hipertrofia Masculina|academia|hipertrofia|academia|intermediario
+treino-abc|Treino ABC|academia|hipertrofia|academia|intermediario
+treino-abcde|Treino ABCDE|academia|hipertrofia|academia|avancado
+massa-iniciantes|Ganho de Massa para Iniciantes|academia|hipertrofia|academia|iniciante
+menopausa-ativa|Menopausa Ativa|mulheres|forca,mobilidade|ambos|iniciante
+fortalecimento-40|Fortalecimento Feminino 40+|mulheres|forca|ambos|iniciante
+baixo-impacto-mulheres|Treino de Baixo Impacto para Mulheres|mulheres|forca,mobilidade|casa|iniciante
+mobilidade-flex|Mobilidade e Flexibilidade|qualidade|mobilidade|ambos|iniciante
+postura|Fortalecimento e Postura|qualidade|forca,mobilidade|ambos|iniciante
+sedentarios|Fortalecimento para Sedentários|qualidade|forca|ambos|iniciante`,LD=[],PR={};
+function g(i){return $(i).value.trim()}
+$('lg').onclick=login;
+firebase.auth().onAuthStateChanged(function(u){if(!u)return;$('lg').style.display='none';$('app').style.display='block';
+DB('leads').on('value',function(s){var o=s.val()||{};LD=Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return b.criado-a.criado});dl()},function(){alert('Sem permissão: entre com o Gmail admin')});
+DB('produtos').on('value',function(s){PR=s.val()||{};$('ps').innerHTML='<option value="">— novo programa / escolher para editar —</option>'+Object.keys(PR).map(function(k){return '<option value="'+esc(k)+'">'+esc(PR[k].titulo)+(PR[k].ativo?'':' (rascunho)')+'</option>'}).join('');met()})});
+$('ps').onchange=function(){var k=$('ps').value,p=PR[k];if(!p)return;$('pid').value=k;$('pt').value=p.titulo||'';$('pc').value=p.categoria||'estetica';$('pp').value=String(p.preco||'').replace('.',',');$('pn').value=p.nivel||'iniciante';$('pm').value=p.modalidade||'casa';$('pd').value=p.duracao||'';$('po').value=p.objetivo||'';$('pdesc').value=p.desc||'';$('pl').value=p.link||'';$('pg').value=p.gatilho||'';$('pi').value=p.img||'';$('pa').checked=!!p.ativo;
+DB('conteudo/'+k).once('value').then(function(s){var c=s.val();$('pit').value=c&&c.itens?c.itens.map(function(i){return [i.nome,i.series,i.reps,i.descanso,i.yt].join(' | ')}).join('\n'):''},function(){})};
+$('sv').onclick=function(){var id=g('pid').toLowerCase().replace(/[^a-z0-9-]/g,'');if(!id)return alert('Informe o id (letras, números e hífen)');
+var it=g('pit').split(/\r?\n/).filter(Boolean).map(function(l){var p=l.split('|').map(function(x){return x.trim()});return {nome:p[0],series:p[1]||'',reps:p[2]||'',descanso:p[3]||'',yt:p[4]||''}}),t=g('pt');
+Promise.all([DB('produtos/'+id).set({titulo:t,categoria:g('pc'),preco:parseFloat(g('pp').replace(',','.'))||0,nivel:g('pn'),modalidade:g('pm'),duracao:g('pd'),objetivo:g('po'),desc:g('pdesc'),link:g('pl'),gatilho:g('pg'),img:g('pi'),ativo:$('pa').checked}),DB('conteudo/'+id).set({titulo:t,itens:it})]).then(function(){alert('Salvo')},function(e){alert('Erro: '+e.message)})};
+$('seed').onclick=function(){var u={};SEED.split('\n').forEach(function(l){var p=l.split('|');if(PR[p[0]])return;u[p[0]]={titulo:p[1],categoria:p[2],objetivo:p[3],modalidade:p[4],nivel:p[5],preco:0,ativo:false,desc:'',link:'',gatilho:''}});DB('produtos').update(u).then(function(){alert('Catálogo-modelo importado como rascunho')},function(e){alert(e.message)})};
+$('ab').onclick=function(){DB('acessos/'+g('ae').toLowerCase().replace(/\./g,',')+'/'+g('ap')).set(true).then(function(){alert('Liberado')},function(e){alert('Erro: '+e.message)})};
+function met(){DB('vendas').once('value').then(function(v){var rec=0,n=0;Object.values(v.val()||{}).forEach(function(x){if(x.status=='ok'){rec+=x.preco||0;n++}else if(x.status=='no'){rec-=x.preco||0;n--}});
+DB('funil').limitToLast(1000).once('value').then(function(f){var c={view:0,checkout:0,quiz:0};Object.values(f.val()||{}).forEach(function(x){c[x.tipo]=(c[x.tipo]||0)+1});
+$('met').textContent='Leads: '+LD.length+' · Programas ativos: '+Object.keys(PR).filter(function(k){return PR[k].ativo}).length+' · Vendas líquidas: '+n+' · Faturamento estimado: '+R(rec)+' (preço cadastrado, sem descontos) · Visitas a programas: '+c.view+' · Cliques em comprar: '+c.checkout+' · Quizzes: '+c.quiz+' (últimos 1000 eventos)'})},function(){})}
+function dl(){var f=g('q').toLowerCase(),seen={};var r=LD.filter(function(x){if(seen[x.whats])return 0;seen[x.whats]=1;return (x.nome+x.whats+(x.email||'')).toLowerCase().indexOf(f)>=0});
+$('l').innerHTML='<p class="n">'+r.length+' contatos</p>'+r.slice(0,200).map(function(x){return '<div class="r"><b>'+esc(x.nome)+'</b><br><small>'+esc(x.whats)+' · '+esc(x.email||'')+' · '+esc(x.origem||'')+'</small><br><a class="b" target="_blank" href="https://wa.me/'+esc(x.whats)+'?text='+encodeURIComponent('Oi '+String(x.nome||'').split(' ')[0]+'!')+'">WhatsApp</a></div>'}).join('')}
+$('q').oninput=dl;
+$('csv').onclick=function(){var s='nome,email,whatsapp\n'+LD.filter(function(x){return x.email}).map(function(x){return [x.nome,x.email,x.whats].map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='leads.csv';a.click()};
+$('go').onclick=function(){var seen={},u={},n=0;LD.forEach(function(x){seen[x.whats]=1});
+$('imp').value.split(/\r?\n/).forEach(function(ln){var p=ln.split(/[;,\t]/),w=(p[1]||'').replace(/\D/g,'');if(w.length<10)return;if(w.length<12)w='55'+w;if(seen[w])return;seen[w]=1;u[DB('leads').push().key]={nome:(p[0]||'').trim(),whats:w,email:(p[2]||'').trim(),origem:'importado',criado:Date.now()};n++});
+if(!n)return alert('Nada novo para importar');DB('leads').update(u).then(function(){alert(n+' contatos importados');$('imp').value=''})};
+$('f').onchange=function(){var fr=new FileReader();fr.onload=function(){$('imp').value=fr.result};fr.readAsText($('f').files[0])};
+</script></body></html>

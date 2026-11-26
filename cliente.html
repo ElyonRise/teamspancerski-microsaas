@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Área do aluno — Team Spancerski</title><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="img/icon-192.png"><link rel="stylesheet" href="style.css"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js"></script></head><body><header class="h"><a href="index.html"><img src="img/logo.svg" height="34" alt="Team Spancerski"></a><nav><a href="index.html#programas">Programas</a><a href="index.html#quiz">Descubra seu programa</a><a href="cliente.html">Área do aluno</a></nav></header><main><h1>Área do aluno</h1>
+<div id="lg"><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Senha (mínimo 6)"><button id="bl">Entrar</button><button id="bc" class="s">Criar conta</button><button id="bg" class="s">Entrar com Google</button><button id="br" class="s">Esqueci a senha</button></div>
+<p id="ms"></p><div id="ls"></div><div id="ct"></div><button id="bo" class="s" style="display:none">Sair</button></main>
+<script>
+var A=firebase.auth();
+function er(e){$('ms').textContent='Erro: '+(e.code||e.message)}
+$('bg').onclick=function(){login().catch(er)};
+$('bl').onclick=function(){A.signInWithEmailAndPassword($('em').value,$('pw').value).catch(er)};
+$('bc').onclick=function(){A.createUserWithEmailAndPassword($('em').value,$('pw').value).then(function(c){c.user.sendEmailVerification();A.signOut();$('ms').textContent='Conta criada. Confirme o e-mail enviado e depois entre.'}).catch(er)};
+$('br').onclick=function(){if(!$('em').value){$('ms').textContent='Digite seu e-mail e clique de novo.';return}A.sendPasswordResetEmail($('em').value).then(function(){$('ms').textContent='Enviamos o link de redefinição.'}).catch(er)};
+$('bo').onclick=function(){A.signOut();$('ct').innerHTML=''};
+A.onAuthStateChanged(function(u){$('lg').style.display=u?'none':'block';$('bo').style.display=u?'block':'none';if(!u){$('ls').innerHTML='';return}
+if(!u.emailVerified){A.signOut();$('ms').textContent='Confirme seu e-mail (caixa de entrada ou spam) e entre novamente.';return}
+$('ms').textContent='Olá, '+u.email;var K=u.email.toLowerCase().replace(/\./g,',');
+DB('acessos/'+K).once('value').then(function(a){var ac=a.val()||{};return DB('produtos').once('value').then(function(p){var o=p.val()||{};
+$('ls').innerHTML=Object.keys(o).filter(function(k){return o[k].ativo||ac[k]===true}).map(function(k){var x=o[k];return '<div class="r"><b>'+esc(x.titulo)+'</b>'+(ac[k]===true?'<button onclick="abrir(\''+esc(k)+'\')">Abrir treino</button>':'<a class="b" href="produto.html?id='+encodeURIComponent(k)+'">Ver programa</a>')+'</div>'}).join('')})}).catch(er)});
+function abrir(id){DB('conteudo/'+id).once('value').then(function(s){var c=s.val();if(!c)return;
+$('ct').innerHTML='<h2>'+esc(c.titulo)+'</h2>'+(c.itens||[]).map(function(i){var y=String(i.yt||'').match(/(?:v=|be\/|embed\/)([\w-]{11})/);
+return '<div class="r"><b>'+esc(i.nome)+'</b><br><small>'+esc(i.series)+' séries · '+esc(i.reps)+' reps · descanso '+esc(i.descanso)+'</small>'+(y?'<iframe src="https://www.youtube-nocookie.com/embed/'+y[1]+'" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px"></iframe>':'')+'</div>'}).join('');$('ct').scrollIntoView()},function(){$('ms').textContent='Sem acesso a este programa.'})}
+</script></body></html>

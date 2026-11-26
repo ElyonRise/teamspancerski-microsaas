@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team Spancerski — Treinos online</title><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="img/icon-192.png"><link rel="stylesheet" href="style.css"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js"></script></head><body><header class="h"><a href="index.html"><img src="img/logo.svg" height="34" alt="Team Spancerski"></a><nav><a href="index.html#programas">Programas</a><a href="index.html#quiz">Descubra seu programa</a><a href="cliente.html">Área do aluno</a></nav></header><main>
+<section class="hero"><h1>Treine onde quiser, <span>no seu ritmo</span></h1><p>Programas de treino em casa ou na academia. Pagamento único e acesso vitalício ao programa que você comprar.</p><a class="b" style="max-width:340px" href="#quiz">Descubra seu programa ideal</a></section>
+<h2 id="programas">Programas</h2><div id="ch" class="chips"></div><div id="gr" class="grid"><p class="n">Carregando…</p></div>
+<section id="quiz" class="r" style="margin-top:30px"><h2>Descubra seu programa ideal</h2><p class="n">Sem cadastro: o resultado aparece na hora.</p>
+<select id="q1"><option value="emagrecer">Objetivo: emagrecer</option><option value="forca">Objetivo: fortalecer o corpo</option><option value="hipertrofia">Objetivo: ganhar massa muscular</option><option value="mobilidade">Objetivo: mobilidade e bem-estar</option></select>
+<select id="q2"><option value="casa">Prefiro treinar em casa</option><option value="academia">Treino na academia</option></select>
+<select id="q3"><option value="iniciante">Nível: iniciante</option><option value="intermediario">Nível: intermediário</option><option value="avancado">Nível: avançado</option></select>
+<select id="q4"><option value="0">Sem lesão ou condição de saúde</option><option value="1">Tenho lesão ou condição de saúde</option></select>
+<button id="qb">Ver meu resultado</button><div id="qr"></div></section>
+<section class="r"><h2>Receber novidades e falar no WhatsApp</h2><input id="ln" placeholder="Seu nome"><input id="lw" type="tel" placeholder="WhatsApp com DDD"><input id="le" type="email" placeholder="E-mail (opcional)">
+<label class="c"><input type="checkbox" id="lk"> Autorizo contato por WhatsApp e e-mail. Posso sair a qualquer momento.</label><button id="lb">Falar no WhatsApp</button><p id="lm" class="n"></p></section>
+<p class="n">Conteúdo educativo, sem promessa de resultado. Não substitui a avaliação de um profissional habilitado.</p></main>
+<script>
+var ALL=[],CAT='';
+DB('produtos').once('value').then(function(s){var o=s.val()||{};ALL=Object.keys(o).map(function(k){var p=o[k];p.id=k;return p}).filter(function(p){return p.ativo});draw()},function(){$('gr').textContent='Erro ao carregar os programas.'});
+function draw(){var cs=Object.keys(C).filter(function(k){return ALL.some(function(p){return p.categoria==k})});
+$('ch').innerHTML='<button class="'+(CAT?'':'on')+'" onclick="CAT=\'\';draw()">Todos</button>'+cs.map(function(k){return '<button class="'+(CAT==k?'on':'')+'" onclick="CAT=\''+k+'\';draw()">'+C[k]+'</button>'}).join('');
+var L=ALL.filter(function(p){return !CAT||p.categoria==CAT});
+$('gr').innerHTML=L.length?L.map(card).join(''):'<p class="n">Os primeiros programas serão publicados em breve.</p>'}
+function card(p){return '<div class="card"><img loading="lazy" src="'+esc(capa(p))+'" alt=""><div><b>'+esc(p.titulo)+'</b><br><span class="tg">'+esc(p.nivel||'')+'</span><span class="tg">'+esc(p.modalidade||'')+'</span><div class="p">'+R(p.preco)+'</div><a class="b" href="produto.html?id='+encodeURIComponent(p.id)+'">Ver programa</a></div></div>'}
+$('qb').onclick=function(){var o=$('q1').value,m=$('q2').value,n=$('q3').value;
+var L=ALL.map(function(p){var s=0;if((p.objetivo||'').split(',').indexOf(o)>=0)s+=2;if(p.modalidade==m||p.modalidade=='ambos')s+=2;if(p.nivel==n)s+=1;return {p:p,s:s}}).filter(function(x){return x.s>=3}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+$('qr').innerHTML=($('q4').value=='1'?'<p class="n">Como você tem uma limitação, procure a avaliação de um profissional de saúde antes de começar qualquer programa.</p>':'')+(L.length?'<div class="grid">'+L.map(function(x){return card(x.p)}).join('')+'</div>':'<p>Ainda não há programa ativo compatível com esse perfil. Fale comigo no WhatsApp.</p>');funil('quiz','')};
+$('lb').onclick=function(){var n=$('ln').value.trim(),w=$('lw').value.replace(/\D/g,''),e=$('le').value.trim();
+if(!n||w.length<10||!$('lk').checked){$('lm').textContent='Preencha nome, WhatsApp e aceite o contato.';return}
+if(w.length<12)w='55'+w;var L=utm();L.nome=n;L.whats=w;L.email=e;L.origem=L.utm_source||'site';L.criado=Date.now();
+var go=function(){location.href=zap('Oi! Sou '+n+'. Quero conhecer os programas do Team Spancerski.')};DB('leads').push(L).then(go,go)};
+</script></body></html>

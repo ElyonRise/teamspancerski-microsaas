@@ -1,0 +1,11 @@
+{
+ "rules": {
+  ".read": false, ".write": false,
+  "leads": { ".read": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", "$id": { ".write": "!data.exists() && newData.exists()", ".validate": "newData.hasChildren(['nome','whats'])" } },
+  "funil": { ".read": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", "$id": { ".write": "!data.exists() && newData.exists()", ".validate": "newData.hasChildren(['tipo','t'])" } },
+  "produtos": { ".read": true, ".write": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true" },
+  "conteudo": { ".read": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", "$p": { ".read": "auth != null && auth.token.email_verified == true && root.child('acessos').child(auth.token.email.replace('.', ',')).child($p).val() == true" } },
+  "acessos": { ".read": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", "$e": { ".read": "auth != null && auth.token.email_verified == true && auth.token.email.replace('.', ',') == $e" } },
+  "vendas": { ".read": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == '__ADMIN__' && auth.token.email_verified == true" }
+ }
+}
