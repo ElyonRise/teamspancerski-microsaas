@@ -1,5 +1,4 @@
-Spancerski Team - atualizacao v3
-Conteudo: layout novo (identidade do logo), login corrigido com mensagens claras, acesso por link de e-mail,
-catalogo completo (catalogo.json) e Worker de pagamento atualizado (worker/index.js).
-Nao inclui firebase-config.js nem configurar.ps1 (os seus ficam como estao).
-Aplicar: powershell -ExecutionPolicy Bypass -File .\atualizar.ps1   (ou siga o guia, passo 11 em diante)
+Spancerski Team - atualizacao v5 (inclui tudo da v4)
+Novo: metodo e tempo estimado por bloco (circuito, series, aquecimento...), videos.json (um video por exercicio, vale para todos os programas), previa com tempo e metodo.
+Aplicar: powershell -ExecutionPolicy Bypass -File .\atualizar.ps1
+Depois de importar o catalogo no admin, APAGUE catalogo.json do repositorio (treinos completos ficam publicos).
