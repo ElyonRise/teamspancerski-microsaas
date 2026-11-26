@@ -1,64 +1,104 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Team Spancerski</title><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="img/icon-192.png"><link rel="stylesheet" href="style.css"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js"></script></head><body><header class="h"><a href="index.html"><img src="img/logo.png" height="56" alt="Team Spancerski"></a><nav><a href="index.html#programas">Programas</a><a href="index.html#quiz">Descubra seu programa</a><a href="cliente.html">Área do aluno</a><a href="admin.html">Treinador</a></nav></header><main><h1>Painel do treinador</h1><div id="out" class="r"><p>Entre com o <b>Gmail de administrador</b> (o mesmo informado no configurar.ps1).</p><button id="lg">Entrar com Google (admin)</button></div>
-<div id="app" style="display:none"><p id="who" class="n"></p><p id="met" class="n">Carregando indicadores…</p><div class="r ok"><b>Primeiro uso:</b> clique abaixo para criar 27 programas-modelo como <b>rascunho</b> (invisíveis na vitrine, preço zero). Depois escolha 3, preencha e marque Ativo.<button id="seed">Importar catálogo-modelo (27 rascunhos)</button></div>
-<div class="r"><h2>Programas</h2><select id="ps"></select>
-<input id="pid" placeholder="id curto (ex: treino-20)"><input id="pt" placeholder="Título comercial">
-<select id="pc"><option value="estetica">Estética e transformação</option><option value="emagrecimento">Emagrecimento</option><option value="casa">Treino em casa</option><option value="academia">Academia</option><option value="mulheres">Mulheres e fases da vida</option><option value="qualidade">Qualidade de vida</option></select>
-<input id="pp" placeholder="Preço (ex: 49,90)"><select id="pn"><option>iniciante</option><option>intermediario</option><option>avancado</option></select><select id="pm"><option>casa</option><option>academia</option><option>ambos</option></select>
-<input id="pd" placeholder="Duração (ex: 4 semanas)"><input id="po" placeholder="Objetivos separados por vírgula: emagrecer,forca,hipertrofia,mobilidade">
-<textarea id="pdesc" rows="5" placeholder="Descrição, para quem é, o que inclui"></textarea><input id="pl" placeholder="Link de checkout (Kiwify/Hotmart)"><input id="pg" placeholder="Gatilho: ID ou nome do produto na plataforma de pagamento"><input id="pinc" placeholder="Combo (opcional): ids dos programas incluídos, separados por vírgula"><input id="pi" placeholder="URL da imagem (opcional)">
-<label class="c"><input type="checkbox" id="pa"> Ativo (visível na vitrine)</label>
-<textarea id="pit" rows="7" placeholder="Um exercício por linha:&#10;Agachamento | 3 | 12 | 45s | https://youtu.be/XXXXXXXXXXX"></textarea><button id="sv">Salvar programa e treino</button></div>
-<div class="r"><h2>Liberar acesso manual (Pix)</h2><input id="ae" type="email" placeholder="E-mail do cliente"><input id="ap" placeholder="id do programa"><button id="ab">Liberar</button></div>
-<div class="r"><h2>Leads</h2><input id="q" placeholder="Buscar"><button id="csv" class="s">Exportar CSV</button><details><summary>Importar em massa (nome;whatsapp;email)</summary><textarea id="imp" rows="5"></textarea><input type="file" id="f" accept=".csv,.txt"><button id="go">Importar</button></details><div id="l"></div></div></div></main>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel do treinador — Spancerski Team</title><meta name="theme-color" content="#0A0C0E"><meta name="description" content="Treinos online do Spancerski Team: programas para casa e academia, pagamento único e acesso vitalício."><meta property="og:image" content="img/og.png"><link rel="icon" href="img/icon-192.png?v=3"><link rel="apple-touch-icon" href="img/icon-192.png?v=3"><link rel="stylesheet" href="style.css?v=3"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js?v=3"></script></head><body><main>
+<span class="lab">// Backoffice · modo administrador</span><h1 style="font-size:clamp(28px,5vw,42px)">Painel do treinador</h1>
+<div id="out" class="r ok" style="max-width:560px"><h3>Entrar como administrador</h3><p class="n">Use o Gmail de administrador configurado nas regras do banco. Este mesmo domínio (<b id="dom"></b>) precisa estar em Firebase → Authentication → Configurações → Domínios autorizados.</p><button id="lg">Entrar com Google (admin)</button><div id="lmsg" class="msg" style="display:none"></div></div>
+<div id="app" style="display:none">
+<p id="who" class="n"></p><div id="perm" class="msg er" style="display:none"></div>
+<div class="tabs" id="tabs"><button data-t="t1" class="on">Resumo</button><button data-t="t2">Programas</button><button data-t="t3">Acessos</button><button data-t="t4">Leads</button><button data-t="t5">Integração</button></div>
+
+<section id="t1"><div class="kpis" id="kp"></div>
+<div class="r ok"><span class="lab">// Catálogo completo</span><h3>Importar 27 programas + 4 combos</h3><p class="n">Traz títulos, descrições, preços sugeridos e todos os exercícios (séries, repetições, descanso e dicas). Programas que já existem não são sobrescritos. Depois você ajusta preço, link de checkout e vídeos.</p>
+<label class="c"><input type="checkbox" id="pub" checked><span>Publicar já na vitrine (ativo). Sem link de checkout, o botão Comprar abre o seu WhatsApp.</span></label>
+<div class="two"><button id="seed">Importar catálogo completo</button><button id="seedf" class="s">Importar de um arquivo .json…</button></div><input type="file" id="jf" accept=".json" style="display:none"></div>
+<div class="r"><h3>Últimas vendas (liberação automática)</h3><div class="tw" id="vd"><p class="n">Carregando…</p></div></div></section>
+
+<section id="t2" style="display:none"><div class="r"><div class="two"><input id="fq" placeholder="Buscar programa"><select id="ff"><option value="">Todos</option><option value="1">Ativos</option><option value="0">Rascunhos</option></select></div>
+<div class="tw"><table><thead><tr><th>Programa</th><th>Preço</th><th>Status</th><th>Checkout</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="two"><button id="aon" class="s sm">Ativar todos</button><button id="aoff" class="s sm">Passar todos para rascunho</button></div></div>
+<div class="r" id="ed"><h3 id="edt">Novo programa</h3><input id="pid" placeholder="id curto (ex: treino-20)"><input id="pt" placeholder="Título comercial">
+<div class="two"><select id="pc"><option value="estetica">Estética e transformação</option><option value="emagrecimento">Emagrecimento</option><option value="casa">Treino em casa</option><option value="academia">Academia</option><option value="mulheres">Mulheres e fases da vida</option><option value="qualidade">Qualidade de vida</option></select><input id="pp" placeholder="Preço (ex: 49,90)"></div>
+<div class="two"><select id="pn"><option>iniciante</option><option>intermediario</option><option>avancado</option></select><select id="pm"><option>casa</option><option>academia</option><option>ambos</option></select></div>
+<div class="two"><input id="pd" placeholder="Duração (ex: 4 semanas)"><input id="po" placeholder="Objetivos: emagrecer,forca,hipertrofia,mobilidade"></div>
+<textarea id="pdesc" rows="7" placeholder="Descrição: para quem é, o que inclui, aviso de saúde"></textarea>
+<input id="pl" placeholder="Link de checkout (Kiwify/Hotmart)"><input id="pg" placeholder="Gatilho: nome exato do produto na plataforma de pagamento (ou ID do produto)">
+<input id="pinc" placeholder="Combo (opcional): ids dos programas incluídos, separados por vírgula"><input id="pi" placeholder="URL da imagem de capa (opcional)">
+<label class="c"><input type="checkbox" id="pa"><span>Ativo (visível na vitrine)</span></label>
+<textarea id="pit" rows="10" placeholder="Um exercício por linha:&#10;Nome | séries | reps | descanso | link YouTube | bloco | dica&#10;Agachamento | 3 | 12 | 45s | https://youtu.be/XXXXXXXXXXX | Treino A | Joelhos alinhados aos pés"></textarea>
+<div class="two"><button id="sv">Salvar programa e treino</button><button id="del" class="dg">Excluir programa</button></div></div></section>
+
+<section id="t3" style="display:none"><div class="r"><h3>Liberar acesso manual (Pix fora da plataforma)</h3><input id="ae" type="email" placeholder="E-mail do cliente"><select id="ap"></select><div class="two"><button id="ab">Liberar acesso</button><button id="ar" class="dg">Revogar acesso</button></div><p class="n">Combos liberam todos os programas incluídos.</p></div>
+<div class="r"><h3>Alunos com acesso</h3><div class="tw" id="al"><p class="n">Carregando…</p></div></div></section>
+
+<section id="t4" style="display:none"><div class="r"><h3>Leads</h3><input id="q" placeholder="Buscar"><button id="csv" class="s">Exportar CSV (com e-mail)</button>
+<details><summary class="n" style="cursor:pointer">Importar em massa (nome;whatsapp;email)</summary><textarea id="imp" rows="5"></textarea><input type="file" id="f" accept=".csv,.txt"><button id="go">Importar</button></details><div id="l"></div></div></section>
+
+<section id="t5" style="display:none"><div class="r ok"><span class="lab">// Acesso automático após a compra</span><h3>Cole estes endereços na Kiwify/Hotmart</h3>
+<p class="n">1) <b>Página de obrigado / redirecionamento pós-compra</b> (nome varia na plataforma). O cliente cai direto na Área do aluno, que atualiza sozinha até o pagamento ser confirmado:</p><input id="u1" readonly>
+<p class="n">2) <b>Link de acesso / área de membros</b> (o que aparece no e-mail de compra da plataforma):</p><input id="u2" readonly>
+<p class="n">3) <b>Webhook</b> (Worker do Cloudflare): <code>https://webhook-treinos.SEUUSER.workers.dev/?t=SEU_TOKEN</code> com eventos de compra aprovada, reembolso, chargeback e cancelamento.</p>
+<p class="n">Teste rápido: abra o endereço do Worker no navegador com <code>?t=SEU_TOKEN</code>; deve aparecer “webhook ativo”.</p></div></section>
+</div></main>
 <script>
-var SEED=`corpo-sem-flacidez|Projeto Corpo Sem Flacidez|estetica|forca|ambos|iniciante
-gluteos|Projeto Glúteos|estetica|forca,hipertrofia|ambos|intermediario
-abdomen-forte|Abdômen Forte|estetica|forca|casa|iniciante
-pernas-firmes|Pernas Firmes|estetica|forca|ambos|intermediario
-bracos-definidos|Braços Definidos|estetica|hipertrofia|academia|intermediario
-costas-fortes|Costas Fortes|estetica|forca|academia|intermediario
-emagrecimento-30|Emagrecimento 30 Dias|emagrecimento|emagrecer|ambos|iniciante
-emagrecimento-60|Emagrecimento 60 Dias|emagrecimento|emagrecer|ambos|intermediario
-queima-em-casa|Queima de Calorias em Casa|emagrecimento|emagrecer|casa|iniciante
-reducao-medidas|Fortalecimento para Redução de Medidas|emagrecimento|emagrecer,forca|ambos|iniciante
-treino-casa|Treino em Casa Sem Equipamentos|casa|forca,emagrecer|casa|iniciante
-treino-15|Treino de 15 Minutos|casa|forca,emagrecer|casa|iniciante
-treino-20|Treino de 20 Minutos|casa|forca,emagrecer|casa|iniciante
-treino-30|Treino de 30 Minutos|casa|forca,emagrecer|casa|intermediario
-elasticos|Treino com Elásticos|casa|forca|casa|iniciante
-halteres-casa|Treino com Halteres em Casa|casa|forca,hipertrofia|casa|intermediario
-hipertrofia-fem|Hipertrofia Feminina|academia|hipertrofia|academia|intermediario
-hipertrofia-masc|Hipertrofia Masculina|academia|hipertrofia|academia|intermediario
-treino-abc|Treino ABC|academia|hipertrofia|academia|intermediario
-treino-abcde|Treino ABCDE|academia|hipertrofia|academia|avancado
-massa-iniciantes|Ganho de Massa para Iniciantes|academia|hipertrofia|academia|iniciante
-menopausa-ativa|Menopausa Ativa|mulheres|forca,mobilidade|ambos|iniciante
-fortalecimento-40|Fortalecimento Feminino 40+|mulheres|forca|ambos|iniciante
-baixo-impacto-mulheres|Treino de Baixo Impacto para Mulheres|mulheres|forca,mobilidade|casa|iniciante
-mobilidade-flex|Mobilidade e Flexibilidade|qualidade|mobilidade|ambos|iniciante
-postura|Fortalecimento e Postura|qualidade|forca,mobilidade|ambos|iniciante
-sedentarios|Fortalecimento para Sedentários|qualidade|forca|ambos|iniciante`,LD=[],PR={};
+var LD=[],PR={},VD={},AC={},CAT_URL='catalogo.json?v=3',ADM=null;
 function g(i){return $(i).value.trim()}
-$('lg').onclick=login;
-firebase.auth().onAuthStateChanged(function(u){if(!u)return;$('out').style.display='none';$('app').style.display='block';$('who').textContent='Logado como '+u.email;
-DB('leads').on('value',function(s){var o=s.val()||{};LD=Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return b.criado-a.criado});dl()},function(){alert('Sem permissão: entre com o Gmail admin')});
-DB('produtos').on('value',function(s){PR=s.val()||{};$('ps').innerHTML='<option value="">— novo programa / escolher para editar —</option>'+Object.keys(PR).map(function(k){return '<option value="'+esc(k)+'">'+esc(PR[k].titulo)+(PR[k].ativo?'':' (rascunho)')+'</option>'}).join('');met()})});
-$('ps').onchange=function(){var k=$('ps').value,p=PR[k];if(!p)return;$('pid').value=k;$('pt').value=p.titulo||'';$('pc').value=p.categoria||'estetica';$('pp').value=String(p.preco||'').replace('.',',');$('pn').value=p.nivel||'iniciante';$('pm').value=p.modalidade||'casa';$('pd').value=p.duracao||'';$('po').value=p.objetivo||'';$('pdesc').value=p.desc||'';$('pl').value=p.link||'';$('pg').value=p.gatilho||'';$('pinc').value=p.inclui||'';$('pi').value=p.img||'';$('pa').checked=!!p.ativo;
-DB('conteudo/'+k).once('value').then(function(s){var c=s.val();$('pit').value=c&&c.itens?c.itens.map(function(i){return [i.nome,i.series,i.reps,i.descanso,i.yt].join(' | ')}).join('\n'):''},function(){})};
-$('sv').onclick=function(){var id=g('pid').toLowerCase().replace(/[^a-z0-9-]/g,'');if(!id)return alert('Informe o id (letras, números e hífen)');
-var it=g('pit').split(/\r?\n/).filter(Boolean).map(function(l){var p=l.split('|').map(function(x){return x.trim()});return {nome:p[0],series:p[1]||'',reps:p[2]||'',descanso:p[3]||'',yt:p[4]||''}}),t=g('pt');
-Promise.all([DB('produtos/'+id).set({titulo:t,categoria:g('pc'),preco:parseFloat(g('pp').replace(',','.'))||0,nivel:g('pn'),modalidade:g('pm'),duracao:g('pd'),objetivo:g('po'),desc:g('pdesc'),link:g('pl'),gatilho:g('pg'),inclui:g('pinc'),img:g('pi'),ativo:$('pa').checked}),DB('conteudo/'+id).set({titulo:t,itens:it})]).then(function(){alert('Salvo')},function(e){alert('Erro: '+e.message)})};
-$('seed').onclick=function(){var u={};SEED.split('\n').forEach(function(l){var p=l.split('|');if(PR[p[0]])return;u[p[0]]={titulo:p[1],categoria:p[2],objetivo:p[3],modalidade:p[4],nivel:p[5],preco:0,ativo:false,desc:'',link:'',gatilho:''}});DB('produtos').update(u).then(function(){alert('Catálogo-modelo importado como rascunho')},function(e){alert(e.message)})};
-$('ab').onclick=function(){DB('acessos/'+g('ae').toLowerCase().replace(/\./g,',')+'/'+g('ap')).set(true).then(function(){alert('Liberado')},function(e){alert('Erro: '+e.message)})};
-function met(){DB('vendas').once('value').then(function(v){var rec=0,n=0;Object.values(v.val()||{}).forEach(function(x){if(x.status=='ok'){rec+=x.preco||0;n++}else if(x.status=='no'){rec-=x.preco||0;n--}});
-DB('funil').limitToLast(1000).once('value').then(function(f){var c={view:0,checkout:0,quiz:0};Object.values(f.val()||{}).forEach(function(x){c[x.tipo]=(c[x.tipo]||0)+1});
-$('met').textContent='Leads: '+LD.length+' · Programas ativos: '+Object.keys(PR).filter(function(k){return PR[k].ativo}).length+' · Vendas líquidas: '+n+' · Faturamento estimado: '+R(rec)+' (preço cadastrado, sem descontos) · Visitas a programas: '+c.view+' · Cliques em comprar: '+c.checkout+' · Quizzes: '+c.quiz+' (últimos 1000 eventos)'})},function(){})}
+$('dom').textContent=location.hostname;
+$('lg').onclick=function(){loginGoogle('lmsg')};
+firebase.auth().onAuthStateChanged(function(u){if(!u)return;ADM=u;$('out').style.display='none';$('app').style.display='block';$('who').textContent='Logado como '+u.email;
+ $('u1').value=location.origin+'/cliente.html?compra=ok';$('u2').value=location.origin+'/cliente.html';
+ function nope(){var b=$('perm');b.style.display='block';b.innerHTML='Sem permissão para ler os dados. Você entrou como <b>'+esc(u.email)+'</b>. Esse e-mail precisa ser <b>exatamente</b> o informado no configurar.ps1 e nas regras do banco (Firebase → Realtime Database → Regras → <b>Publicar</b>).'}
+ DB('leads').on('value',function(s){var o=s.val()||{};LD=Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return (b.criado||0)-(a.criado||0)});dl();kp()},nope);
+ DB('produtos').on('value',function(s){PR=s.val()||{};lp();kp()});
+ DB('vendas').on('value',function(s){VD=s.val()||{};kp();vd()},nope);
+ DB('acessos').on('value',function(s){AC=s.val()||{};al()},nope);
+ DB('funil').limitToLast(1000).on('value',function(s){FN=s.val()||{};kp()},function(){})});
+var FN={};
+Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){Array.prototype.forEach.call($('tabs').children,function(x){x.className='';$(x.getAttribute('data-t')).style.display='none'});b.className='on';$(b.getAttribute('data-t')).style.display='block'}});
+/* ----- resumo ----- */
+function kp(){var rec=0,n=0;Object.keys(VD).forEach(function(k){var x=VD[k];if(x.status=='ok'){rec+=x.preco||0;n++}else if(x.status=='no'){rec-=x.preco||0;n--}});
+ var c={view:0,checkout:0,quiz:0};Object.keys(FN).forEach(function(k){var t=FN[k].tipo;c[t]=(c[t]||0)+1});
+ var at=Object.keys(PR).filter(function(k){return PR[k].ativo}).length,conv=c.checkout?(n/c.checkout*100).toFixed(1).replace('.',',')+'%':'—';
+ function K(l,v,p){return '<div class="kpi'+(p?' v':'')+'"><span>'+l+'</span><b>'+v+'</b></div>'}
+ $('kp').innerHTML=K('Vendas líquidas',n)+K('Faturamento estimado',R(rec),1)+K('Leads',LD.length)+K('Programas ativos',at+' / '+Object.keys(PR).length,1)+K('Visitas a programas',c.view)+K('Cliques em comprar',c.checkout,1)+K('Quizzes feitos',c.quiz)+K('Vendas ÷ cliques',conv,1)}
+function vd(){var L=Object.keys(VD).map(function(k){return VD[k]}).sort(function(a,b){return (b.t||0)-(a.t||0)}).slice(0,12);
+ $('vd').innerHTML=L.length?'<table><thead><tr><th>Aluno</th><th>Programa</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead><tbody>'+L.map(function(x){return '<tr><td>'+esc(x.email)+'</td><td>'+esc((PR[x.produto]||{}).titulo||x.produto)+'</td><td>'+R(x.preco)+'</td><td><span class="st '+(x.status=='ok'?'ok':'no')+'">'+(x.status=='ok'?'Liberado':'Revogado')+'</span></td><td>'+new Date(x.t).toLocaleString('pt-BR')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="n">Nenhuma venda registrada ainda. Faça uma compra de teste (guia, passo 13).</p>'}
+/* ----- importar catálogo ----- */
+function importar(cat,pub){var P=cat.programas||{},up={},uc={},n=0,sk=0;
+ Object.keys(P).forEach(function(id){if(PR[id]){sk++;return}var x=P[id],p=x.produto;p.ativo=pub?!!p.ativo:false;up[id]=p;if(x.conteudo)uc[id]=x.conteudo;n++});
+ if(!n){alert('Nada novo: os '+sk+' programas já existem.');return}
+ var pr=[DB('produtos').update(up)];if(Object.keys(uc).length)pr.push(DB('conteudo').update(uc));
+ Promise.all(pr).then(function(){alert(n+' programas importados'+(sk?' ('+sk+' já existiam e foram mantidos)':'')+'.\nConfira os preços na aba Programas.')},function(e){alert('Erro ao importar: '+e.message+'\nConfira se as regras do banco foram publicadas e se você entrou com o Gmail admin.')})}
+$('seed').onclick=function(){fetch(CAT_URL).then(function(r){if(!r.ok)throw new Error('catalogo.json não encontrado no site (publique de novo)');return r.json()}).then(function(c){importar(c,$('pub').checked)}).catch(function(e){alert(e.message)})};
+$('seedf').onclick=function(){$('jf').click()};
+$('jf').onchange=function(){var fr=new FileReader();fr.onload=function(){try{importar(JSON.parse(fr.result),$('pub').checked)}catch(e){alert('Arquivo inválido: '+e.message)}};fr.readAsText($('jf').files[0])};
+/* ----- programas ----- */
+function lp(){var f=g('fq').toLowerCase(),a=$('ff').value;
+ var ks=Object.keys(PR).filter(function(k){var p=PR[k];return (!f||(p.titulo+k).toLowerCase().indexOf(f)>=0)&&(a===''||(a=='1')==!!p.ativo)}).sort(function(x,y){return String(PR[x].categoria).localeCompare(PR[y].categoria)||String(PR[x].titulo).localeCompare(PR[y].titulo)});
+ $('tb').innerHTML=ks.map(function(k){var p=PR[k];return '<tr><td><b>'+esc(p.titulo)+'</b><br><small>'+esc(k)+(p.inclui?' · combo':'')+'</small></td><td>'+R(p.preco)+'</td><td><span class="st '+(p.ativo?'ok':'dr')+'">'+(p.ativo?'Ativo':'Rascunho')+'</span></td><td>'+(p.link?'<span class="st ok">ok</span>':'<span class="st dr">WhatsApp</span>')+'</td><td><button class="s sm" data-e="'+esc(k)+'">Editar</button><button class="s sm" data-a="'+esc(k)+'">'+(p.ativo?'Desativar':'Ativar')+'</button></td></tr>'}).join('')||'<tr><td colspan="5" class="n">Nenhum programa. Importe o catálogo na aba Resumo.</td></tr>';
+ Array.prototype.forEach.call($('tb').querySelectorAll('[data-e]'),function(b){b.onclick=function(){editar(b.getAttribute('data-e'))}});
+ Array.prototype.forEach.call($('tb').querySelectorAll('[data-a]'),function(b){b.onclick=function(){var k=b.getAttribute('data-a');DB('produtos/'+k+'/ativo').set(!PR[k].ativo)}});
+ $('ap').innerHTML=Object.keys(PR).sort().map(function(k){return '<option value="'+esc(k)+'">'+esc(PR[k].titulo)+(PR[k].inclui?' (combo)':'')+'</option>'}).join('')}
+$('fq').oninput=lp;$('ff').onchange=lp;
+function setAll(v){if(!confirm((v?'Ativar':'Passar para rascunho')+' TODOS os programas?'))return;var u={};Object.keys(PR).forEach(function(k){u[k+'/ativo']=v});DB('produtos').update(u)}
+$('aon').onclick=function(){setAll(true)};$('aoff').onclick=function(){setAll(false)};
+function editar(k){var p=PR[k];if(!p)return;$('edt').textContent='Editando: '+p.titulo;$('pid').value=k;$('pt').value=p.titulo||'';$('pc').value=p.categoria||'estetica';$('pp').value=String(p.preco||'').replace('.',',');$('pn').value=p.nivel||'iniciante';$('pm').value=p.modalidade||'casa';$('pd').value=p.duracao||'';$('po').value=p.objetivo||'';$('pdesc').value=p.desc||'';$('pl').value=p.link||'';$('pg').value=p.gatilho||'';$('pinc').value=p.inclui||'';$('pi').value=p.img||'';$('pa').checked=!!p.ativo;$('pit').value='';
+ DB('conteudo/'+k).once('value').then(function(s){var c=s.val();$('pit').value=c&&c.itens?c.itens.map(function(i){return [i.nome,i.series,i.reps,i.descanso,i.yt||'',i.bloco||'',i.dica||''].join(' | ')}).join('\n'):''},function(){});$('ed').scrollIntoView({behavior:'smooth'})}
+$('sv').onclick=function(){var id=g('pid').toLowerCase().replace(/[^a-z0-9-]/g,'');if(!id)return alert('Informe o id (letras minúsculas, números e hífen)');
+ var it=g('pit').split(/\r?\n/).filter(function(l){return l.trim()}).map(function(l){var p=l.split('|').map(function(x){return x.trim()});return {nome:p[0],series:p[1]||'',reps:p[2]||'',descanso:p[3]||'',yt:p[4]||'',bloco:p[5]||'',dica:p[6]||''}}),t=g('pt');
+ var pr=[DB('produtos/'+id).set({titulo:t,categoria:g('pc'),preco:parseFloat(g('pp').replace(',','.'))||0,nivel:g('pn'),modalidade:g('pm'),duracao:g('pd'),objetivo:g('po'),desc:$('pdesc').value,link:g('pl'),gatilho:g('pg'),inclui:g('pinc'),img:g('pi'),ativo:$('pa').checked})];
+ if(it.length)pr.push(DB('conteudo/'+id).set({titulo:t,itens:it}));
+ Promise.all(pr).then(function(){alert('Salvo')},function(e){alert('Erro: '+e.message)})};
+$('del').onclick=function(){var id=g('pid');if(!id||!PR[id])return alert('Selecione um programa na lista (Editar).');if(!confirm('Excluir "'+PR[id].titulo+'" e o treino? Não dá para desfazer.'))return;Promise.all([DB('produtos/'+id).remove(),DB('conteudo/'+id).remove()]).then(function(){alert('Excluído')})};
+/* ----- acessos ----- */
+function ids(p){var r=[p];var x=PR[p];if(x&&x.inclui)x.inclui.split(',').forEach(function(s){s=s.trim();if(s)r.push(s)});return r}
+$('ab').onclick=function(){var e=g('ae').toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e))return alert('E-mail inválido');var u={};ids($('ap').value).forEach(function(k){u[k]=true});DB('acessos/'+emailKey(e)).update(u).then(function(){alert('Liberado')},function(er){alert('Erro: '+er.message)})};
+$('ar').onclick=function(){var e=g('ae').toLowerCase();if(!e)return alert('Digite o e-mail');if(!confirm('Revogar acesso de '+e+'?'))return;var u={};ids($('ap').value).forEach(function(k){u[k]=false});DB('acessos/'+emailKey(e)).update(u).then(function(){alert('Revogado')},function(er){alert('Erro: '+er.message)})};
+function al(){var ks=Object.keys(AC);$('al').innerHTML=ks.length?'<table><thead><tr><th>E-mail</th><th>Programas liberados</th></tr></thead><tbody>'+ks.map(function(k){var a=AC[k];return '<tr><td>'+esc(k.replace(/,/g,'.'))+'</td><td>'+Object.keys(a).filter(function(x){return a[x]===true}).map(function(x){return '<span class="tg g">'+esc((PR[x]||{}).titulo||x)+'</span>'}).join('')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="n">Ninguém com acesso ainda.</p>'}
+/* ----- leads ----- */
 function dl(){var f=g('q').toLowerCase(),seen={};var r=LD.filter(function(x){if(seen[x.whats])return 0;seen[x.whats]=1;return (x.nome+x.whats+(x.email||'')).toLowerCase().indexOf(f)>=0});
-$('l').innerHTML='<p class="n">'+r.length+' contatos</p>'+r.slice(0,200).map(function(x){return '<div class="r"><b>'+esc(x.nome)+'</b><br><small>'+esc(x.whats)+' · '+esc(x.email||'')+' · '+esc(x.origem||'')+'</small><br><a class="b" target="_blank" href="https://wa.me/'+esc(x.whats)+'?text='+encodeURIComponent('Oi '+String(x.nome||'').split(' ')[0]+'!')+'">WhatsApp</a></div>'}).join('')}
+ $('l').innerHTML='<p class="n">'+r.length+' contatos</p>'+r.slice(0,200).map(function(x){return '<div class="r"><b>'+esc(x.nome)+'</b><br><small>'+esc(x.whats)+' · '+esc(x.email||'')+' · '+esc(x.origem||'')+'</small><br><a class="b sm inl" target="_blank" rel="noopener" href="https://wa.me/'+esc(x.whats)+'?text='+encodeURIComponent('Oi '+String(x.nome||'').split(' ')[0]+'!')+'">WhatsApp</a></div>'}).join('')}
 $('q').oninput=dl;
 $('csv').onclick=function(){var s='nome,email,whatsapp\n'+LD.filter(function(x){return x.email}).map(function(x){return [x.nome,x.email,x.whats].map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='leads.csv';a.click()};
 $('go').onclick=function(){var seen={},u={},n=0;LD.forEach(function(x){seen[x.whats]=1});
-$('imp').value.split(/\r?\n/).forEach(function(ln){var p=ln.split(/[;,\t]/),w=(p[1]||'').replace(/\D/g,'');if(w.length<10)return;if(w.length<12)w='55'+w;if(seen[w])return;seen[w]=1;u[DB('leads').push().key]={nome:(p[0]||'').trim(),whats:w,email:(p[2]||'').trim(),origem:'importado',criado:Date.now()};n++});
-if(!n)return alert('Nada novo para importar');DB('leads').update(u).then(function(){alert(n+' contatos importados');$('imp').value=''})};
+ $('imp').value.split(/\r?\n/).forEach(function(ln){var p=ln.split(/[;,\t]/),w=(p[1]||'').replace(/\D/g,'');if(w.length<10)return;if(w.length<12)w='55'+w;if(seen[w])return;seen[w]=1;u[DB('leads').push().key]={nome:(p[0]||'').trim(),whats:w,email:(p[2]||'').trim(),origem:'importado',criado:Date.now()};n++});
+ if(!n)return alert('Nada novo para importar');DB('leads').update(u).then(function(){alert(n+' contatos importados');$('imp').value=''})};
 $('f').onchange=function(){var fr=new FileReader();fr.onload=function(){$('imp').value=fr.result};fr.readAsText($('f').files[0])};
 </script></body></html>

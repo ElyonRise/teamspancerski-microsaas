@@ -1,0 +1,5 @@
+Spancerski Team - atualizacao v3
+Conteudo: layout novo (identidade do logo), login corrigido com mensagens claras, acesso por link de e-mail,
+catalogo completo (catalogo.json) e Worker de pagamento atualizado (worker/index.js).
+Nao inclui firebase-config.js nem configurar.ps1 (os seus ficam como estao).
+Aplicar: powershell -ExecutionPolicy Bypass -File .\atualizar.ps1   (ou siga o guia, passo 11 em diante)
