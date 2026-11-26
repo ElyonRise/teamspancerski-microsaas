@@ -1,4 +1,4 @@
-{
+﻿{
  "rules": {
   ".read": false, ".write": false,
   "leads": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", "$id": { ".write": "!data.exists() && newData.exists()", ".validate": "newData.hasChildren(['nome','whats'])" } },
@@ -9,3 +9,4 @@
   "vendas": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true" }
  }
 }
+
