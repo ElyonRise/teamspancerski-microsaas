@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel do treinador — Spancerski Team</title><meta name="theme-color" content="#0A0C0E"><meta name="description" content="Treinos online do Spancerski Team: programas para casa e academia, pagamento único e acesso vitalício."><meta property="og:image" content="img/og.png"><link rel="icon" href="img/icon-192.png?v=4"><link rel="apple-touch-icon" href="img/icon-192.png?v=4"><link rel="stylesheet" href="style.css?v=4"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js?v=4"></script></head><body><main>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel do treinador — Spancerski Team</title><meta name="theme-color" content="#0A0C0E"><meta name="description" content="Treinos online do Spancerski Team: programas para casa e academia, pagamento único e acesso vitalício."><meta property="og:image" content="img/og.png"><link rel="icon" href="img/icon-192.png?v=6"><link rel="apple-touch-icon" href="img/icon-192.png?v=6"><link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="tema.css?v=6"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="app.js?v=6"></script></head><body><main>
 <span class="lab">// Backoffice · modo administrador</span><h1 style="font-size:clamp(28px,5vw,42px)">Painel do treinador</h1>
 <div id="out" class="r ok" style="max-width:560px"><h3>Entrar como administrador</h3><p class="n">Use o Gmail de administrador configurado nas regras do banco. Este mesmo domínio (<b id="dom"></b>) precisa estar em Firebase → Authentication → Configurações → Domínios autorizados.</p><button id="lg">Entrar com Google (admin)</button><div id="lmsg" class="msg" style="display:none"></div></div>
 <div id="app" style="display:none">
@@ -38,7 +38,7 @@
 <p class="n">Teste rápido: abra o endereço do Worker no navegador com <code>?t=SEU_TOKEN</code>; deve aparecer “webhook ativo”.</p></div></section>
 </div></main>
 <script>
-var LD=[],PR={},VD={},AC={},CAT_URL='catalogo.json?v=4',ADM=null;
+var LD=[],PR={},VD={},AC={},CAT_URL='catalogo.json?v=6',ADM=null;
 function g(i){return $(i).value.trim()}
 $('dom').textContent=location.hostname;
 $('lg').onclick=function(){loginGoogle('lmsg')};
