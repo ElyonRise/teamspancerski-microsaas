@@ -1,7 +1,7 @@
 # Aplica o ZIP de atualizacao e publica no GitHub (Cloudflare Pages republica sozinho).
 param(
-  [string]$Zip = "$HOME\Downloads\atualizacao-v7-teamspancerski.zip",
-  [string]$Msg = "v7 layout completo: vitrine, programa, area do aluno e admin"
+  [string]$Zip = "$HOME\Downloads\atualizacao-v9-teamspancerski.zip",
+  [string]$Msg = "v9 programas em casa: metodos, prescricao, videos, capas"
 )
 $r = "$HOME\teamspancerski-microsaas"
 if (-not (Test-Path $Zip)) { Write-Host "ZIP nao encontrado: $Zip" -ForegroundColor Red; exit 1 }

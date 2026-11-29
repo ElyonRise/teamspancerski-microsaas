@@ -12,14 +12,33 @@ function sEx(r){r=String(r||'').toLowerCase().replace(',','.');var m,l=/por lado
  if(m=r.match(/(\d+)(?:-(\d+))?\s*min/))return(m[2]?(+m[1]+ +m[2])/2:+m[1])*60*l;
  if(m=r.match(/(\d+)\s*s\b/))return +m[1]*l;
  if(m=r.match(/(\d+)(?:-(\d+))?/))return(m[2]?(+m[1]+ +m[2])/2:+m[1])*3*l;return 40}
-function blocoInfo(b,all){var it=all.filter(function(x){return(x.bloco||'Treino')==b}),t=0,m;
- if(/aquecimento/i.test(b)){it.forEach(function(x){t+=sEx(x.reps)*(+x.series||1)});return{nome:'Aquecimento',min:Math.max(1,Math.round(t/60)),txt:'Movimentos leves para aquecer articulações e músculos. Faça sem pressa e sem carga pesada; o objetivo é preparar o corpo, não cansar.'}}
- if(/volta à calma|mobilidade/i.test(b)){it.forEach(function(x){t+=sEx(x.reps)*(+x.series||1)});return{nome:'Alongamento e mobilidade',min:Math.max(1,Math.round(t/60)),txt:'Alongue até sentir tensão leve, nunca dor. Respire fundo e devagar em cada posição e mantenha o tempo indicado.'}}
- if(/cardio/i.test(b)){it.forEach(function(x){t+=sEx(x.reps)*(+x.series||1)});return{nome:'Cardio contínuo',min:Math.max(1,Math.round(t/60)),txt:'Mantenha um ritmo constante e moderado, em que você ainda consegue conversar. Pare se sentir tontura ou mal-estar.'}}
- if(/circuito|voltas/i.test(b)){var v=(m=b.match(/(\d+)\s*voltas/))?+m[1]:3,r=60,s=0;it.forEach(function(x){s+=sEx(x.reps)*(+x.series||1)+10;if(/entre voltas/i.test(x.descanso))r=nS(x.descanso)||60});t=v*s+(v-1)*r;
-  return{nome:'Circuito · '+v+' voltas',min:Math.max(1,Math.round(t/60)),txt:'Faça os exercícios na ordem, um logo após o outro, sem parar. Ao terminar o último, descanse '+r+' segundos e recomece do primeiro, até completar '+v+' voltas. Se precisar, reduza o ritmo, mas mantenha a técnica.'}}
- it.forEach(function(x){t+=(+x.series||1)*(sEx(x.reps)+nS(x.descanso))});
- return{nome:'Séries tradicionais',min:Math.max(1,Math.round(t/60)),txt:'Faça todas as séries de um exercício, descansando o tempo indicado entre elas, antes de passar para o próximo. Escolha uma carga com a qual você termine cada série com 1 a 2 repetições sobrando.'}}
-function metodoCard(b,all){var i=blocoInfo(b,all);return '<details class="mt"><summary><b>Método: '+i.nome+'</b> · cerca de '+i.min+' min</summary><p>'+i.txt+'</p><p class="n">Tempo estimado; varia conforme o seu ritmo.</p></details>'}
+function nrm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+var MT={
+ aquecimento:['Aquecimento','Movimentos leves para aquecer articulações e músculos. Faça sem pressa e sem carga pesada; o objetivo é preparar o corpo, não cansar.'],
+ alongamento:['Alongamento e mobilidade','Alongue até sentir tensão leve, nunca dor. Respire fundo e devagar em cada posição e mantenha o tempo indicado.'],
+ fluxo:['Fluxo de mobilidade','Sequência contínua guiada pela respiração: inspire ao abrir o movimento e solte o ar devagar ao aprofundar. Movimentos lentos, sem forçar a amplitude e sem dor.'],
+ cardio:['Cardio contínuo','Mantenha um ritmo constante e moderado, em que você ainda consegue conversar. Pare se sentir tontura ou mal-estar.'],
+ circuito:['Circuito','Faça os exercícios na ordem, um logo após o outro, sem parar. Ao terminar o último, descanse {r} segundos e recomece do primeiro, até completar {v} voltas. Se precisar, reduza o ritmo, mas mantenha a técnica.'],
+ intervalado:['Intervalado','Trabalho e descanso cronometrados: faça cada exercício pelo tempo indicado e descanse o tempo seguinte antes de ir ao próximo. Ao terminar o último, descanse {r} segundos e recomece, até completar {v} voltas.'],
+ amrap:['AMRAP (máximo de rodadas)','Faça o máximo de rodadas possível dentro do tempo do bloco, na ordem, sem pressa e sem perder a técnica. Anote quantas rodadas completou para tentar superar na próxima sessão.'],
+ emom:['EMOM (um exercício por minuto)','No início de cada minuto faça o exercício da vez e descanse no tempo que sobrar. Os exercícios se alternam minuto a minuto até completar o tempo do bloco. Se não terminar as repetições em cerca de 45 segundos, reduza o número.'],
+ triset:['Tri-set','Três exercícios em sequência, sem pausa entre eles. Ao terminar o terceiro, descanse o tempo indicado e repita o trio até completar as séries.'],
+ biset:['Bi-set','Dois exercícios seguidos, sem descanso entre eles (um par). Ao terminar o segundo, descanse o tempo indicado e repita o par até completar as séries. Depois passe para o próximo par.'],
+ piramide:['Pirâmide','O mesmo exercício em séries com repetições que diminuem e carga que aumenta (ex.: 12, 10, 8). Descanse o tempo indicado entre as séries e escolha cargas que deixem 1 a 2 repetições sobrando.'],
+ isometria:['Isometria','Segure a posição pelo tempo indicado, com respiração contínua (sem prender o ar). Se a técnica falhar, encerre a série e descanse. Para evoluir, aumente o tempo em 5 a 10 segundos.'],
+ tempo:['Tempo sob tensão','Controle a velocidade: cerca de 3 segundos para descer (ou alongar o elástico), 1 segundo de pausa e 1 a 2 segundos para voltar. Use uma carga menor que a habitual; o esforço vem da lentidão.'],
+ pico:['Pausa no pico','Em cada repetição, segure a contração máxima por 2 segundos no ponto mais alto, apertando o músculo trabalhado, e desça devagar. Use carga leve a moderada.'],
+ unilateral:['Unilateral','Trabalhe um lado de cada vez: faça todas as repetições de um lado e depois do outro, começando pelo lado mais fraco. Iguale o número de repetições nos dois lados.'],
+ series:['Séries tradicionais','Faça todas as séries de um exercício, descansando o tempo indicado entre elas, antes de passar para o próximo. Escolha uma carga com a qual você termine cada série com 1 a 2 repetições sobrando.']
+};
+var MR=[['aquecimento',/aquecimento/],['fluxo',/fluxo/],['alongamento',/volta a calma|alongamento|mobilidade/],['cardio',/cardio/],['intervalado',/intervalado/],['circuito',/circuito|voltas/],['amrap',/amrap/],['emom',/emom/],['triset',/tri-?set/],['biset',/bi-?set/],['piramide',/piramide/],['isometria',/isometri/],['tempo',/tempo sob tensao/],['pico',/pausa no pico/],['unilateral',/unilateral/]];
+function metId(b){var n=nrm(b);for(var i=0;i<MR.length;i++)if(MR[i][1].test(n))return MR[i][0];return 'series'}
+function blocoInfo(b,all){var it=all.filter(function(x){return(x.bloco||'Treino')==b}),id=metId(b),M=MT[id],t=0,m,nome=M[0],txt=M[1];
+ if(id=='aquecimento'||id=='alongamento'||id=='fluxo'||id=='cardio'){it.forEach(function(x){t+=sEx(x.reps)*(+x.series||1)})}
+ else if(id=='circuito'||id=='intervalado'){var v=(m=b.match(/(\d+)\s*voltas/))?+m[1]:3,r=60,s=0;it.forEach(function(x){var e=/entre voltas/i.test(x.descanso);s+=sEx(x.reps)*(+x.series||1)+10+(id=='intervalado'&&!e?nS(x.descanso):0);if(e)r=nS(x.descanso)||60});t=v*s+(v-1)*r;nome=M[0]+' · '+v+' voltas';txt=M[1].replace('{r}',r).replace('{v}',v)}
+ else if((id=='amrap'||id=='emom')&&(m=b.match(/\((\d+)\s*min\)/))){t=+m[1]*60}
+ else{it.forEach(function(x){t+=(+x.series||1)*(sEx(x.reps)+nS(x.descanso))})}
+ return{id:id,nome:nome,min:Math.max(1,Math.round(t/60)),txt:txt,img:'img/metodos/'+id+'.svg'}}
+function metodoCard(b,all){var i=blocoInfo(b,all);return '<details class="mt"><summary><img class="mi" src="'+i.img+'" alt="" loading="lazy"><b>Método: '+i.nome+'</b> · cerca de '+i.min+' min</summary><img class="mb" src="'+i.img+'" alt="Esquema do método '+i.nome+'" loading="lazy"><p>'+i.txt+'</p><p class="n">Tempo estimado; varia conforme o seu ritmo.</p></details>'}
 
 function exImg(n){return ''}
