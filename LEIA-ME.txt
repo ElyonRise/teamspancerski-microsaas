@@ -1,4 +1,4 @@
-Spancerski Team - atualizacao v6 (Etapa 1: layout Stitch). Inclui v4 e v5.
+Spancerski Team - atualizacao v7 (layout completo Stitch). Inclui v4, v5 e v6.
 Novo: menu lateral + topo, vitrine nova (hero, categorias com contagem, busca, cards com foto, combos), capas sem desenho de palito, pictogramas removidos.
 Ordem: 1) Expand-Archive  2) baixar-fotos.ps1  3) atualizar.ps1
 Depois de importar o catalogo no admin, APAGUE catalogo.json do repositorio (treinos completos ficam publicos).
