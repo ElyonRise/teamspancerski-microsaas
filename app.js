@@ -3,8 +3,8 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function R(n){return 'R$ '+Number(n||0).toFixed(2).replace('.',',')}
 function DB(p){return firebase.database().ref(p)}
-function capa(p){return p.img||'img/fotos/'+(C[p.categoria]?p.categoria:'qualidade')+'.jpg'}
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName=='IMG'&&!t.dataset.pg){var pm=String(t.src).match(/img\/programas\/([\w-]+)\.jpg/);if(pm){t.dataset.pg='1';t.dataset.fb='1';t.src='img/capas/'+pm[1]+'.svg';return}}if(t&&t.tagName=='IMG'&&!t.dataset.fb&&/img\/fotos\//.test(t.src)){t.dataset.fb='1';var m=t.src.match(/fotos\/([a-z]+)\.jpg/);var k=m&&/^(estetica|emagrecimento|casa|academia|mulheres|qualidade)$/.test(m[1])?m[1]:'academia';t.src='img/capa-'+k+'.svg'}},true);
+function capa(p){return p.id?'img/capas/'+encodeURIComponent(p.id)+'.svg?v=10':(p.img||'img/capa-'+(C[p.categoria]?p.categoria:'qualidade')+'.svg')}
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName=='IMG'&&!t.dataset.fb&&/img\/capas\//.test(t.src)){t.dataset.fb='1';var k=t.getAttribute('data-cat');t.src='img/capa-'+(C[k]?k:'qualidade')+'.svg'}},true);
 function emailKey(e){return String(e||'').trim().toLowerCase().replace(/\./g,',')}
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','ref'].forEach(function(k){try{if(q.get(k))localStorage.setItem(k,q.get(k));if(localStorage.getItem(k))o[k]=localStorage.getItem(k)}catch(e){}});return o}
 function funil(t,id){try{var o=utm();o.tipo=t;o.id=id||'';o.t=Date.now();DB('funil').push(o)}catch(e){}}
@@ -36,13 +36,25 @@ function completarLink(out){var A=firebase.auth();if(!A.isSignInWithEmailLink(lo
 /* ---------- cabeçalho e rodapé ---------- */
 document.addEventListener('DOMContentLoaded',function(){
  var pg=location.pathname.split('/').pop()||'index.html';
-  var ic={s:'<svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>',q:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M6 7v10M3.5 9v6M18 7v10M20.5 9v6M6 12h12"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>'};
+ var ADMIN=(pg=='admin.html'||pg=='admin');
+ var ic={s:'<svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>',q:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M6 7v10M3.5 9v6M18 7v10M20.5 9v6M6 12h12"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>'};
  var home=['','index.html','index','produto.html','produto'].indexOf(pg)>=0,wz='#';try{wz=zap('Oi! Quero conhecer os programas do Spancerski Team.')}catch(e){}
- function a2(h,t,on,i){return '<a href="'+h+'"'+(on?' class="on"':'')+'>'+ic[i]+'<span>'+t+'</span></a>'}
+ function a2(h,t,on,i,tab){return '<a href="'+h+'"'+(on?' class="on"':'')+(tab?' data-tab="'+tab+'"':'')+'>'+ic[i]+'<span>'+t+'</span></a>'}
  document.body.classList.add('has-side');
- document.body.insertAdjacentHTML('afterbegin','<div class="shbk" id="shbk"></div><aside class="sd" id="shsd"><a class="brand" href="index.html"><img src="img/logo.png?v=9" alt="Spancerski Team"></a><div class="mn">PLATAFORMA</div><nav>'+a2('index.html#programas','Vitrine de programas',home,'s')+a2('index.html#quiz','Quiz: programa ideal',false,'q')+a2('cliente.html','Área do aluno',['cliente.html','cliente'].indexOf(pg)>=0,'d')+a2('admin.html','Treinador',['admin.html','admin'].indexOf(pg)>=0,'t')+'</nav><div class="sf"><a class="b" href="'+wz+'" target="_blank" rel="noopener">Falar no WhatsApp</a></div></aside><header class="tp"><button class="mb" id="shmb" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="tl" href="index.html"><img src="img/logo.png?v=9" alt="Spancerski Team"></a>'+(pg==''||pg=='index.html'||pg=='index'?'<div class="sr"><input id="shq" type="search" placeholder="Buscar programa..." aria-label="Buscar programa"></div><div class="sp"></div>':'<div class="sp"></div>')+'<a class="b s" href="cliente.html">Área do aluno</a></header>');
+ var nav,foot,lab,brand,topbtn;
+ if(ADMIN){
+  document.body.classList.add('adm');
+  nav=a2('#','Resumo',true,'t','t1')+a2('#','Programas',false,'s','t2')+a2('#','Acessos',false,'d','t3')+a2('#','Leads',false,'q','t4')+a2('#','Integração',false,'t','t5');
+  foot='<a class="b s" href="index.html" target="_blank" rel="noopener">Ver vitrine</a><a class="b" href="#" id="shout" style="margin-top:8px;display:none">Sair do painel</a>';
+  lab='MODO ADMINISTRADOR';brand='admin.html';topbtn='<span class="tg v" style="margin:0">Administrador</span>';
+ }else{
+  nav=a2('index.html#programas','Vitrine de programas',home,'s')+a2('index.html#quiz','Quiz: programa ideal',false,'q')+a2('cliente.html','Meus treinos (aluno)',['cliente.html','cliente'].indexOf(pg)>=0,'d');
+  foot='<a class="b" href="'+wz+'" target="_blank" rel="noopener">Falar no WhatsApp</a>';
+  lab='ÁREA DO ALUNO';brand='index.html';topbtn='<a class="b s" href="cliente.html">Entrar / Meus treinos</a>';
+ }
+ document.body.insertAdjacentHTML('afterbegin','<div class="shbk" id="shbk"></div><aside class="sd" id="shsd"><a class="brand" href="'+brand+'"><img src="img/logo.png?v=10" alt="Spancerski Team"></a><div class="mn">'+lab+'</div><nav>'+nav+'</nav><div class="sf">'+foot+'</div></aside><header class="tp"><button class="mb" id="shmb" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="tl" href="'+brand+'"><img src="img/logo.png?v=10" alt="Spancerski Team"></a>'+(!ADMIN&&(pg==''||pg=='index.html'||pg=='index')?'<div class="sr"><input id="shq" type="search" placeholder="Buscar programa..." aria-label="Buscar programa"></div><div class="sp"></div>':'<div class="sp"></div>')+topbtn+'</header>');
  $('shmb').onclick=function(){document.body.classList.toggle('mo')};$('shbk').onclick=function(){document.body.classList.remove('mo')};
- Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(l){l.addEventListener('click',function(){document.body.classList.remove('mo')})});
- document.body.insertAdjacentHTML('beforeend','<footer class="ft"><p><b>Spancerski Team</b> · Pagamento processado pela plataforma de checkout; este site não recebe dados de cartão.</p><p>Conteúdo educativo, sem promessa de resultado individual. Consulte um profissional de saúde antes de iniciar qualquer programa de exercícios. Você pode pedir a exclusão dos seus dados pelo WhatsApp.</p><p><a href="admin.html">Acesso do treinador</a></p></footer>');
+ Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(l){l.addEventListener('click',function(ev){document.body.classList.remove('mo');var t=l.getAttribute('data-tab');if(t){ev.preventDefault();var b=document.querySelector('#tabs [data-t="'+t+'"]');if(b)b.click();Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(x){x.classList.toggle('on',x===l)});window.scrollTo(0,0)}})});
+ if(!ADMIN)document.body.insertAdjacentHTML('beforeend','<footer class="ft"><p><b>Spancerski Team</b> · Pagamento processado pela plataforma de checkout; este site não recebe dados de cartão.</p><p>Conteúdo educativo, sem promessa de resultado individual. Consulte um profissional de saúde antes de iniciar qualquer programa de exercícios. Você pode pedir a exclusão dos seus dados pelo WhatsApp.</p></footer>');
  try{firebase.auth().getRedirectResult().catch(function(e){say('lmsg',authMsg(e),'er')})}catch(e){}
 });

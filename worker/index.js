@@ -4,6 +4,8 @@
 //   TOKEN   = senha longa inventada por você (vai no final da URL do webhook: ?t=TOKEN)
 //   SA_JSON = conteúdo inteiro do JSON da conta de serviço (recomendado)   OU
 //   FB_SECRET = segredo antigo do banco (só se a sua conta ainda mostrar essa opção)
+//   API_KEY  = (opcional) apiKey do firebase-config.js  } juntos, enviam o e-mail de acesso ao aluno
+//   SITE_URL = (opcional) endereço do site, ex.: https://teamspancerski-microsaas.pages.dev  } após a compra aprovada
 
 function b64u(buf) {
   let s = ''; const a = new Uint8Array(buf);
@@ -61,6 +63,12 @@ export default {
       const ids = [id].concat(String(prods[id].inclui || '').split(',').map((s) => s.trim()).filter(Boolean));
       for (const x of ids) await put('acessos/' + K + '/' + x, ok);
       await put('vendas/' + oid + '_' + id + '_' + (ok ? 'ok' : 'no'), { email, produto: id, preco: prods[id].preco || 0, status: ok ? 'ok' : 'no', t: Date.now() });
+    }
+    if (ok && win.length && env.API_KEY && env.SITE_URL) {
+      try {
+        const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + env.API_KEY, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requestType: 'EMAIL_SIGNIN', email, continueUrl: env.SITE_URL.replace(/\/$/, '') + '/cliente.html', canHandleCodeInApp: true }) });
+        if (!r.ok) await log({ res: 'liberado, mas e-mail falhou: ' + (await r.text()).slice(0, 300) });
+      } catch (e) {}
     }
     await log({ res: win.length ? 'liberado: ' + win.join(',') : 'NENHUM GATILHO BATEU', raw: raw.slice(0, 3000) });
     return new Response(win.length ? 'ok' : 'nenhum produto com esse gatilho');

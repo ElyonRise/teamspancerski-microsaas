@@ -109,3 +109,7 @@ th{background:rgba(255,255,255,.03)}tbody tr:hover{background:rgba(255,255,255,.
 .mt .mb{display:block;width:100%;max-width:420px;height:auto;border-radius:10px;margin:8px 0}
 .mt.pres p{margin:8px 0;font-size:14px;line-height:1.5}.mt.pres b{color:var(--ac2)}
 .mpv{display:flex;align-items:center;gap:12px;margin-top:10px}.mpv img{width:130px;max-width:42%;height:auto;border-radius:8px;flex:none}.mpv span{font:600 13px 'Space Grotesk',sans-serif;color:var(--ac2)}
+
+.adm .sd{border-right:2px solid #5722ae}.adm .sd nav a.on{background:#5722ae;color:#fff}.adm .tp{border-bottom:2px solid #5722ae}.adm .sd .mn{color:#b79af0}
+.sd .sf .b.s{margin-bottom:0}
+.dest{margin:26px 0}.dest .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.dest .card{padding:16px}.dest h3{margin:6px 0}
