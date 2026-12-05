@@ -1,0 +1,2779 @@
+{
+ "versao": 11,
+ "fonte": "videos.json (main 1203c78, 2026-11-29) — os 106 nomes são copiados exatamente; nenhum nome foi alterado.",
+ "total": 106,
+ "comVideoPesquisado": 40,
+ "semVideoPesquisado": 66,
+ "nota": "Os campos grupoMuscular, padraoMovimento, equipamento, nivel, instrucoes e errosComuns NÃO existem no repositório: nascem como 'não confirmado' / 'a validar pelo Jeronimo'. Nenhum grupo muscular, padrão de movimento, equipamento, instrução ou erro comum foi inventado. Todos os vídeos têm status 'pendente' até validação manual do Jeronimo; nenhum vídeo é incorporado (embed) até ser aprovado. 'Agachamento com apoio' (M8) não está entre os 106 e por isso não entra nesta biblioteca — o vídeo pesquisado para ele (bfSstlRtEQ0) vive só em modulos-mulheres.json (ver exercicios.md, pendência E-3).",
+ "aliases": {
+  "Agachamento sumo": "Agachamento sumô",
+  "Cachorro-passaro (bird dog)": "Cachorro-pássaro (bird dog)"
+ },
+ "exercicios": [
+  {
+   "id": "abdominal-bicicleta",
+   "nome": "Abdominal bicicleta",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "barriga-core-10-sem-pular",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=HWX93vAoLvw",
+    "youtubeId": "HWX93vAoLvw",
+    "thumb": "https://i.ytimg.com/vi/HWX93vAoLvw/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Hinge Health",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "abdominal-na-maquina",
+   "nome": "Abdominal na máquina",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "abdominal-na-polia",
+   "nome": "Abdominal na polia",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "abdominal-supra",
+   "nome": "Abdominal supra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "abducao-de-quadril-deitada-de-lado",
+   "nome": "Abdução de quadril deitada de lado",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "afundo-alternado",
+   "nome": "Afundo alternado",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "afundo-com-halteres",
+   "nome": "Afundo com halteres",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "afundo-reverso",
+   "nome": "Afundo reverso",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "pernas-gluteos-casa-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=s7RKlqL0lqk",
+    "youtubeId": "s7RKlqL0lqk",
+    "thumb": "https://i.ytimg.com/vi/s7RKlqL0lqk/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "versão NO STEP — validar se step é aceitável ou preferir versão no chão."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "agachamento-bulgaro",
+   "nome": "Agachamento búlgaro",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "pernas-gluteos-casa-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=qepBcFFMzhM",
+    "youtubeId": "qepBcFFMzhM",
+    "thumb": "https://i.ytimg.com/vi/qepBcFFMzhM/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "#TSfit",
+    "duracao": "~5 min — fora da faixa, a validar",
+    "observacao": "com cadeira, em casa."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "agachamento-com-elastico",
+   "nome": "Agachamento com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "agachamento-com-salto",
+   "nome": "Agachamento com salto",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "agachamento-goblet-com-halter",
+   "nome": "Agachamento goblet com halter",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "agachamento-isometrico-na-parede",
+   "nome": "Agachamento isométrico na parede",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "agachamento-livre",
+   "nome": "Agachamento livre",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "disposicao-energia-15",
+    "emagrecimento-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=pyKPIQJSTig",
+    "youtubeId": "pyKPIQJSTig",
+    "thumb": "https://i.ytimg.com/vi/pyKPIQJSTig/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "~10 min — fora da faixa, a validar",
+    "observacao": "peso corporal, em casa. Alternativa com barra (Treino Mestre rM6SDUdl9fs) — NÃO usar (módulo é sem equipamento)."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "agachamento-livre-com-barra",
+   "nome": "Agachamento livre com barra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "agachamento-no-hack",
+   "nome": "Agachamento no hack",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "agachamento-profundo-com-apoio",
+   "nome": "Agachamento profundo com apoio",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "baixo-impacto-iniciantes-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=MWPO9eM9kfk",
+    "youtubeId": "MWPO9eM9kfk",
+    "thumb": "https://i.ytimg.com/vi/MWPO9eM9kfk/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "apresentador Alex (Toronto)",
+    "duracao": "~5 min — fora da faixa, a validar",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "agachamento-sumo",
+   "nome": "Agachamento sumô",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "pernas-gluteos-casa-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=SozaXNWVZxA",
+    "youtubeId": "SozaXNWVZxA",
+    "thumb": "https://i.ytimg.com/vi/SozaXNWVZxA/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Tay Training (Taymila Miranda)",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY. Alternativa GxopjBtt9Mg."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "alongamento-de-peitoral-na-porta",
+   "nome": "Alongamento de peitoral na porta",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "linfedema-orientacao-geral"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=n5blyqxEX7c",
+    "youtubeId": "n5blyqxEX7c",
+    "thumb": "https://i.ytimg.com/vi/n5blyqxEX7c/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "alongamento-de-posteriores-de-coxa",
+   "nome": "Alongamento de posteriores de coxa",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "disposicao-energia-15"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=ykOlGxeEnr0",
+    "youtubeId": "ykOlGxeEnr0",
+    "thumb": "https://i.ytimg.com/vi/ykOlGxeEnr0/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Physical Therapy Videos / PTVideo.tv",
+    "duracao": "não confirmado",
+    "observacao": "sentado, 30s–1min."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "alongamento-do-flexor-do-quadril",
+   "nome": "Alongamento do flexor do quadril",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "baixo-impacto-iniciantes-mulheres",
+    "inchaco-pernas-mobilidade"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=s4W8QPNJe9I",
+    "youtubeId": "s4W8QPNJe9I",
+    "thumb": "https://i.ytimg.com/vi/s4W8QPNJe9I/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Dr. David Gusmão",
+    "duracao": "~14 min — fora da faixa, a validar",
+    "observacao": "rotina de 5 alongamentos, flexor aos 7:06."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "alongamento-do-pombo-adaptado",
+   "nome": "Alongamento do pombo (adaptado)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "mobilidade-bem-estar-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=ah90CmXus_I",
+    "youtubeId": "ah90CmXus_I",
+    "thumb": "https://i.ytimg.com/vi/ah90CmXus_I/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "1000 Posturas Fáceis de Yoga",
+    "duracao": "não confirmado",
+    "observacao": "postura completa; adaptação não demonstrada — validar."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "barra-fixa-assistida",
+   "nome": "Barra fixa assistida",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "bicicleta-ergometrica",
+   "nome": "Bicicleta ergométrica",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "burpee-adaptado-sem-salto",
+   "nome": "Burpee adaptado (sem salto)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "cachorro-olhando-para-baixo",
+   "nome": "Cachorro olhando para baixo",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "cachorro-passaro-bird-dog",
+   "nome": "Cachorro-pássaro (bird dog)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "baixo-impacto-iniciantes-mulheres",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=M_8k_xWoCOk",
+    "youtubeId": "M_8k_xWoCOk",
+    "thumb": "https://i.ytimg.com/vi/M_8k_xWoCOk/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY para bird dog em todos os módulos (inglês, antigo ~2011 — validar idioma/idade). Alternativa espanhola gIfU7JoXCN8 (~7 min) — só se Jeronimo aprovar."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "cadeira-abdutora",
+   "nome": "Cadeira abdutora",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "cadeira-extensora",
+   "nome": "Cadeira extensora",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "cadeira-flexora",
+   "nome": "Cadeira flexora",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "caminhada-do-fazendeiro-farmer-walk",
+   "nome": "Caminhada do fazendeiro (farmer walk)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "caminhada-lateral-com-mini-band",
+   "nome": "Caminhada lateral com mini band",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "inchaco-pernas-mobilidade"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=VuwNgZRlH1E",
+    "youtubeId": "VuwNgZRlH1E",
+    "thumb": "https://i.ytimg.com/vi/VuwNgZRlH1E/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "~6 min — fora da faixa, a validar",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "caminhada-leve",
+   "nome": "Caminhada leve",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "disposicao-energia-15",
+    "emagrecimento-15-mulheres",
+    "linfedema-orientacao-geral"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
+    "youtubeId": "Ey8f6VYNgZs",
+    "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Improved Health",
+    "duracao": "~18 min — fora da faixa, a validar",
+    "observacao": "rotina inteira, não demonstração isolada. PRIMARY para Caminhada leve (conflito com 2ZlnNl4Uje8 do M1: usar Ey8f6VYNgZs como único vídeo de Caminhada leve; 2ZlnNl4Uje8 fica como alternativa para Marcha)."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "coice-de-gluteo-com-elastico",
+   "nome": "Coice de glúteo com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "coice-de-gluteo-em-quatro-apoios",
+   "nome": "Coice de glúteo em quatro apoios",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "pernas-gluteos-casa-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=L5Fu_X9yhk4",
+    "youtubeId": "L5Fu_X9yhk4",
+    "thumb": "https://i.ytimg.com/vi/L5Fu_X9yhk4/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "~8 min — fora da faixa, a validar",
+    "observacao": "\"Coice no tapete\" a partir de 0:49."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "corrida-estacionaria",
+   "nome": "Corrida estacionária",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "crucifixo-inclinado-com-halteres",
+   "nome": "Crucifixo inclinado com halteres",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "crucifixo-invertido",
+   "nome": "Crucifixo invertido",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "crucifixo-na-maquina-peck-deck",
+   "nome": "Crucifixo na máquina (peck deck)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "circulos-de-ombro",
+   "nome": "Círculos de ombro",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "disposicao-energia-15",
+    "linfedema-orientacao-geral"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=XjoFLjp7Dsc",
+    "youtubeId": "XjoFLjp7Dsc",
+    "thumb": "https://i.ytimg.com/vi/XjoFLjp7Dsc/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "dead-bug",
+   "nome": "Dead bug",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "barriga-core-10-sem-pular",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=aL0c2eHtu4w",
+    "youtubeId": "aL0c2eHtu4w",
+    "thumb": "https://i.ytimg.com/vi/aL0c2eHtu4w/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Elite Performance Institute (Dr. Brian Damhoff)",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "desenvolvimento-com-barra",
+   "nome": "Desenvolvimento com barra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "desenvolvimento-de-ombros-com-elastico",
+   "nome": "Desenvolvimento de ombros com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "desenvolvimento-de-ombros-com-halteres",
+   "nome": "Desenvolvimento de ombros com halteres",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=dgnvHzvNOIk",
+    "youtubeId": "dgnvHzvNOIk",
+    "thumb": "https://i.ytimg.com/vi/dgnvHzvNOIk/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Talles Sucesso",
+    "duracao": "não confirmado. Alternativa --YGrdVr4Vg",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "desenvolvimento-na-maquina",
+   "nome": "Desenvolvimento na máquina",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "elevacao-de-panturrilha-em-pe",
+   "nome": "Elevação de panturrilha em pé",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "inchaco-pernas-mobilidade",
+    "pernas-gluteos-casa-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=uh2mvqe9umc",
+    "youtubeId": "uh2mvqe9umc",
+    "thumb": "https://i.ytimg.com/vi/uh2mvqe9umc/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado (provável >2 min)",
+    "observacao": "título com tom inadequado (\"MONSTRUOSAS\") — validar. Alternativa -M4-G8p8fmc."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "elevacao-de-pernas-deitada",
+   "nome": "Elevação de pernas deitada",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "barriga-core-10-sem-pular"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=0tzBVqiDwSs",
+    "youtubeId": "0tzBVqiDwSs",
+    "thumb": "https://i.ytimg.com/vi/0tzBVqiDwSs/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Fit Father Project",
+    "duracao": "não confirmado",
+    "observacao": "demonstrado em banco/cama, canal voltado a homens — validar tom. Alternativa l4kQd9eWclE (Howcast)."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "elevacao-lateral",
+   "nome": "Elevação lateral",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=jannLx4RxKo",
+    "youtubeId": "jannLx4RxKo",
+    "thumb": "https://i.ytimg.com/vi/jannLx4RxKo/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "elevacao-pelvica-com-barra",
+   "nome": "Elevação pélvica com barra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "encolhimento",
+   "nome": "Encolhimento",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "equilibrio-unipodal",
+   "nome": "Equilíbrio unipodal",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "escalador-mountain-climber",
+   "nome": "Escalador (mountain climber)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "emagrecimento-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=CQk4MHY2_Tc",
+    "youtubeId": "CQk4MHY2_Tc",
+    "thumb": "https://i.ytimg.com/vi/CQk4MHY2_Tc/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Runna (a confirmar)",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "extensao-de-triceps-com-elastico",
+   "nome": "Extensão de tríceps com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "extensao-lombar-deitada-superman",
+   "nome": "Extensão lombar deitada (superman)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "face-pull-com-elastico",
+   "nome": "Face pull com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "face-pull-na-polia",
+   "nome": "Face pull na polia",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "flexao-de-bracos",
+   "nome": "Flexão de braços",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "flexao-de-bracos-com-joelhos-apoiados",
+   "nome": "Flexão de braços com joelhos apoiados",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "emagrecimento-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=TvHKKSpnXbA",
+    "youtubeId": "TvHKKSpnXbA",
+    "thumb": "https://i.ytimg.com/vi/TvHKKSpnXbA/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "único dedicado encontrado era Short qBtAHwwDrfQ — rejeitado."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "flexao-de-bracos-inclinada",
+   "nome": "Flexão de braços inclinada",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=9ozLIq3Nmkw",
+    "youtubeId": "9ozLIq3Nmkw",
+    "thumb": "https://i.ytimg.com/vi/9ozLIq3Nmkw/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Tay Training",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "gato-camelo",
+   "nome": "Gato-camelo",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "disposicao-energia-15",
+    "linfedema-orientacao-geral",
+    "mobilidade-bem-estar-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+    "youtubeId": "YPFu9Rw-aRc",
+    "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY em todos os módulos."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "hidrante-fire-hydrant",
+   "nome": "Hidrante (fire hydrant)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "leg-press-45",
+   "nome": "Leg press 45°",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "levantamento-terra",
+   "nome": "Levantamento terra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "levantamento-terra-romeno-com-halteres",
+   "nome": "Levantamento terra romeno com halteres",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "marcha-com-joelho-alto",
+   "nome": "Marcha com joelho alto",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "disposicao-energia-15",
+    "emagrecimento-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=48rixjcYQHc",
+    "youtubeId": "48rixjcYQHc",
+    "thumb": "https://i.ytimg.com/vi/48rixjcYQHc/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "~15 min — fora da faixa, a validar",
+    "observacao": "marcha no lugar a 0:19 e 7:39; treino em pé sem saltos."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "mergulho-de-triceps-no-banco",
+   "nome": "Mergulho de tríceps no banco",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=cLN1jBZGiN4",
+    "youtubeId": "cLN1jBZGiN4",
+    "thumb": "https://i.ytimg.com/vi/cLN1jBZGiN4/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "~4–5 min — fora da faixa, a validar",
+    "observacao": "\"Mergulho na cadeira/sofá\"."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "mesa-flexora",
+   "nome": "Mesa flexora",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "mobilidade-de-quadril-90-90",
+   "nome": "Mobilidade de quadril 90/90",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "linfedema-orientacao-geral",
+    "mobilidade-bem-estar-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=j3AL5h1gTeQ",
+    "youtubeId": "j3AL5h1gTeQ",
+    "thumb": "https://i.ytimg.com/vi/j3AL5h1gTeQ/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY. Alternativa xs-LZAHnD3o (Smart Muscle Lab, ~6 min)."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "mobilidade-de-tornozelo-na-parede",
+   "nome": "Mobilidade de tornozelo na parede",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "inchaco-pernas-mobilidade",
+    "mobilidade-bem-estar-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=qfYK67wfcLM",
+    "youtubeId": "qfYK67wfcLM",
+    "thumb": "https://i.ytimg.com/vi/qfYK67wfcLM/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "GOWOD",
+    "duracao": "~2 min (não confirmado)",
+    "observacao": "PRIMARY (rotina de 5 exercícios). Alternativa CRgmHELYh3A (knee-to-wall dedicado). Alternativa panturrilha: ltH2dnWUnPY (YouFisio)."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "pallof-press-com-elastico",
+   "nome": "Pallof press com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "panturrilha-no-leg-press",
+   "nome": "Panturrilha no leg press",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "panturrilha-sentada",
+   "nome": "Panturrilha sentada",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "passada-lateral",
+   "nome": "Passada lateral",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "polichinelo",
+   "nome": "Polichinelo",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "emagrecimento-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=S2uqQ9zHZMc",
+    "youtubeId": "S2uqQ9zHZMc",
+    "thumb": "https://i.ytimg.com/vi/S2uqQ9zHZMc/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Smart Fit (profª Amanda Alencar)",
+    "duracao": "não confirmado",
+    "observacao": "variação adaptada sem salto no artigo."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "ponte-de-gluteos",
+   "nome": "Ponte de glúteos",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "baixo-impacto-iniciantes-mulheres",
+    "desafio-7-dias-mulheres",
+    "emagrecimento-15-mulheres",
+    "inchaco-pernas-mobilidade"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=6LThpnVWas0",
+    "youtubeId": "6LThpnVWas0",
+    "thumb": "https://i.ytimg.com/vi/6LThpnVWas0/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "MyProtein (a confirmar)",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY para Ponte de glúteos em todos os módulos."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "ponte-de-gluteos-unilateral",
+   "nome": "Ponte de glúteos unilateral",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "pernas-gluteos-casa-15-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=epusC6u8bu8",
+    "youtubeId": "epusC6u8bu8",
+    "thumb": "https://i.ytimg.com/vi/epusC6u8bu8/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "descrição cobre unilateral explicitamente."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "posicao-da-crianca",
+   "nome": "Posição da criança",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "linfedema-orientacao-geral",
+    "mobilidade-bem-estar-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=Lk5lVVIM3JM",
+    "youtubeId": "Lk5lVVIM3JM",
+    "thumb": "https://i.ytimg.com/vi/Lk5lVVIM3JM/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Carla Bricaire — Yoga em Casa",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "prancha",
+   "nome": "Prancha",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "barriga-core-10-sem-pular",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=YBOXaSVswP0",
+    "youtubeId": "YBOXaSVswP0",
+    "thumb": "https://i.ytimg.com/vi/YBOXaSVswP0/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Smart Fit (profª Amanda Alencar)",
+    "duracao": "não confirmado",
+    "observacao": "PRIMARY."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "prancha-com-joelhos-apoiados",
+   "nome": "Prancha com joelhos apoiados",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "barriga-core-10-sem-pular",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=4HQoS-Z3rWU",
+    "youtubeId": "4HQoS-Z3rWU",
+    "thumb": "https://i.ytimg.com/vi/4HQoS-Z3rWU/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Simply Young",
+    "duracao": "não confirmado",
+    "observacao": "nível 1, mãos e joelhos."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "prancha-com-toque-no-ombro",
+   "nome": "Prancha com toque no ombro",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "prancha-lateral",
+   "nome": "Prancha lateral",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "barriga-core-10-sem-pular"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=IXRr5j50nys",
+    "youtubeId": "IXRr5j50nys",
+    "thumb": "https://i.ytimg.com/vi/IXRr5j50nys/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "Treino em Foco (Prof. Dr. João Moura)",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "pullover-na-polia",
+   "nome": "Pullover na polia",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "puxada-frontal",
+   "nome": "Puxada frontal",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "remada-baixa",
+   "nome": "Remada baixa",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "remada-com-elastico",
+   "nome": "Remada com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "remada-curvada-com-barra",
+   "nome": "Remada curvada com barra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "remada-curvada-com-mochila-ou-garrafas",
+   "nome": "Remada curvada com mochila ou garrafas",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=Leh5USTxfNk",
+    "youtubeId": "Leh5USTxfNk",
+    "thumb": "https://i.ytimg.com/vi/Leh5USTxfNk/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "O Cara Cinza",
+    "duracao": "não confirmado",
+    "observacao": "cobre mochila, NÃO garrafas — validar."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "remada-na-maquina",
+   "nome": "Remada na máquina",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "remada-unilateral-com-halter",
+   "nome": "Remada unilateral com halter",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "rosca-biceps-com-elastico",
+   "nome": "Rosca bíceps com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "rosca-direta-com-barra",
+   "nome": "Rosca direta com barra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "rosca-direta-com-halteres",
+   "nome": "Rosca direta com halteres",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=L78DMyr41iQ",
+    "youtubeId": "L78DMyr41iQ",
+    "thumb": "https://i.ytimg.com/vi/L78DMyr41iQ/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "vídeo multi-exercício, rosca aos 3:59."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "rosca-martelo",
+   "nome": "Rosca martelo",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "rosca-na-polia",
+   "nome": "Rosca na polia",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "rotacao-toracica-em-quatro-apoios",
+   "nome": "Rotação torácica em quatro apoios",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "desafio-7-dias-mulheres",
+    "mobilidade-bem-estar-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=k9eXso8IyZE",
+    "youtubeId": "k9eXso8IyZE",
+    "thumb": "https://i.ytimg.com/vi/k9eXso8IyZE/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "1000 Posturas Fáceis de Yoga",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "sentar-e-levantar-da-cadeira",
+   "nome": "Sentar e levantar da cadeira",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "baixo-impacto-iniciantes-mulheres",
+    "desafio-7-dias-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+    "youtubeId": "ITv-_BkcrD0",
+    "thumb": "https://i.ytimg.com/vi/ITv-_BkcrD0/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": "demonstração dedicada, 2 séries de 10."
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "stiff-com-barra",
+   "nome": "Stiff com barra",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "stiff-com-elastico",
+   "nome": "Stiff com elástico",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "subida-no-degrau-step-up",
+   "nome": "Subida no degrau (step-up)",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "supino-com-halteres-no-chao",
+   "nome": "Supino com halteres no chão",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "supino-inclinado-com-halteres",
+   "nome": "Supino inclinado com halteres",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "supino-na-maquina",
+   "nome": "Supino na máquina",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "supino-reto",
+   "nome": "Supino reto",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "triceps-frances-com-halter",
+   "nome": "Tríceps francês com halter",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [
+    "bracos-postura-10-mulheres"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=lA58ysSA-m0",
+    "youtubeId": "lA58ysSA-m0",
+    "thumb": "https://i.ytimg.com/vi/lA58ysSA-m0/hqdefault.jpg",
+    "status": "pendente",
+    "canal": "canal não confirmado",
+    "duracao": "não confirmado",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
+  },
+  {
+   "id": "triceps-na-polia",
+   "nome": "Tríceps na polia",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  },
+  {
+   "id": "triceps-testa",
+   "nome": "Tríceps testa",
+   "grupoMuscular": "não confirmado",
+   "padraoMovimento": "não confirmado",
+   "equipamento": "não confirmado",
+   "nivel": "a validar pelo Jeronimo",
+   "instrucoes": "a validar pelo Jeronimo",
+   "errosComuns": [
+    "a validar pelo Jeronimo"
+   ],
+   "variacoes": [],
+   "modulos": [],
+   "video": {
+    "url": "",
+    "youtubeId": "",
+    "thumb": "",
+    "status": "pendente",
+    "canal": "",
+    "duracao": "",
+    "observacao": ""
+   },
+   "fonte": "videos.json (main 1203c78, 2026-11-29)",
+   "fonteVideo": ""
+  }
+ ]
+}
