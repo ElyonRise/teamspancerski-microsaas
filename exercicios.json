@@ -4,7 +4,7 @@
  "total": 106,
  "comVideoPesquisado": 40,
  "semVideoPesquisado": 66,
- "nota": "Os campos grupoMuscular, padraoMovimento, equipamento, nivel, instrucoes e errosComuns NÃO existem no repositório: nascem como 'não confirmado' / 'a validar pelo Jeronimo'. Nenhum grupo muscular, padrão de movimento, equipamento, instrução ou erro comum foi inventado. Todos os vídeos têm status 'pendente' até validação manual do Jeronimo; nenhum vídeo é incorporado (embed) até ser aprovado. 'Agachamento com apoio' (M8) não está entre os 106 e por isso não entra nesta biblioteca — o vídeo pesquisado para ele (bfSstlRtEQ0) vive só em modulos-mulheres.json (ver exercicios.md, pendência E-3).",
+ "nota": "Os campos grupoMuscular, padraoMovimento, equipamento, nivel, instrucoes e errosComuns NÃO existem no repositório: nascem como 'não confirmado' / 'a validar pelo Jeronimo'. Nenhum grupo muscular, padrão de movimento, equipamento, instrução ou erro comum foi inventado. 40 vídeos foram validados e aprovados por Jeronimo em 2026-12-05 (validação E-2); os demais vídeos seguem com status 'pendente' até validação manual dele; nenhum vídeo é incorporado (embed) até ser aprovado. 'Agachamento com apoio' (M8) não está entre os 106 e por isso não entra nesta biblioteca — o vídeo pesquisado para ele (bfSstlRtEQ0) vive só em modulos-mulheres.json (ver exercicios.md, pendência E-3).",
  "aliases": {
   "Agachamento sumo": "Agachamento sumô",
   "Cachorro-passaro (bird dog)": "Cachorro-pássaro (bird dog)"
