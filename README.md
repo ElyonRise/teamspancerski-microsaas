@@ -41,3 +41,12 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `cliente.html` — painel do aluno (`#dash-aluno`); o aluno nunca vê rota, botão ou dado administrativo
 - `admin.html` — abas `t10` Alunos, `t11` Indicadores, `t12` Relatórios e auditoria; ganchos de auditoria nas ações existentes
 - `docs/validacao-etapa-6.md` — verificações da Etapa 6
+
+## Documentação (Etapa 7 — Testes, revisão e entrega)
+
+- `TESTES.md` — testes finais executados, resultados, falhas corrigidas e as que ficaram (validador 194/195 + smoke 56/56)
+- `RELATORIO-FINAL.md` — relatório completo da reconstrução (todas as etapas, arquivos, testes, pendências consolidadas P-1–P-8, M-1–M-4, E-1–E-6, T-1–T-10, D-1–D-8, F-7-01/F-7-02, riscos, próximos passos e o roteiro histórico do destrave do 403 (resolvido em 2026-12-05 com a instalação do app) e da execução dos 7 PRs)
+- `PR-DESCRIPTION-FINAL.md` — texto do PR final (`feature/reconstrucao-completa` → `main`)
+- `COMMITS-FINAL.md` — commits atômicos planejados de todas as etapas e a ordem de execução dos PRs
+- `docs/validacao-etapa-7.md` — verificações da Etapa 7
+- **Nenhum arquivo de produção mudou nesta etapa**: o build é byte a byte idêntico ao da Etapa 6, exceto pelos documentos acima. As Etapas 2–6 já estão na main (PRs #1–#6 mergeados em 2026-12-05); nada foi publicado em produção; merge e deploy dependem de aprovação explícita do Jeronimo.
