@@ -1,12 +1,206 @@
-﻿{
+{
  "rules": {
-  ".read": false, ".write": false,
-  "leads": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", "$id": { ".write": "!data.exists() && newData.exists()", ".validate": "newData.hasChildren(['nome','whats'])" } },
-  "funil": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", "$id": { ".write": "!data.exists() && newData.exists()", ".validate": "newData.hasChildren(['tipo','t'])" } },
-  "produtos": { ".read": true, ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true" },
-  "conteudo": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", "$p": { ".read": "auth != null && auth.token.email_verified == true && root.child('acessos').child(auth.token.email.replace('.', ',')).child($p).val() == true" } },
-  "acessos": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", "$e": { ".read": "auth != null && auth.token.email_verified == true && auth.token.email.replace('.', ',') == $e" } },
-  "vendas": { ".read": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true", ".write": "auth != null && auth.token.email == 'iksrecnapsj@gmail.com' && auth.token.email_verified == true" }
+  ".read": false,
+  ".write": false,
+  "acessos": {
+   "$e": {
+    ".read": "auth != null && auth.token.email_verified == true && auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') == $e"
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "acessosUid": {
+   "$uid": {
+    "$p": {
+     ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'admin' || (auth.uid == $uid && (!newData.exists() || (newData.val() == true && root.child('acessos').child(auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')).child($p).val() == true))))"
+    },
+    ".read": "auth != null && auth.uid == $uid"
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "auditoria": {
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "conteudo": {
+   "$p": {
+    ".read": "auth != null && auth.token.email_verified == true && (root.child('acessosUid').child(auth.uid).child($p).val() == true || root.child('acessos').child(auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')).child($p).val() == true)"
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "execucoes": {
+   "$uid": {
+    ".read": "auth != null && auth.uid == $uid",
+    ".write": "auth != null && auth.uid == $uid"
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "exercicios": {
+   ".read": true,
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "funil": {
+   "$id": {
+    "$other": {
+     ".validate": false
+    },
+    ".validate": "newData.hasChildren(['tipo', 't'])",
+    ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin') || (!data.exists() && newData.exists())",
+    "id": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "ref": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "t": {
+     ".validate": "newData.isNumber()"
+    },
+    "tipo": {
+     ".validate": "newData.val() == 'view' || newData.val() == 'checkout' || newData.val() == 'quiz'"
+    },
+    "utm_campaign": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "utm_medium": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "utm_source": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    }
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "leads": {
+   "$id": {
+    "$other": {
+     ".validate": false
+    },
+    ".validate": "newData.hasChildren(['nome', 'whats', 'criado'])",
+    ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin') || (!data.exists() && newData.exists())",
+    "criado": {
+     ".validate": "newData.isNumber()"
+    },
+    "email": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "nome": {
+     ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+    },
+    "origem": {
+     ".validate": "newData.isString() && newData.val().length <= 40"
+    },
+    "ref": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "utm_campaign": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "utm_medium": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "utm_source": {
+     ".validate": "newData.isString() && newData.val().length <= 120"
+    },
+    "whats": {
+     ".validate": "newData.isString() && newData.val().matches(/^[0-9]{10,15}$/)"
+    }
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "logs": {
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+   ".write": false
+  },
+  "medidas": {
+   "$uid": {
+    ".read": "auth != null && auth.uid == $uid",
+    ".write": "auth != null && auth.uid == $uid"
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "metodos": {
+   ".read": true,
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "prescricoes": {
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "produtos": {
+   "$id": {
+    "ativo": {
+     ".validate": "newData.isBoolean()"
+    },
+    "categoria": {
+     ".validate": "newData.isString()"
+    },
+    "desc": {
+     ".validate": "newData.isString()"
+    },
+    "duracao": {
+     ".validate": "newData.isString()"
+    },
+    "gatilho": {
+     ".validate": "newData.isString()"
+    },
+    "img": {
+     ".validate": "newData.isString()"
+    },
+    "inclui": {
+     ".validate": "newData.isString()"
+    },
+    "link": {
+     ".validate": "newData.isString()"
+    },
+    "modalidade": {
+     ".validate": "newData.isString()"
+    },
+    "nivel": {
+     ".validate": "newData.isString()"
+    },
+    "objetivo": {
+     ".validate": "newData.isString()"
+    },
+    "preco": {
+     ".validate": "newData.isNumber() && newData.val() >= 0"
+    },
+    "titulo": {
+     ".validate": "newData.isString()"
+    }
+   },
+   ".read": true,
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "users": {
+   "$uid": {
+    "$other": {
+     ".validate": false
+    },
+    ".read": "auth != null && auth.uid == $uid",
+    ".validate": "newData.hasChildren(['email', 'role', 'ativo'])",
+    ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'admin' || (auth.uid == $uid && ((!data.exists() && newData.child('role').val() == 'aluno' && newData.child('email').val() == auth.token.email && newData.child('ativo').val() == true) || (data.exists() && newData.child('role').val() == data.child('role').val() && newData.child('ativo').val() == data.child('ativo').val() && newData.child('email').val() == auth.token.email))))",
+    "ativo": {
+     ".validate": "newData.isBoolean()"
+    },
+    "criadoEm": {
+     ".validate": "newData.isNumber()"
+    },
+    "email": {
+     ".validate": "newData.isString() && newData.val().length > 3 && newData.val().length <= 120"
+    },
+    "role": {
+     ".validate": "newData.val() == 'aluno' || newData.val() == 'admin'"
+    },
+    "ultimoLogin": {
+     ".validate": "newData.isNumber()"
+    }
+   },
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  },
+  "vendas": {
+   ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+   ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+  }
  }
 }
-
