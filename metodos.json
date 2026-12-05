@@ -15,8 +15,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "preparação — movimentos leves",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/aquecimento.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/aquecimento.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -31,8 +31,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "mobilidade — alongamento sustentado",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/alongamento.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/alongamento.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -47,8 +47,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "mobilidade — fluxo contínuo",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/fluxo.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/fluxo.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -63,8 +63,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "aeróbio contínuo",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/cardio.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/cardio.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -79,8 +79,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "resistência — circuito com voltas",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/circuito.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/circuito.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -95,8 +95,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "intervalos cronometrados",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/intervalado.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/intervalado.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -111,8 +111,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "volume máximo em tempo fixo",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/amrap.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/amrap.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -127,8 +127,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "densidade — um exercício por minuto",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/emom.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/emom.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -143,8 +143,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "sequência de três exercícios",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/triset.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/triset.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -159,8 +159,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "sequência de dois exercícios",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/biset.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/biset.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -175,8 +175,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "progressão de carga com repetições decrescentes",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/piramide.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/piramide.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -191,8 +191,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "contração sustentada",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/isometria.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/isometria.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -207,8 +207,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "velocidade controlada",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/tempo.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/tempo.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -223,8 +223,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "pausa na contração máxima",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/pico.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/pico.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -239,8 +239,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "um lado por vez",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/unilateral.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/unilateral.svg",
     "status": "a validar"
    },
    "ativo": true,
@@ -255,8 +255,8 @@
    "nivel": "a definir pelo Jeronimo",
    "tipoDeEstimulo": "séries por exercício",
    "capa": {
-    "tipo": "tipografica",
-    "arquivo": "img/capas-metodos/series.svg",
+    "tipo": "foto",
+    "arquivo": "img/capas-foto-metodos/series.svg",
     "status": "a validar"
    },
    "ativo": true,
