@@ -1,14 +1,8 @@
-var C={estetica:'Estética e transformação',emagrecimento:'Emagrecimento',casa:'Treino em casa',academia:'Academia',mulheres:'Mulheres e fases da vida',qualidade:'Qualidade de vida'};
-function $(i){return document.getElementById(i)}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
-function R(n){return 'R$ '+Number(n||0).toFixed(2).replace('.',',')}
-function DB(p){return firebase.database().ref(p)}
-function capa(p){return p.id?'img/capas/'+encodeURIComponent(p.id)+'.svg?v=10':(p.img||'img/capa-'+(C[p.categoria]?p.categoria:'qualidade')+'.svg')}
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName=='IMG'&&!t.dataset.fb&&/img\/capas\//.test(t.src)){t.dataset.fb='1';var k=t.getAttribute('data-cat');t.src='img/capa-'+(C[k]?k:'qualidade')+'.svg'}},true);
-function emailKey(e){return String(e||'').trim().toLowerCase().replace(/\./g,',')}
-function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','ref'].forEach(function(k){try{if(q.get(k))localStorage.setItem(k,q.get(k));if(localStorage.getItem(k))o[k]=localStorage.getItem(k)}catch(e){}});return o}
-function funil(t,id){try{var o=utm();o.tipo=t;o.id=id||'';o.t=Date.now();DB('funil').push(o)}catch(e){}}
-function zap(m){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(m)}
+/* app.js — casca (menu lateral/topo), auth e mensagens de erro.
+   Etapa 2 — Fundação: os utilitários compartilhados (C, NV, MD, $, esc, R, DB,
+   capa, emailKey, utm, funil, zap) e os papéis (TS.*) vivem em shared.js,
+   carregado ANTES deste arquivo em todas as páginas. Nada aqui muda de
+   comportamento; só o local da definição mudou. */
 /* ---------- mensagens de erro de login em português ---------- */
 function authMsg(e){var c=(e&&e.code)||'',h=location.hostname;
  var m={'auth/unauthorized-domain':'Domínio não autorizado no Firebase. Vá em Firebase → Authentication → Configurações → Domínios autorizados → Adicionar domínio e inclua: '+h,
@@ -52,7 +46,7 @@ document.addEventListener('DOMContentLoaded',function(){
   foot='<a class="b" href="'+wz+'" target="_blank" rel="noopener">Falar no WhatsApp</a>';
   lab='ÁREA DO ALUNO';brand='index.html';topbtn='<a class="b s" href="cliente.html">Entrar / Meus treinos</a>';
  }
- document.body.insertAdjacentHTML('afterbegin','<div class="shbk" id="shbk"></div><aside class="sd" id="shsd"><a class="brand" href="'+brand+'"><img src="img/logo.png?v=10" alt="Spancerski Team"></a><div class="mn">'+lab+'</div><nav>'+nav+'</nav><div class="sf">'+foot+'</div></aside><header class="tp"><button class="mb" id="shmb" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="tl" href="'+brand+'"><img src="img/logo.png?v=10" alt="Spancerski Team"></a>'+(!ADMIN&&(pg==''||pg=='index.html'||pg=='index')?'<div class="sr"><input id="shq" type="search" placeholder="Buscar programa..." aria-label="Buscar programa"></div><div class="sp"></div>':'<div class="sp"></div>')+topbtn+'</header>');
+ document.body.insertAdjacentHTML('afterbegin','<div class="shbk" id="shbk"></div><aside class="sd" id="shsd"><a class="brand" href="'+brand+'"><img src="img/logo.png?v=11" alt="Spancerski Team"></a><div class="mn">'+lab+'</div><nav>'+nav+'</nav><div class="sf">'+foot+'</div></aside><header class="tp"><button class="mb" id="shmb" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="tl" href="'+brand+'"><img src="img/logo.png?v=11" alt="Spancerski Team"></a>'+(!ADMIN&&(pg==''||pg=='index.html'||pg=='index')?'<div class="sr"><input id="shq" type="search" placeholder="Buscar programa..." aria-label="Buscar programa"></div><div class="sp"></div>':'<div class="sp"></div>')+topbtn+'</header>');
  $('shmb').onclick=function(){document.body.classList.toggle('mo')};$('shbk').onclick=function(){document.body.classList.remove('mo')};
  Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(l){l.addEventListener('click',function(ev){document.body.classList.remove('mo');var t=l.getAttribute('data-tab');if(t){ev.preventDefault();var b=document.querySelector('#tabs [data-t="'+t+'"]');if(b)b.click();Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(x){x.classList.toggle('on',x===l)});window.scrollTo(0,0)}})});
  if(!ADMIN)document.body.insertAdjacentHTML('beforeend','<footer class="ft"><p><b>Spancerski Team</b> · Pagamento processado pela plataforma de checkout; este site não recebe dados de cartão.</p><p>Conteúdo educativo, sem promessa de resultado individual. Consulte um profissional de saúde antes de iniciar qualquer programa de exercícios. Você pode pedir a exclusão dos seus dados pelo WhatsApp.</p></footer>');
