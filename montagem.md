@@ -83,7 +83,7 @@ emom 1 — os 16 métodos aparecem.
   trecho → PR → atribuir.
 - Modelos de programas liberados: se o aluno já tem acesso ao programa
   (`acessos`), a Área do aluno mostra a "versão estruturada (modelo v1)"
-  dele, em somente leitura, com registro de execução local.
+  dele, em somente leitura, com registro de execução no banco (Etapa 8-3).
 
 ## Etapa 8-1 — Edição real: a aba t9 salva no banco (2026-12-05)
 
@@ -114,16 +114,17 @@ Branch: `feature/admin-edicao-real` (a partir da main `5cbc66bd`).
   `treino-estruturado-` evita colisão com ids de produto; o espelho
   usa o próprio `prescId` (prefixo `presc-`), que nunca é id de
   produto. A leitura direta de `prescricoes/{uid}/{id}` pelo próprio
-  aluno é a mudança de regra da Etapa 3 desta Etapa 8 (com guia de
-  publicação); sem ela publicada, o aluno só vê a prescrição via
-  espelho — fallback funcional e documentado.
+  aluno é a mudança de regra da Etapa 8-3 (neste PR, com guia de
+  publicação em `docs/regras-migracao-etapa-8.md`); sem ela publicada, o
+  aluno só vê a prescrição via espelho — fallback funcional e
+  documentado.
 - **Área do aluno**: `renderTreinosAluno()` junta as prescrições do
   banco com as locais (o banco vence em caso de mesmo id) e redesenha
   quando elas chegam; `treinoDePresc()` prefere o instantâneo do
   espelho. O dashboard do aluno (`dashboards.js`) inclui as prescrições
-  do banco no treino do dia, no histórico e na evolução. O registro de
-  execução continua só neste aparelho; a prescrição continua somente
-  leitura para o aluno.
+  do banco no treino do dia, no histórico e na evolução. Desde a Etapa
+  8-3, o registro de execução vai para o banco (`execucoes/{uid}`) com
+  cópia local; a prescrição continua somente leitura para o aluno.
 - **Auditoria**: cada ação (salvar, atribuir, revogar, nova versão,
   duplicar) é registrada em `auditoria/` no banco (só admin) e no log
   local da t12. A lista da t12 ainda lê só o log local.
@@ -172,14 +173,14 @@ conteúdos e regras já existentes, ou parâmetros "a validar pelo Jeronimo".
 - **T-4** Prescrição (frequência/progressão) dos 44 vive em
   `conteudo/{id}.prescricao` (RTDB, fora do repositório): `prescricao: []`
   nos modelos, com a origem registrada em `prescricaoNota`.
-- **T-5** Migração para o servidor: **resolvida para a aba t9 na Etapa
-  8-1** (modelos em `conteudo/treino-estruturado-*`, atribuições em
-  `prescricoes/` + espelho em `conteudo/` + concessão em `acessosUid/`,
-  auditoria em `auditoria/`). Falta: a regra que deixa o aluno ler
-  `prescricoes/{uid}/{id}` direto (Etapa 3 desta Etapa 8, com guia de
-  publicação) e a escrita de execuções no servidor (`execucoes/` —
-  hoje só neste aparelho). A gestão de alunos (t10) e a auditoria da
-  t12 continuam em rascunho local + trecho.
+- **T-5** Migração para o servidor: **resolvida na Etapa 8** — t9 salva
+  e atribui no banco (Etapa 8-1); execução e medidas do aluno migram
+  para `execucoes/{uid}` e `medidas/{uid}` com sync local sem duplicar
+  (Etapa 8-3); a regra que deixa o aluno ler `prescricoes/{uid}/{id}`
+  direto está no arquivo neste PR, aguardando publicação no console
+  (Etapa 8-3, guia em `docs/regras-migracao-etapa-8.md`). A gestão de
+  alunos (t10) lê a visão do aluno do banco desde a Etapa 8-3; ativar/
+  desativar continua em rascunho local + trecho.
 - **T-6** "Agachamento com apoio" (M8) não está entre os 106 exercícios
   (pendência E-3 da Etapa 4, herdada): `exercicioId: null` no modelo.
 - **T-7** Vídeos dos módulos seguem todos `pendente` (herdado das Etapas
@@ -190,10 +191,31 @@ conteúdos e regras já existentes, ou parâmetros "a validar pelo Jeronimo".
   não foi conferida em navegador (validação estática nesta etapa).
 - **T-10** O campo `metodoSugeridoPor` dos blocos novos registra a fonte
   da sugestão; blocos migrados registram a origem em `migracao`.
-- **T-11** (Etapa 8-1) Regra pendente de publicação: `prescricoes/{uid}/
-  {id}` legível pelo próprio aluno (Etapa 3 desta Etapa 8, com guia de
-  publicação). Sem ela, o aluno lê a prescrição via espelho em
-  `conteudo/{prescId}` — funcional, mas indireto; com ela, o espelho
-  pode deixar de ser o caminho principal. A lista de auditoria da t12
-  ainda lê só o log local — os registros em `auditoria/` no banco não
-  têm tela.
+- **T-11** (Etapa 8-3) Regra no arquivo, pendente de publicação:
+  `prescricoes/{uid}/{id}` legível pelo próprio aluno + leitura pública
+  de `conteudo/modulos-mulheres/` (guia em
+  `docs/regras-migracao-etapa-8.md`). Sem publicar, o aluno lê a
+  prescrição via espelho em `conteudo/{prescId}` e a vitrine lê
+  `modulos-mulheres.json` — funcional, mas indireto. A t12 lista a
+  auditoria do banco desde a Etapa 8-2 (com filtro e paginação desde a
+  Etapa 8-3).
+
+## Etapa 8-3 — Leitura direta da prescrição + migração da execução (2026-12-05)
+
+- **Regras** (`database.rules.json`, só no arquivo): `prescricoes/$uid`
+  com `.read: auth.uid == $uid` e `conteudo/modulos-mulheres` com
+  `.read: true` (só esse prefixo). Guia de publicação em
+  `docs/regras-migracao-etapa-8.md` (backup, Publicar, rollback).
+- **Leitura do aluno**: `carregarPrescricoesBanco()` tenta a leitura
+  direta de `prescricoes/{uid}` e mescla com a lista do espelho (a direta
+  é canônica para status/revogada); sem a regra publicada, segue só o
+  espelho.
+- **Execução e medidas no banco**: `registrarExecucao()` salva local e
+  espelha em `execucoes/{uid}/{prescId}/{ref}` (RPE 0–10 validado);
+  `sincronizarExecucoesBanco83()` sobe o local existente sem duplicar;
+  `carregarExecucaoBanco83()` lê do banco com fallback local; o mesmo
+  para medidas (`medidas/{uid}`, dedupe por registradoEm+data+peso+
+  cintura). O aluno nunca escreve em `prescricoes/` nem em `conteudo/`.
+- **Testes**: `docs/validacao-etapa-8-3.md` — 83/83 verificações com mock
+  do RTDB (regressões 52/52 da Etapa 8-1 e 115/115 da Etapa 8-2 com as
+  regras novas); conteúdo ao vivo do RTDB nunca lido ("não confirmado").

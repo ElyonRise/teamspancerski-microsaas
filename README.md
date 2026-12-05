@@ -48,18 +48,32 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `admin.html` — aba `t9` agora escreve no banco: "Salvar no banco" (principal), atribuição no banco (uid ou e-mail, com resolução em `users/`), lista de atribuições no banco com Revogar, selo "no banco vX"; rascunho local + trecho JSON continuam como exportação/fallback
 - `cliente.html` — guarda contra chaves `presc-*` em `MEUS_IDS`; Área do aluno lê a atribuição do banco (espelho) com fallback local; prescrição continua somente leitura
 - `dashboards.js` (v12) — treino do dia, histórico e evolução incluem as prescrições do banco
-- `montagem.md` — seção da Etapa 8-1, T-5 resolvida para t9, T-11 (regra de `prescricoes/` a publicar na Etapa 3 desta Etapa 8)
+- `montagem.md` — seção da Etapa 8-1, T-5 resolvida para t9, T-11 (regra de `prescricoes/` no arquivo desde a Etapa 8-3, a publicar no console)
 - `docs/validacao-etapa-8-1.md` — 52/52 verificações com mock do RTDB; conteúdo ao vivo do RTDB nunca lido ("não confirmado"); sem teste em navegador nem atribuição real ainda
 
 ## Documentação (Etapa 8 — Painel Admin Real, parte 2: t8, t7 e t6 salvam no banco)
 
 - `admin-banco.js` (novo, v12) — camada de banco das abas t6/t7/t8: `salvarExercicioBanco82()`, `salvarMetodoBanco82()`, `salvarModuloBanco82()`, `reverterOverrideBanco82()` (só o override, com `confirm()` + auditoria), `carregarOverridesBanco82()`, `lerAuditoriaBanco82()`, `mesclarComBanco82()`, `diffAntesDepois82()`; validação de vídeo (rejeita `/shorts/`) e de frases proibidas nos módulos (por palavra inteira); reusa `auditarBanco()` da Etapa 8-1; `database.rules.json` não muda
 - `biblioteca.js` (v12) e `metodos.js` (v12) — vitrine e Área do aluno leem `exercicios/` e `metodos/` no banco (leitura pública) e mesclam sobre o arquivo por id, com fallback ao arquivo; nome do exercício e `regra` do método sempre vêm do arquivo (o banco nunca recebe `regra`); ids fora do arquivo são ignorados
-- `mulheres.js` (v12) — mescla de `conteudo/modulos-mulheres/{id}` só com usuário autenticado; a vitrine anônima continua lendo `modulos-mulheres.json` até a mudança de regra da Etapa 3 (não existe nó `modulos-mulheres/` nas regras); avisos médicos dos módulos 8 e 9 e avisos de segurança imutáveis no painel; vídeos dos módulos seguem pendentes
+- `mulheres.js` (v12) — mescla de `conteudo/modulos-mulheres/{id}` só com usuário autenticado; a vitrine anônima continua lendo `modulos-mulheres.json` até a mudança de regra da Etapa 8-3 (não existe nó `modulos-mulheres/` nas regras); avisos médicos dos módulos 8 e 9 e avisos de segurança imutáveis no painel; vídeos dos módulos seguem pendentes
 - `admin.html` — abas t8/t7/t6 escrevem no banco ("Salvar no banco", selo "no banco", antes/depois + quem fez); t8 registra quem aprovou o vídeo e quando (com confirmação de validação manual) e trava exercício novo (só por PR); t12 lista a auditoria do banco (últimas 50) além da lista local
 - `index.html`, `cliente.html`, `produto.html` — só o bump `mulheres.js`/`metodos.js`/`biblioteca.js` `?v=11` → `?v=12`; `montagem.js`/`dashboards.js` byte a byte idênticos aos da Etapa 8-1 (t9 intacto)
 - `exercicios.md`, `metodos.md`, `modulos-mulheres.md` — seção da Etapa 8-2 em cada um
 - `docs/validacao-etapa-8-2.md` — 115/115 verificações com mock do RTDB (inclui regressão 52/52 da Etapa 8-1); conteúdo ao vivo do RTDB nunca lido ("não confirmado"); sem teste em navegador nem edição real ainda
+
+## Documentação (Etapa 8 — Painel Admin Real, parte 3: visão do aluno + regras + fechamento)
+
+- `database.rules.json` — **só no arquivo, NÃO publicado no console**: `prescricoes/$uid` com `.read: auth.uid == $uid` (o próprio aluno lê a própria prescrição; escrita continua só admin) e `conteudo/modulos-mulheres` com `.read: true` (a vitrine pública lê os overrides de módulos; só esse prefixo, sem escrita pública); todo o resto do arquivo é byte a byte igual ao anterior (P-8-1-1 e P-8-2-1 resolvidos no código; a publicação é manual, pelo Jeronimo)
+- `montagem.js` (v13) — `carregarPrescricoesBanco()` tenta a leitura direta de `prescricoes/{uid}` e mescla com o espelho (fallback se a regra não estiver publicada); migração da execução e das medidas para `execucoes/{uid}` e `medidas/{uid}` (`registrarExecucaoBanco83()`, `sincronizarExecucoesBanco83()`, `carregarExecucaoBanco83()`, `sincronizarMedidasBanco83()`, `carregarMedidasBanco83()`, `registrarMedidaBanco83()` — sync sem duplicar, RPE 0–10 validado); prescrição continua somente leitura para o aluno
+- `dashboards.js` (v13) — `dashSalvarMedida()` espelha no banco; `renderDashAluno()` sincroniza uma vez por carregamento; t10 com a visão do aluno do banco (`carregarVisaoAlunoBanco83()`, `resumirVisaoAluno83()`, `renderVisaoAlunoAdmin83()` — treinos atribuídos/feitos, última carga/RPE, medidas, adesão); t11 com adesão/evolução do servidor (`carregarIndicadoresBanco83()`); t12 com filtro e CSV da auditoria do banco (`dashCSVAuditoriaBanco83()`); inadimplência e retenção continuam "não confirmado"
+- `mulheres.js` (v13) — `lerModulosBanco()` tenta a leitura sempre (vitrine anônima incluída), pois `conteudo/modulos-mulheres` agora tem leitura pública; sem banco, o arquivo vale sozinho
+- `admin.html` — t10 com "Ver evolução" por aluno e painel `#mm10d`; t12 com filtro (`#fq12`), quantidade por página (`#fl12`: 50/100/200) e exportação CSV (`#csv12`); `montagem.js`/`dashboards.js`/`mulheres.js` `?v=12` → `?v=13`
+- `cliente.html`, `index.html`, `produto.html` — só o bump `mulheres.js`/`montagem.js`/`dashboards.js` `?v=12` → `?v=13`
+- `docs/regras-migracao-etapa-8.md` (novo) — o que muda nas regras + guia para leigo de publicação no console (computador, backup via Exportar JSON, colar `database.rules.json` em Realtime Database → Regras → Publicar, como conferir, rollback)
+- `dashboards.md`, `montagem.md` — seção da Etapa 8-3 em cada um
+- `docs/validacao-etapa-8-3.md` — 83/83 verificações com mock do RTDB (regressões 52/52 da Etapa 8-1 e 115/115 da Etapa 8-2 com as regras novas); conteúdo ao vivo do RTDB nunca lido ("não confirmado"); sem teste em navegador nem validação ao vivo ainda
+
+**Etapa 8 completa**: t9, t8, t7 e t6 salvam no banco; t10 mostra a visão do aluno do banco; t11 usa o servidor; t12 tem a auditoria do banco com filtro; as regras novas estão no arquivo aguardando publicação no console pelo Jeronimo. Nada foi para produção; merge e deploy dependem de aprovação explícita dele.
 
 ## Documentação (Etapa 7 — Testes, revisão e entrega)
 
