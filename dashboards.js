@@ -1,23 +1,26 @@
-/* Dashboards — Team Spancerski (v11) — Etapa 6
+/* Dashboards — Team Spancerski (v12) — Etapas 6 + 8-1
    Dashboard do ALUNO (cliente.html) e dashboard ADMINISTRATIVO (admin.html).
    - O aluno vê: treino do dia, módulos em andamento, histórico, evolução
      (cargas, medidas, RPE), biblioteca, avisos de segurança, perfil/suporte.
      Tudo o que é registro de execução/medida fica SÓ neste aparelho
      (localStorage, mesmo padrão das Etapas 2 e 5) e é marcado como tal.
-     O aluno NUNCA lê nó administrativo: nenhuma função da parte do aluno
-     toca em leads, vendas, funil, users ou auditoria — a barreira real
-     continua sendo o papel em users/{uid}/role e as regras do banco.
+     Etapa 8-1: o treino do dia, o histórico e a evolução passam a incluir
+     as prescrições do banco (espelhos em conteudo/, cache de montagem.js)
+     — o aluno lê SÓ a própria atribuição; nenhuma função da parte do
+     aluno toca em leads, vendas, funil, users ou auditoria — a barreira
+     real continua sendo o papel em users/{uid}/role e as regras do banco.
    - O admin vê: gestão de alunos, indicadores, relatórios (CSV) e trilha
-     de auditoria. NESTA FASE NADA ESCREVE NO BANCO: gestão de alunos e
-     auditoria geram rascunho local + trecho JSON versionado (mesmo padrão
-     da aba t9 da Etapa 5). A escrita no servidor é pendência D-5.
+     de auditoria. NESTA FASE A GESTÃO DE ALUNOS E A AUDITORIA DA T12
+     AINDA NÃO ESCREVEM NO BANCO: geram rascunho local + trecho JSON
+     versionado (mesmo padrão antigo da aba t9). A escrita no servidor
+     da aba t9 (montagem.js) é a Etapa 8-1 — D-5 resolvida para t9.
    - Estados de tela obrigatórios em toda seção: carregando, vazio, erro
      (com ação de repetir), sem permissão e offline.
    - Nenhuma chamada a firebase.database() com escrita (.set/.update/
      .remove/.push) existe neste arquivo: só leitura de nós já lidos pelas
      páginas (prescricoes/execucoes/medidas, quando existirem no servidor)
      e fetch dos JSONs estáticos. */
-var DASH_VERSAO = 'Etapa 6 (v11)';
+var DASH_VERSAO = 'Etapa 6 + 8-1 (v12)';
 var ZAP_DASH = 'https://wa.me/5549991901800';
 
 /* ================= estados de tela ================= */
@@ -86,12 +89,29 @@ function dashAlunoEmail() {
   } catch (e) {}
   return '';
 }
+/* Treino de uma prescrição: instantâneo do espelho do banco (montagem.js,
+   Etapa 8-1) quando houver, senão o modelo de treinos.json. */
+function dashTreinoDePresc(pr) {
+  try { if (typeof treinoDePresc === 'function') { var t = treinoDePresc(pr); if (t) return t; } } catch (e) {}
+  return (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[pr.treinoId] : null;
+}
 /* Atribuições + modelos v1 dos programas liberados (mesma fonte da
-   seção "Meus treinos" da Etapa 5). */
+   seção "Meus treinos" da Etapa 5). Etapa 8-1: as prescrições do banco
+   (espelhos em conteudo/, cache de montagem.js) entram junto com as
+   locais; o banco vence em caso de mesmo id. */
 function dashPrescricoesAluno() {
   var uid = dashAlunoUid();
   var lista = [];
   try { if (typeof lerAtribuicoesAluno === 'function') lista = lerAtribuicoesAluno(uid) || []; } catch (e) { lista = []; }
+  try {
+    if (typeof lerPrescricoesBancoCache === 'function') {
+      var doBanco = lerPrescricoesBancoCache() || [];
+      var vistos = {};
+      lista.forEach(function (p) { vistos[p.id] = p; });
+      doBanco.forEach(function (p) { vistos[p.id] = p; });
+      lista = Object.keys(vistos).map(function (k) { return vistos[k]; });
+    }
+  } catch (e) {}
   var modelos = [];
   try {
     var meus = (typeof window !== 'undefined' && window.MEUS_IDS) || [];
@@ -137,7 +157,7 @@ function dashTreinoDoDia() {
   var uid = dashAlunoUid();
   var presc = null, treino = null;
   for (var i = 0; i < todas.length; i++) {
-    var t = (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[todas[i].treinoId] : null;
+    var t = dashTreinoDePresc(todas[i]);
     if (t) { presc = todas[i]; treino = t; break; }
   }
   if (!presc || !treino) return { vazio: true, semTreino: true };
@@ -219,7 +239,7 @@ function dashHistoricoAluno() {
     var ex = dashExecucaoDe(uid, pr.id);
     var refs = Object.keys(ex);
     if (!refs.length) return;
-    var treino = (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[pr.treinoId] : null;
+    var treino = dashTreinoDePresc(pr);
     var total = 0, feitos = 0, ultimo = '';
     refs.forEach(function (r) {
       var reg = ex[r] || {};
@@ -286,7 +306,7 @@ function dashEvolucaoAluno() {
   var porExercicio = {};
   var p = dashPrescricoesAluno();
   p.atribuicoes.concat(p.modelos).forEach(function (pr) {
-    var treino = (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[pr.treinoId] : null;
+    var treino = dashTreinoDePresc(pr);
     if (!treino) return;
     var ex = dashExecucaoDe(uid, pr.id);
     Object.keys(ex).forEach(function (ref) {
