@@ -42,6 +42,15 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `admin.html` — abas `t10` Alunos, `t11` Indicadores, `t12` Relatórios e auditoria; ganchos de auditoria nas ações existentes
 - `docs/validacao-etapa-6.md` — verificações da Etapa 6
 
+## Documentação (Etapa 8 — Painel Admin Real, parte 1: t9 salva no banco)
+
+- `montagem.js` (v12) — camada de banco: `salvarTreinoBanco()`, `atribuirTreinoBanco()`, `revogarAtribuicaoBanco()`, `listarPrescricoesBanco()`, `mesclarModelosBanco()`, `carregarPrescricoesBanco()`, `treinoDePresc()`, `auditarBanco()`; modelos em `conteudo/treino-estruturado-{id}` + índice, atribuições em `prescricoes/{uid}/{id}` + espelho em `conteudo/{prescId}` + concessão em `acessosUid/{uid}/{prescId}`, auditoria em `auditoria/`; `database.rules.json` não muda; `treinos.json` continua como fallback; 54 modelos, 669 itens com `exercicioId` null (668 nome vazio + "Agachamento com apoio") preservados, nada inventado
+- `admin.html` — aba `t9` agora escreve no banco: "Salvar no banco" (principal), atribuição no banco (uid ou e-mail, com resolução em `users/`), lista de atribuições no banco com Revogar, selo "no banco vX"; rascunho local + trecho JSON continuam como exportação/fallback
+- `cliente.html` — guarda contra chaves `presc-*` em `MEUS_IDS`; Área do aluno lê a atribuição do banco (espelho) com fallback local; prescrição continua somente leitura
+- `dashboards.js` (v12) — treino do dia, histórico e evolução incluem as prescrições do banco
+- `montagem.md` — seção da Etapa 8-1, T-5 resolvida para t9, T-11 (regra de `prescricoes/` a publicar na Etapa 3 desta Etapa 8)
+- `docs/validacao-etapa-8-1.md` — 52/52 verificações com mock do RTDB; conteúdo ao vivo do RTDB nunca lido ("não confirmado"); sem teste em navegador nem atribuição real ainda
+
 ## Documentação (Etapa 7 — Testes, revisão e entrega)
 
 - `TESTES.md` — testes finais executados, resultados, falhas corrigidas e as que ficaram (validador 194/195 + smoke 56/56)

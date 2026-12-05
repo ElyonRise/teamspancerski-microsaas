@@ -73,12 +73,10 @@ emom 1 — os 16 métodos aparecem.
   arquiva o instantâneo anterior em `historicoVersoes`.
 - A atribuição aponta para **uma versão** (`treinoId` + `versao`).
 - Atribuição individual ou em lote (um aluno por linha, uid ou e-mail).
-- **Nesta fase a atribuição é rascunho local + trecho JSON versionado**:
-  o admin gera as prescrições, guarda o rascunho neste aparelho e cola o
-  trecho no PR; o aluno importa o trecho na Área do aluno (fica salvo só
-  neste aparelho). A escrita de `prescricoes/` no Realtime Database e as
-  regras correspondentes são a migração da **Etapa 6** —
-  `database.rules.json` não muda aqui.
+- **Desde a Etapa 8-1 a atribuição escreve de verdade no banco**
+  (`atribuirTreinoBanco()` — ver seção "Etapa 8-1" abaixo); o rascunho
+  local + trecho JSON versionado continuam como exportação/fallback.
+  Antes da 8-1, a atribuição era só rascunho local + trecho.
 - Uma versão só pode ser atribuída depois de existir em `treinos.json`
   (ou seja, depois do PR): `atribuirTreino()` recusa a versão quando ela
   não é a atual do arquivo — o fluxo é editar → nova versão → gerar
@@ -86,6 +84,57 @@ emom 1 — os 16 métodos aparecem.
 - Modelos de programas liberados: se o aluno já tem acesso ao programa
   (`acessos`), a Área do aluno mostra a "versão estruturada (modelo v1)"
   dele, em somente leitura, com registro de execução local.
+
+## Etapa 8-1 — Edição real: a aba t9 salva no banco (2026-12-05)
+
+Branch: `feature/admin-edicao-real` (a partir da main `5cbc66bd`).
+`database.rules.json` **não muda** nesta parte.
+
+- **Salvar no banco (botão principal)**: `salvarTreinoBanco()` grava o
+  modelo em `conteudo/treino-estruturado-{id}` + índice em
+  `conteudo/treino-estruturado-indice/{id}` (versão, salvoEm, salvoPor,
+  título), numa única atualização multi-caminho. O selo "no banco vX"
+  aparece na lista da t9. `treinos.json` continua como fallback: na t9,
+  modelos do banco com versão maior que a do arquivo sobrescrevem o
+  modelo local (`mesclarModelosBanco()`); nada é apagado do arquivo.
+- **Atribuição real**: `atribuirTreinoBanco()` resolve e-mails em
+  `users/` (só o admin lê; o aluno precisa ter entrado ao menos uma
+  vez — e-mail sem perfil volta no erro e não ganha nada) e escreve,
+  por aluno, `prescricoes/{uid}/{id}` (registro canônico, só admin) +
+  espelho da versão atribuída em `conteudo/{prescId}` (presc + treino
+  sem `historicoVersoes`) + concessão `acessosUid/{uid}/{prescId} =
+  true`. O aluno lê o espelho porque a regra de `conteudo/$p` exige a
+  concessão — e só ele tem a dele. Revogar marca `revogada` em
+  `prescricoes/` e apaga espelho + concessão (o registro fica, para
+  auditoria). A lista "Ver atribuições no banco" mostra as atribuições
+  do treino com botão Revogar.
+- **Por que `conteudo/` e não `treinos/`?** O nó `treinos/` não existe
+  nas regras e seria negado por padrão. `conteudo/` é o único nó que o
+  aluno já lê por concessão e que o admin já escreve. O prefixo
+  `treino-estruturado-` evita colisão com ids de produto; o espelho
+  usa o próprio `prescId` (prefixo `presc-`), que nunca é id de
+  produto. A leitura direta de `prescricoes/{uid}/{id}` pelo próprio
+  aluno é a mudança de regra da Etapa 3 desta Etapa 8 (com guia de
+  publicação); sem ela publicada, o aluno só vê a prescrição via
+  espelho — fallback funcional e documentado.
+- **Área do aluno**: `renderTreinosAluno()` junta as prescrições do
+  banco com as locais (o banco vence em caso de mesmo id) e redesenha
+  quando elas chegam; `treinoDePresc()` prefere o instantâneo do
+  espelho. O dashboard do aluno (`dashboards.js`) inclui as prescrições
+  do banco no treino do dia, no histórico e na evolução. O registro de
+  execução continua só neste aparelho; a prescrição continua somente
+  leitura para o aluno.
+- **Auditoria**: cada ação (salvar, atribuir, revogar, nova versão,
+  duplicar) é registrada em `auditoria/` no banco (só admin) e no log
+  local da t12. A lista da t12 ainda lê só o log local.
+- **Guarda em `cliente.html`**: chaves `presc-*` em `MEUS_IDS` não
+  são produtos — `prog`/`combos` passam a exigir `o[k]` existente.
+- **Testes**: `docs/validacao-etapa-8-1.md` — 52/52 verificações com
+  mock do RTDB (regras de `conteudo/$p` aplicadas ao aluno); o conteúdo
+  ao vivo do RTDB nunca foi lido — "não confirmado" onde for o caso.
+- **Contagem corrigida**: são **669** itens com `exercicioId` null
+  (668 com nome vazio + 1 com nome, "Agachamento com apoio" — T-6); os
+  docs da Etapa 5 diziam 668 contando só os de nome vazio.
 
 ## Módulos para Mulheres como parte da montagem
 
@@ -123,10 +172,14 @@ conteúdos e regras já existentes, ou parâmetros "a validar pelo Jeronimo".
 - **T-4** Prescrição (frequência/progressão) dos 44 vive em
   `conteudo/{id}.prescricao` (RTDB, fora do repositório): `prescricao: []`
   nos modelos, com a origem registrada em `prescricaoNota`.
-- **T-5** Migração para o servidor (Etapa 6): nós `prescricoes/` e
-  `execucoes/` no RTDB + regras de leitura/escrita (aluno lê só o
-  atribuído; aluno escreve só a própria execução; admin total) + fim do
-  rascunho local de atribuição.
+- **T-5** Migração para o servidor: **resolvida para a aba t9 na Etapa
+  8-1** (modelos em `conteudo/treino-estruturado-*`, atribuições em
+  `prescricoes/` + espelho em `conteudo/` + concessão em `acessosUid/`,
+  auditoria em `auditoria/`). Falta: a regra que deixa o aluno ler
+  `prescricoes/{uid}/{id}` direto (Etapa 3 desta Etapa 8, com guia de
+  publicação) e a escrita de execuções no servidor (`execucoes/` —
+  hoje só neste aparelho). A gestão de alunos (t10) e a auditoria da
+  t12 continuam em rascunho local + trecho.
 - **T-6** "Agachamento com apoio" (M8) não está entre os 106 exercícios
   (pendência E-3 da Etapa 4, herdada): `exercicioId: null` no modelo.
 - **T-7** Vídeos dos módulos seguem todos `pendente` (herdado das Etapas
@@ -137,3 +190,10 @@ conteúdos e regras já existentes, ou parâmetros "a validar pelo Jeronimo".
   não foi conferida em navegador (validação estática nesta etapa).
 - **T-10** O campo `metodoSugeridoPor` dos blocos novos registra a fonte
   da sugestão; blocos migrados registram a origem em `migracao`.
+- **T-11** (Etapa 8-1) Regra pendente de publicação: `prescricoes/{uid}/
+  {id}` legível pelo próprio aluno (Etapa 3 desta Etapa 8, com guia de
+  publicação). Sem ela, o aluno lê a prescrição via espelho em
+  `conteudo/{prescId}` — funcional, mas indireto; com ela, o espelho
+  pode deixar de ser o caminho principal. A lista de auditoria da t12
+  ainda lê só o log local — os registros em `auditoria/` no banco não
+  têm tela.
