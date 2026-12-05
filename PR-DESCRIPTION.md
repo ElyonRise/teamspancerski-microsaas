@@ -1,7 +1,7 @@
-# Etapa 4 — Biblioteca de exercícios: os 106 exercícios de videos.json, sem inventar nada
+# Etapa 5 — Montagem de treinos: editor estruturado, versionamento e atribuição
 
-Branch: `feature/exercicios-etapa-4` (a partir da main `cce200fb`).
-PR: draft de `feature/exercicios-etapa-4` → `main` (a abrir após o push dos 7 commits).
+Branch: `feature/montagem-etapa-5` (a partir da main `0b270b51`).
+PR: draft de `feature/montagem-etapa-5` → `main` (a abrir após o push).
 
 > **DRAFT — não mergear sem aprovação final do Jeronimo. Nada está publicado.**
 > Esta branch não altera a main nem a produção.
@@ -12,80 +12,84 @@ PR: draft de `feature/exercicios-etapa-4` → `main` (a abrir após o push dos 7
 
 ## O que muda
 
-- **Biblioteca pública dos exercícios**: novo `exercicios.json` com os 106
-  exercícios listados em `videos.json` (main `cce200fb`): id (slug), nome
-  exato, `modulos` (onde o exercício aparece nos 10 módulos para mulheres,
-  derivado de `modulos-mulheres.json`) e `video`. Os campos de classificação
-  que **não existem no repositório** — grupo muscular, padrão de movimento,
-  equipamento, nível, instruções, erros comuns — nascem como
-  "não confirmado" / "a validar pelo Jeronimo". **Nada foi inventado.**
-- **Vídeos**: 40 dos 106 exercícios já têm vídeo pesquisado (youtubeId, URL,
-  thumb, canal, duração e observação, da tabela completa de
-  `modulos-mulheres-consolidado.md`), **todos com `status: "pendente"`** —
-  nenhum embed aparece até a validação manual do Jeronimo. Os outros 66
-  ficam com `video` vazio, sem URL inventada.
-- **Dois nomes reconciliados**: `modulos-mulheres.json` grafa "Agachamento
-  sumo" e "Cachorro-passaro (bird dog)"; `videos.json` grafa "Agachamento
-  sumô" e "Cachorro-pássaro (bird dog)". O nome canônico é o de
-  `videos.json`; o vídeo é o mesmo exercício. A divergência está
-  documentada em `exercicios.json` (`aliases`) e em `exercicios.md`.
-- **Listagem + ficha de detalhe**: novo `biblioteca.js` renderiza a seção
-  "Exercícios" na vitrine (`index.html`, após os métodos) e na Área do
-  aluno (`cliente.html`), com busca e filtros por grupo muscular,
-  equipamento, nível e status de vídeo, e ficha de detalhe com deep-link
-  `#exercicio-{id}` (instruções, erros comuns, variações, módulos onde o
-  exercício aparece e vídeo — embed youtube-nocookie **só** se
-  `status==="aprovado"` e youtubeId válido, rejeitando `/shorts/`; enquanto
-  pendente, cartão "vídeo pendente"). Cada exercício do treino aberto ganha
-  o link "Ver ficha do exercício".
-- **Admin**: nova aba `t8` "Exercícios" — lista de `exercicios.json` com
-  busca e filtro por status de vídeo, editor de campos e seletor de status
-  do vídeo, com botão "Gerar trecho" que produz o objeto JSON para colar em
-  `exercicios.json` num PR (e botão "Novo exercício…" para gerar o trecho
-  de um exercício novo). **Nenhuma escrita no banco; a aprovação final de
-  vídeo é manual do Jeronimo.**
+- **Programas-modelo v1**: novo `treinos.json` com 54 modelos
+  (44 programas de `previa.json` + 10 módulos para mulheres), todos em
+  rascunho, versão 1. Estrutura: programa → semanas → sessões (A/B/C) →
+  blocos → itens. Cada bloco carrega `metodoId` como **campo explícito**
+  (um dos 16) — migrado da regex `metId()` de `exercicios.js`, que passa
+  a ser só sugestão no editor. O tempo estimado de cada bloco é o de
+  `blocoInfo()` — **o mesmo método, nome e tempo de hoje**.
+- **Os 668 itens preservam o nome vazio de `previa.json`**
+  (`exercicioId: null`): nenhum nome foi inferido. O nome real vive em
+  `conteudo/{id}.itens` no banco (fora do repositório) — ver pendência
+  T-1. Campos novos do item (carga-alvo, tempo sob tensão, cadência,
+  RIR/RPE) nascem vazios.
+- **Editor estruturado** (`montagem.js` + aba `t9` no admin): semanas,
+  sessões, blocos com `metodoId` explícito e botão "Sugerir pela regex",
+  itens com exercício da biblioteca; duplicar treino; **cada salvamento
+  gera uma versão** (instantâneo anterior arquivado); **atribuição
+  individual ou em lote apontando para uma versão**. O editor salva
+  rascunho local e gera o trecho JSON para o PR — **não escreve no
+  banco**. A escrita de `prescricoes/` no banco é a migração da Etapa 6.
+- **Área do aluno**: seção "Meus treinos (montagem estruturada)" com a
+  versão atribuída (ou o modelo v1 dos programas já liberados) em
+  **somente leitura**, e registro de execução — feito, carga usada, RPE
+  e observação por série/exercício — salvo só neste aparelho. O aluno
+  nunca edita a prescrição.
+- **Módulos para Mulheres como parte da montagem**: os 10 módulos entram
+  em `treinos.json` como modelos v1 (76 itens, exercícios, métodos e
+  vídeos pendentes herdados); o Desafio 7 dias vira 7 sessões.
 
 ## O que NÃO muda
 
-- `exercicios.js` (16 métodos, textos integrais), `previa.json` (44 programas),
-  `videos.json` (não modificado — os vídeos novos vivem em `exercicios.json`),
-  `database.rules.json`, `worker/index.js`, `firebase-config.js`,
-  `modulos-mulheres.json`, `mulheres.js`, `metodos.json`, `metodos.js`,
-  `shared.js`, `app.js`, `style.css`, `tema.css`, `produto.html`.
-- Nenhuma prescrição, grupo muscular, instrução ou vídeo criado/alterado.
-- Nenhuma chave, credencial ou pagamento tocado.
-- Sequenciamento: `feature/fundacao-etapa-2`, `feature/modulos-mulheres` e
-  `feature/metodos-etapa-3` já estão mergeadas na main (`cce200fb`); esta
-  branch foi criada a partir dela (ver `COMMITS.md`). O diretório de build
-  desta etapa carrega a união dos quatro trabalhos só para validação local.
+- `exercicios.js` (16 métodos + regex intactos), `previa.json` (44
+  programas intactos), `videos.json`, `database.rules.json`,
+  `worker/index.js`, `firebase-config.js`, `modulos-mulheres.json`,
+  `mulheres.js`, `metodos.json`, `metodos.js`, `exercicios.json`,
+  `biblioteca.js`, `shared.js`, `app.js`, `style.css`, `tema.css`,
+  `produto.html`, `index.html`.
+- Nenhuma prescrição, progressão ou regra de treinamento criada ou
+  alterada. Nenhuma chave, credencial ou pagamento tocado.
+- Sequenciamento: este PR assume `feature/fundacao-etapa-2`,
+  `feature/modulos-mulheres`, `feature/metodos-etapa-3` e
+  `feature/exercicios-etapa-4` já mergeadas na main (`0b270b51`); esta
+  branch foi criada a partir dela, sem rebase pendente. O diretório de
+  build desta etapa carrega a união dos cinco trabalhos só para validação
+  local.
 
 ## Testes
 
-- **Verificações automatizadas** (`docs/validacao-etapa-4.md`, validador em
-  `validar-exercicios-etapa-4.py`): JSON válido; 106 nomes comparados
-  automaticamente com `videos.json` (idênticos, na mesma ordem); nenhum
-  vídeo com status diferente de "pendente"; nenhuma URL com `/shorts/`;
-  40 vídeos conferidos contra o mapa primário de `modulos-mulheres.json`;
-  campo `modulos` conferido nos 106; `node --check` em `biblioteca.js`,
-  `mulheres.js`, `metodos.js`, `shared.js`, `app.js` e nos scripts inline
-  das 3 páginas; referências conferidas; arquivos proibidos intocados
-  (comparação byte a byte com a main `cce200fb`).
+- **Verificações automatizadas** (`docs/validacao-etapa-5.md`, validador
+  em `validar-montagem-etapa-5.py`): **92/92 passaram** — JSON válido; 54
+  modelos; 668 linhas reconstruídas do modelo idênticas a `previa.json`
+  (ordem e conteúdo); `metodoId` e tempo dos 165 blocos conferidos contra
+  `metId()`/`blocoInfo()` do `exercicios.js` vivo; referências
+  (`exercicioId`, `metodoId`) conferidas; `node --check` em `montagem.js`
+  e nos scripts inline das 3 páginas; ausência de escrita no banco
+  verificada (`montagem.js` e aba `t9` sem `DB()`); arquivos proibidos
+  intocados (comparação byte a byte com a base da Etapa 4).
+- **Smoke test funcional** (`/tmp/smoke-montagem-etapa-5.js`): **25/25
+  passaram** — validação estrutural (aceita/rejeita), sugestão pela
+  regex viva, versionamento (v1 arquivada ao criar v2), duplicação,
+  atribuição (aponta `treinoId`+`versao`, rejeita versão desatualizada),
+  execução registrada em localStorage **sem alterar o treino**.
 
 ## Pendências / riscos (ler antes de aprovar)
 
-1. **E-1** Validar grupo muscular, padrão de movimento, equipamento, nível,
-   instruções e erros comuns dos 106 (hoje "não confirmado" / "a validar
-   pelo Jeronimo" — nada inventado).
-2. **E-2** Validar os 40 vídeos pesquisados (vários fora da faixa de 15 s–2
-   min, alguns com tom/idioma a confirmar). Só após a validação manual o
-   status vira `aprovado` e o embed aparece.
-3. **E-3** "Agachamento com apoio" (M8) não está entre os 106 de
-   `videos.json`: decidir se entra na biblioteca (e em `videos.json`) ou se
-   o módulo 8 usa "Agachamento profundo com apoio". O vídeo pesquisado
-   (bfSstlRtEQ0) vive só em `modulos-mulheres.json` por enquanto.
-4. **E-4** Pesquisar vídeos para os 66 exercícios sem vídeo (ou decidir que
-   ficam sem vídeo). Nenhuma URL foi inventada.
-5. **E-5** Confirmar a grafia canônica dos 2 nomes reconciliados
-   (Agachamento sumô / Cachorro-pássaro).
-6. Renderização visual da biblioteca não foi conferida em navegador
-   (validação estática nesta etapa).
+1. **T-1** Os 668 itens dos 44 programas estão sem nome
+   (`exercicioId: null`). Decidir: importar os nomes de
+   `conteudo/{id}.itens` (RTDB) na Etapa 6 ou preencher no editor (aba
+   t9). Até lá, o treino estruturado não substitui a sessão atual do
+   aluno — os itens aparecem como "a validar pelo Jeronimo".
+2. **T-2** Divisão semanal real: só `emagrecimento-60` tem ciclos; os
+   outros 43 usam "Semana base".
+3. **T-3/T-4** Título comercial e prescrição (frequência/progressão) dos
+   44 vivem no RTDB, fora do repositório.
+4. **T-5** Migração para o servidor (Etapa 6): `prescricoes/` e
+   `execucoes/` no RTDB + regras (aluno lê só o atribuído, escreve só a
+   própria execução).
+5. **T-6** "Agachamento com apoio" (M8) segue sem `exercicioId` (E-3).
+6. **T-7** Vídeos dos módulos seguem `pendente`; tempo dos módulos é
+   `null` até validar séries/reps.
+7. Renderização visual da aba `t9` e da sessão atribuída não foi
+   conferida em navegador (validação estática nesta etapa).
