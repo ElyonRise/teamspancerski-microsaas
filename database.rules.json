@@ -26,6 +26,9 @@
    "$p": {
     ".read": "auth != null && auth.token.email_verified == true && (root.child('acessosUid').child(auth.uid).child($p).val() == true || root.child('acessos').child(auth.token.email.replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')).child($p).val() == true)"
    },
+   "modulos-mulheres": {
+    ".read": true
+   },
    ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
    ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
   },
@@ -124,6 +127,9 @@
    ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
   },
   "prescricoes": {
+   "$uid": {
+    ".read": "auth != null && auth.uid == $uid"
+   },
    ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
    ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
   },
