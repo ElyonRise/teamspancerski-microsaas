@@ -1,7 +1,7 @@
-# Etapa 5 — Montagem de treinos: editor estruturado, versionamento e atribuição
+# Etapa 6 — Dashboards: painel do aluno e painel do treinador
 
-Branch: `feature/montagem-etapa-5` (a partir da main `0b270b51`).
-PR: draft de `feature/montagem-etapa-5` → `main` (a abrir após o push).
+Branch: `feature/dashboards-etapa-6` (a partir da main `b60cb4cf`).
+PR: draft de `feature/dashboards-etapa-6` → `main` (a abrir após o push).
 
 > **DRAFT — não mergear sem aprovação final do Jeronimo. Nada está publicado.**
 > Esta branch não altera a main nem a produção.
@@ -12,33 +12,36 @@ PR: draft de `feature/montagem-etapa-5` → `main` (a abrir após o push).
 
 ## O que muda
 
-- **Programas-modelo v1**: novo `treinos.json` com 54 modelos
-  (44 programas de `previa.json` + 10 módulos para mulheres), todos em
-  rascunho, versão 1. Estrutura: programa → semanas → sessões (A/B/C) →
-  blocos → itens. Cada bloco carrega `metodoId` como **campo explícito**
-  (um dos 16) — migrado da regex `metId()` de `exercicios.js`, que passa
-  a ser só sugestão no editor. O tempo estimado de cada bloco é o de
-  `blocoInfo()` — **o mesmo método, nome e tempo de hoje**.
-- **Os 668 itens preservam o nome vazio de `previa.json`**
-  (`exercicioId: null`): nenhum nome foi inferido. O nome real vive em
-  `conteudo/{id}.itens` no banco (fora do repositório) — ver pendência
-  T-1. Campos novos do item (carga-alvo, tempo sob tensão, cadência,
-  RIR/RPE) nascem vazios.
-- **Editor estruturado** (`montagem.js` + aba `t9` no admin): semanas,
-  sessões, blocos com `metodoId` explícito e botão "Sugerir pela regex",
-  itens com exercício da biblioteca; duplicar treino; **cada salvamento
-  gera uma versão** (instantâneo anterior arquivado); **atribuição
-  individual ou em lote apontando para uma versão**. O editor salva
-  rascunho local e gera o trecho JSON para o PR — **não escreve no
-  banco**. A escrita de `prescricoes/` no banco é a migração da Etapa 6.
-- **Área do aluno**: seção "Meus treinos (montagem estruturada)" com a
-  versão atribuída (ou o modelo v1 dos programas já liberados) em
-  **somente leitura**, e registro de execução — feito, carga usada, RPE
-  e observação por série/exercício — salvo só neste aparelho. O aluno
-  nunca edita a prescrição.
-- **Módulos para Mulheres como parte da montagem**: os 10 módulos entram
-  em `treinos.json` como modelos v1 (76 itens, exercícios, métodos e
-  vídeos pendentes herdados); o Desafio 7 dias vira 7 sessões.
+- **Dashboard do aluno** (`dashboards.js` + `cliente.html`): treino do
+  dia (primeira atribuição ativa ou modelo v1 de programa liberado, com
+  sessão, método, tempo e botão Iniciar), módulos para mulheres em
+  andamento com barra de progresso, histórico de treinos concluídos,
+  evolução (última carga e último RPE por exercício + medidas anotadas),
+  avisos de segurança (aviso médico dos módulos 8/9 em destaque),
+  perfil e suporte com CTA de consultoria/plano personalizado no
+  WhatsApp. Tudo o que é registro fica **só neste aparelho**
+  (localStorage, marcado "(salvo neste aparelho)") — o caminho para o
+  servidor (`execucoes/{uid}`, `medidas/{uid}`) está documentado na tela.
+- **Dashboard administrativo** (`admin.html`, abas `t10`/`t11`/`t12`):
+  gestão de alunos (busca, cadastro e ativar/desativar por trecho JSON +
+  rascunho local, sem apagar dados); indicadores (alunos ativos, treinos
+  entregues, adesão, evolução, inadimplência, retenção, vendas, leads,
+  conversão); relatórios exportáveis em CSV (alunos, vendas, indicadores,
+  auditoria); trilha de auditoria local das ações administrativas +
+  trecho JSON no formato do nó `auditoria/`.
+- **Indicadores "não confirmado"**: adesão e evolução não têm dado no
+  servidor (execuções só no aparelho do aluno); inadimplência e retenção
+  não existem no modelo atual de pagamento único — só fariam sentido com
+  assinatura, que o projeto não tem. Nenhum número foi inventado.
+- **Estados de tela** em toda seção: carregando, vazio, erro com botão
+  "Tentar novamente", sem permissão e offline.
+- **Nenhuma escrita no banco nesta fase**: `dashboards.js` não tem
+  nenhuma chamada `DB(` nem `.set(`/`.update(`/`.remove(`. A gestão de
+  alunos e a auditoria geram rascunho local + trecho JSON (mesmo padrão
+  da aba t9 da Etapa 5); a migração para o servidor é a pendência D-5.
+- O aluno **nunca** vê rota, botão ou dado administrativo: o dashboard
+  do aluno não lê `leads`, `vendas`, `funil`, `users/` nem `auditoria`,
+  e `cliente.html` não referencia `admin.html`.
 
 ## O que NÃO muda
 
@@ -46,50 +49,51 @@ PR: draft de `feature/montagem-etapa-5` → `main` (a abrir após o push).
   programas intactos), `videos.json`, `database.rules.json`,
   `worker/index.js`, `firebase-config.js`, `modulos-mulheres.json`,
   `mulheres.js`, `metodos.json`, `metodos.js`, `exercicios.json`,
-  `biblioteca.js`, `shared.js`, `app.js`, `style.css`, `tema.css`,
-  `produto.html`, `index.html`.
+  `biblioteca.js`, `treinos.json`, `montagem.js`, `shared.js`, `app.js`,
+  `style.css`, `tema.css`, `produto.html`, `index.html`.
 - Nenhuma prescrição, progressão ou regra de treinamento criada ou
-  alterada. Nenhuma chave, credencial ou pagamento tocado.
+  alterada. Nenhum aluno, venda ou indicador inventado. Nenhuma chave,
+  credencial ou pagamento tocado.
 - Sequenciamento: este PR assume `feature/fundacao-etapa-2`,
-  `feature/modulos-mulheres`, `feature/metodos-etapa-3` e
-  `feature/exercicios-etapa-4` já mergeadas na main (`0b270b51`); esta
-  branch foi criada a partir dela, sem rebase pendente. O diretório de
-  build desta etapa carrega a união dos cinco trabalhos só para validação
-  local.
+  `feature/modulos-mulheres`, `feature/metodos-etapa-3`,
+  `feature/exercicios-etapa-4` e `feature/montagem-etapa-5` já
+  mergeadas na main `b60cb4cf`; esta branch foi criada a partir dela,
+  sem rebase pendente. O diretório de build desta etapa carrega a união
+  dos seis trabalhos só para validação local.
 
 ## Testes
 
-- **Verificações automatizadas** (`docs/validacao-etapa-5.md`, validador
-  em `validar-montagem-etapa-5.py`): **92/92 passaram** — JSON válido; 54
-  modelos; 668 linhas reconstruídas do modelo idênticas a `previa.json`
-  (ordem e conteúdo); `metodoId` e tempo dos 165 blocos conferidos contra
-  `metId()`/`blocoInfo()` do `exercicios.js` vivo; referências
-  (`exercicioId`, `metodoId`) conferidas; `node --check` em `montagem.js`
-  e nos scripts inline das 3 páginas; ausência de escrita no banco
-  verificada (`montagem.js` e aba `t9` sem `DB()`); arquivos proibidos
-  intocados (comparação byte a byte com a base da Etapa 4).
-- **Smoke test funcional** (`/tmp/smoke-montagem-etapa-5.js`): **25/25
-  passaram** — validação estrutural (aceita/rejeita), sugestão pela
-  regex viva, versionamento (v1 arquivada ao criar v2), duplicação,
-  atribuição (aponta `treinoId`+`versao`, rejeita versão desatualizada),
-  execução registrada em localStorage **sem alterar o treino**.
+- **Verificações automatizadas** (`docs/validacao-etapa-6.md`, validador
+  em `/tmp/validar-dashboards-etapa-6.py`): **108/108 passaram** —
+  arquivos proibidos byte a byte idênticos à base da Etapa 5; JSONs
+  válidos (54 treinos, 10 módulos, 16 métodos, 106 exercícios);
+  `dashboards.js` sem escrita no banco; 5 estados de tela; aluno sem
+  acesso a dados administrativos; referências conferidas.
+- **Smoke test funcional** (`/tmp/smoke-dashboards-etapa-6.js`):
+  **42/42 passaram** — estados; indicadores com dados de exemplo
+  (adesão/evolução/inadimplência/retenção null + "não confirmado");
+  cadastro válido/inválido; auditoria local (teto de 500); medidas;
+  treino do dia (próxima sessão, método, tempo); evolução (carga/RPE);
+  CSVs; render do dashboard do aluno com as 6 seções.
+- **`node --check`** em `dashboards.js` e nos scripts inline de
+  `cliente.html` e `admin.html`: OK.
 
 ## Pendências / riscos (ler antes de aprovar)
 
-1. **T-1** Os 668 itens dos 44 programas estão sem nome
-   (`exercicioId: null`). Decidir: importar os nomes de
-   `conteudo/{id}.itens` (RTDB) na Etapa 6 ou preencher no editor (aba
-   t9). Até lá, o treino estruturado não substitui a sessão atual do
-   aluno — os itens aparecem como "a validar pelo Jeronimo".
-2. **T-2** Divisão semanal real: só `emagrecimento-60` tem ciclos; os
-   outros 43 usam "Semana base".
-3. **T-3/T-4** Título comercial e prescrição (frequência/progressão) dos
-   44 vivem no RTDB, fora do repositório.
-4. **T-5** Migração para o servidor (Etapa 6): `prescricoes/` e
-   `execucoes/` no RTDB + regras (aluno lê só o atribuído, escreve só a
-   própria execução).
-5. **T-6** "Agachamento com apoio" (M8) segue sem `exercicioId` (E-3).
-6. **T-7** Vídeos dos módulos seguem `pendente`; tempo dos módulos é
-   `null` até validar séries/reps.
-7. Renderização visual da aba `t9` e da sessão atribuída não foi
-   conferida em navegador (validação estática nesta etapa).
+1. **D-1** Renderização visual dos dois dashboards não foi conferida em
+   navegador (validação estática + smoke test com stubs nesta etapa).
+2. **D-2** `renderDashAluno()` re-renderiza por tentativas até
+   `TREINOS`/`MULHERES` carregarem (`montagem.js`/`mulheres.js` não
+   oferecem gancho de "dados prontos").
+3. **D-5** Migração para o servidor (herda T-5 da Etapa 5):
+   `prescricoes/`, `execucoes/{uid}`, `medidas/{uid}` e `auditoria/` no
+   RTDB + fim dos rascunhos locais. As regras da Etapa 2 já reservam
+   esses nós; falta o código de escrita e a decisão de quando ligar.
+4. **D-6** Comentários em `montagem.js` (congelado) ainda dizem que a
+   escrita de `prescricoes/` "é a migração da Etapa 6" — desatualizado;
+   corrigir quando a migração D-5 for feita.
+5. **D-7** Inadimplência/retenção/adesão/evolução no admin seguem "não
+   confirmado" até haver assinatura e a migração D-5.
+6. **T-1 (herdado)** Os 668 itens dos 44 programas seguem sem nome
+   (`exercicioId: null`); o treino estruturado ainda não substitui a
+   sessão atual do aluno.
