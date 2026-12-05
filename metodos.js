@@ -1,4 +1,4 @@
-/* Métodos de treino — Team Spancerski (v11)
+/* Métodos de treino — Team Spancerski (v12)
    Biblioteca pública dos 16 métodos definidos em exercicios.js (objeto MT,
    main 1203c78). Carrega metodos.json (metadados editoriais públicos) e
    renderiza a grade + a ficha de detalhe na vitrine (index.html) e na
@@ -10,19 +10,64 @@
    nome, regra ou conteúdo foi inventado: eles aparecem só como contador.
    Preparação para a Etapa 5: linkFichaMetodo() e anotarMetodoId() expõem o
    metodoId explícito de cada bloco (hoje detectado por regex em metId(),
-   em exercicios.js, que continua valendo até a migração). */
+   em exercicios.js, que continua valendo até a migração).
+   ETAPA 8-2: a vitrine e a Área do aluno leem os overrides do banco
+   (nó metodos/, leitura pública, escrita só admin) e mesclam sobre o
+   arquivo, por id — o banco vence, EXCETO a `regra`, que sempre vem do
+   arquivo (o banco nunca recebe `regra`). Sem banco, o arquivo vale
+   sozinho; ids fora do arquivo são ignorados. */
 var METODOS = [], METODOS_MAP = {};
+var METODOS_BANCO_IDS = {};
 
 function carregarMetodos() {
-  return fetch('metodos.json?v=11').then(function (r) { return r.json(); })
+  return fetch('metodos.json?v=12').then(function (r) { return r.json(); })
     .then(function (j) {
       METODOS = (j && j.metodos) || [];
       METODOS_MAP = {};
       METODOS.forEach(function (m) { METODOS_MAP[m.id] = m; });
       renderMetodos();
-      return METODOS;
+      /* Etapa 8-2: overrides do banco (t7) vencem o arquivo por id. */
+      return lerMetodosBanco().then(function () { return METODOS; });
     })
     .catch(function () { METODOS = []; METODOS_MAP = {}; });
+}
+
+/* Mescla os overrides do banco sobre a lista do arquivo, por id. O banco
+   vence por campo; `capa` mescla por campo; id e nome nunca vêm do banco.
+   A `regra` integral SEMPRE vem do arquivo — mesmo que o banco a tenha
+   (defesa em profundidade: o painel nunca a escreve). Ids fora do arquivo
+   são ignorados. Devolve quantos foram mesclados. */
+function mesclarMetodosBanco(overrides) {
+  var ov = overrides || {}, n = 0;
+  METODOS = METODOS.map(function (m) {
+    var o = ov[m.id];
+    if (!o) return m;
+    var x = Object.assign({}, m, o);
+    x.id = m.id; x.nome = m.nome;
+    x.regra = m.regra;
+    x.capa = Object.assign({}, m.capa || {}, o.capa || {});
+    METODOS_BANCO_IDS[m.id] = true; n++;
+    return x;
+  });
+  METODOS_MAP = {};
+  METODOS.forEach(function (m) { METODOS_MAP[m.id] = m; });
+  return n;
+}
+
+function bancoLeituraMetodos() {
+  try { return typeof firebase !== 'undefined' && firebase.database && typeof DB === 'function'; }
+  catch (e) { return false; }
+}
+
+/* Lê metodos/ (leitura pública) e mescla. Falha silenciosa de propósito:
+   sem banco, o arquivo continua valendo sozinho. */
+function lerMetodosBanco() {
+  if (!bancoLeituraMetodos()) return Promise.resolve(0);
+  return DB('metodos').once('value').then(function (s) {
+    var n = mesclarMetodosBanco(s.val() || {});
+    if (n) renderMetodos();
+    return n;
+  }).catch(function () { return 0; });
 }
 
 function seloCapa(m) {

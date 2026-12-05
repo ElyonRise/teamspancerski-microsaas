@@ -191,3 +191,23 @@ A auditoria (Etapa 1) localizou 16 métodos no código, não 33. Os 17 restantes
 - **M-2** Validar `nivel` de cada método (hoje "a definir pelo Jeronimo" nos 16) e os rótulos editoriais `objetivo` / `tipoDeEstimulo`.
 - **M-3** Aprovar as 16 capas tipográficas (status `a validar`).
 - **M-4** Confirmar a migração de `metodoId` explícito por bloco na Etapa 5 (hoje a detecção por regex continua valendo).
+## Etapa 8-2 — Métodos editáveis no painel (t7 salva no banco)
+
+- `admin-banco.js` — `salvarMetodoBanco82()` grava a ficha em `metodos/{id}`
+  (leitura pública, escrita só admin) **sem** o campo `regra`: a regra
+  integral é removida antes de escrever e a validação recusa qualquer
+  `regra` no objeto. `reverterOverrideBanco82()` apaga só o override
+  (com `confirm()` + auditoria).
+- `metodos.js` (v12) — a vitrine e a Área do aluno leem `metodos/` no banco
+  e mesclam sobre `metodos.json` por id; a `regra` sempre vem do arquivo,
+  mesmo que o banco a tenha. Sem banco, o arquivo vale sozinho.
+- `admin.html` — aba t7 escreve no banco: "Salvar no banco" (principal),
+  selo "no banco"/"só arquivo", antes/depois + quem fez. Editáveis:
+  `descricaoCurta`, `objetivo`, `nivel`, `tipoDeEstimulo`, `capa.status`,
+  `ativo`. **Não há campo de `regra` no formulário** — ela só muda via PR
+  versionado em `metodos.json`. "Gerar trecho" continua como exportação
+  (e traz a regra intacta).
+- Os 17 métodos restantes continuam "a definir pelo Jeronimo", sem nada
+  inventado; os 16 métodos e as 16 regras integrais estão preservados.
+- `docs/validacao-etapa-8-2.md` — 115/115 verificações com mock do RTDB;
+  conteúdo ao vivo do RTDB nunca lido ("não confirmado").

@@ -1,23 +1,27 @@
-/* Dashboards — Team Spancerski (v11) — Etapa 6
+/* Dashboards — Team Spancerski (v13) — Etapas 6 + 8-1 + 8-3
    Dashboard do ALUNO (cliente.html) e dashboard ADMINISTRATIVO (admin.html).
    - O aluno vê: treino do dia, módulos em andamento, histórico, evolução
      (cargas, medidas, RPE), biblioteca, avisos de segurança, perfil/suporte.
-     Tudo o que é registro de execução/medida fica SÓ neste aparelho
-     (localStorage, mesmo padrão das Etapas 2 e 5) e é marcado como tal.
-     O aluno NUNCA lê nó administrativo: nenhuma função da parte do aluno
-     toca em leads, vendas, funil, users ou auditoria — a barreira real
-     continua sendo o papel em users/{uid}/role e as regras do banco.
-   - O admin vê: gestão de alunos, indicadores, relatórios (CSV) e trilha
-     de auditoria. NESTA FASE NADA ESCREVE NO BANCO: gestão de alunos e
-     auditoria geram rascunho local + trecho JSON versionado (mesmo padrão
-     da aba t9 da Etapa 5). A escrita no servidor é pendência D-5.
+     Etapa 8-3: os registros de execução e as medidas vivem no banco
+     (execucoes/{uid} e medidas/{uid}, escrita só do próprio aluno) com
+     cópia local neste aparelho como fallback/offline; a sincronização sobe
+     o que já estava salvo localmente sem duplicar. O progresso dos módulos
+     para mulheres (ts_mulheres_*) continua só neste aparelho — não faz
+     parte desta migração. A prescrição continua somente leitura.
+     Nenhuma função da parte do aluno toca em leads, vendas, funil, users
+     ou auditoria — a barreira real continua sendo o papel em
+     users/{uid}/role e as regras do banco.
+   - O admin vê: gestão de alunos (t10, com a visão do aluno lida do banco
+     desde a Etapa 8-3: treinos atribuídos, feitos, última carga/RPE por
+     exercício, medidas e adesão), indicadores (t11, com adesão/evolução do
+     servidor quando houver dado), relatórios (CSV) e trilha de auditoria
+     (t12, local + banco, com filtro e paginação desde a Etapa 8-3).
    - Estados de tela obrigatórios em toda seção: carregando, vazio, erro
      (com ação de repetir), sem permissão e offline.
-   - Nenhuma chamada a firebase.database() com escrita (.set/.update/
-     .remove/.push) existe neste arquivo: só leitura de nós já lidos pelas
-     páginas (prescricoes/execucoes/medidas, quando existirem no servidor)
-     e fetch dos JSONs estáticos. */
-var DASH_VERSAO = 'Etapa 6 (v11)';
+   - Escrita no banco neste arquivo, desde a Etapa 8-3: só a medida do
+     próprio aluno (medidas/{uid}), via registrarMedidaBanco83() de
+     montagem.js. Todo o resto é leitura. */
+var DASH_VERSAO = 'Etapa 6 + 8-1 + 8-3 (v13)';
 var ZAP_DASH = 'https://wa.me/5549991901800';
 
 /* ================= estados de tela ================= */
@@ -71,6 +75,7 @@ function dashSalvarLS(chave, valor) { try { localStorage.setItem(chave, JSON.str
    (mulheres.js) e medidas locais. NÃO lê nós administrativos.
    ================================================================== */
 var DASH_ALUNO_TENTATIVAS = 0;
+var DASH_SYNC83_FEITO = false;
 
 function dashAlunoUid() {
   try {
@@ -86,12 +91,29 @@ function dashAlunoEmail() {
   } catch (e) {}
   return '';
 }
+/* Treino de uma prescrição: instantâneo do espelho do banco (montagem.js,
+   Etapa 8-1) quando houver, senão o modelo de treinos.json. */
+function dashTreinoDePresc(pr) {
+  try { if (typeof treinoDePresc === 'function') { var t = treinoDePresc(pr); if (t) return t; } } catch (e) {}
+  return (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[pr.treinoId] : null;
+}
 /* Atribuições + modelos v1 dos programas liberados (mesma fonte da
-   seção "Meus treinos" da Etapa 5). */
+   seção "Meus treinos" da Etapa 5). Etapa 8-1: as prescrições do banco
+   (espelhos em conteudo/, cache de montagem.js) entram junto com as
+   locais; o banco vence em caso de mesmo id. */
 function dashPrescricoesAluno() {
   var uid = dashAlunoUid();
   var lista = [];
   try { if (typeof lerAtribuicoesAluno === 'function') lista = lerAtribuicoesAluno(uid) || []; } catch (e) { lista = []; }
+  try {
+    if (typeof lerPrescricoesBancoCache === 'function') {
+      var doBanco = lerPrescricoesBancoCache() || [];
+      var vistos = {};
+      lista.forEach(function (p) { vistos[p.id] = p; });
+      doBanco.forEach(function (p) { vistos[p.id] = p; });
+      lista = Object.keys(vistos).map(function (k) { return vistos[k]; });
+    }
+  } catch (e) {}
   var modelos = [];
   try {
     var meus = (typeof window !== 'undefined' && window.MEUS_IDS) || [];
@@ -137,7 +159,7 @@ function dashTreinoDoDia() {
   var uid = dashAlunoUid();
   var presc = null, treino = null;
   for (var i = 0; i < todas.length; i++) {
-    var t = (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[todas[i].treinoId] : null;
+    var t = dashTreinoDePresc(todas[i]);
     if (t) { presc = todas[i]; treino = t; break; }
   }
   if (!presc || !treino) return { vazio: true, semTreino: true };
@@ -173,7 +195,7 @@ function dashTreinoDoDiaHTML() {
   }
   h += '<div class="two"><button data-dash-iniciar="' + esc(d.presc.id) + '" data-dash-treino="' + esc(d.presc.treinoId) + '" data-dash-modelo="' + (String(d.presc.id).indexOf('modelo-') === 0 ? '1' : '') + '">Iniciar treino do dia</button>' +
     '<a class="b" target="_blank" rel="noopener" href="' + ZAP_DASH + '?text=' + encodeURIComponent('Oi! Dúvida sobre o treino do dia.') + '">Falar com o treinador</a></div>' +
-    '<p class="n">A prescrição é somente leitura; o registro de execução fica salvo neste aparelho.</p></div>';
+    '<p class="n">A prescrição é somente leitura; o registro de execução fica salvo no banco (com cópia neste aparelho).</p></div>';
   return h;
 }
 function dashModulosAndamentoHTML() {
@@ -219,7 +241,7 @@ function dashHistoricoAluno() {
     var ex = dashExecucaoDe(uid, pr.id);
     var refs = Object.keys(ex);
     if (!refs.length) return;
-    var treino = (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[pr.treinoId] : null;
+    var treino = dashTreinoDePresc(pr);
     var total = 0, feitos = 0, ultimo = '';
     refs.forEach(function (r) {
       var reg = ex[r] || {};
@@ -264,7 +286,7 @@ function dashHistoricoAluno() {
   return itens;
 }
 function dashHistoricoHTML() {
-  var h = '<h2 style="margin-top:26px">Histórico de treinos concluídos</h2><p class="n">Só o que foi registrado neste aparelho aparece aqui. Nada é enviado ao servidor nesta fase.</p>';
+  var h = '<h2 style="margin-top:26px">Histórico de treinos concluídos</h2><p class="n">Registros do banco (execucoes/{uid}) com cópia neste aparelho; o que ainda não sincronizou aparece só aqui.</p>';
   var itens = dashHistoricoAluno();
   if (!itens.length) {
     h += dashEstado('vazio', { titulo: 'Nenhum treino concluído registrado aqui', texto: 'Marque os exercícios como "Feito" e salve o registro de execução durante o treino. O histórico aparece aqui depois.' });
@@ -286,7 +308,7 @@ function dashEvolucaoAluno() {
   var porExercicio = {};
   var p = dashPrescricoesAluno();
   p.atribuicoes.concat(p.modelos).forEach(function (pr) {
-    var treino = (typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[pr.treinoId] : null;
+    var treino = dashTreinoDePresc(pr);
     if (!treino) return;
     var ex = dashExecucaoDe(uid, pr.id);
     Object.keys(ex).forEach(function (ref) {
@@ -317,11 +339,15 @@ function dashEvolucaoAluno() {
 function dashMedidasAluno() { return dashLerLS('ts_medidas_' + dashAlunoUid(), []); }
 function dashSalvarMedida(dados) {
   var lista = dashMedidasAluno();
-  lista.push({ data: dados.data || dashDataISO(new Date()), pesoKg: dados.pesoKg || '', cinturaCm: dados.cinturaCm || '', observacao: dados.observacao || '', registradoEm: new Date().toISOString() });
-  return dashSalvarLS('ts_medidas_' + dashAlunoUid(), lista);
+  var nova = { data: dados.data || dashDataISO(new Date()), pesoKg: dados.pesoKg || '', cinturaCm: dados.cinturaCm || '', observacao: dados.observacao || '', registradoEm: new Date().toISOString() };
+  lista.push(nova);
+  var ok = dashSalvarLS('ts_medidas_' + dashAlunoUid(), lista);
+  /* Etapa 8-3: espelha a medida no banco sem bloquear o salvamento local. */
+  try { if (typeof registrarMedidaBanco83 === 'function') registrarMedidaBanco83(dashAlunoUid(), nova); } catch (e) {}
+  return ok;
 }
 function dashEvolucaoHTML() {
-  var h = '<h2 style="margin-top:26px">Evolução e acompanhamento</h2><p class="n">Cargas e RPE vêm dos registros de execução que você salvou (Etapa 5). Medidas são anotadas por você abaixo. Tudo fica salvo neste aparelho — o caminho para o servidor é <code>execucoes/{uid}</code> e <code>medidas/{uid}</code> (migração pendente, D-5).</p>';
+  var h = '<h2 style="margin-top:26px">Evolução e acompanhamento</h2><p class="n">Cargas e RPE vêm dos registros de execução que você salvou (Etapa 5, agora no banco em <code>execucoes/{uid}</code>). Medidas são anotadas por você abaixo e ficam no banco em <code>medidas/{uid}</code>, com cópia neste aparelho.</p>';
   var ev = dashEvolucaoAluno();
   if (!ev.length) h += dashEstado('vazio', { titulo: 'Sem registros de evolução aqui', texto: 'Salve a carga usada e o RPE ao registrar a execução de um treino. A evolução aparece aqui depois.' });
   else {
@@ -334,7 +360,7 @@ function dashEvolucaoHTML() {
   h += '<h3 style="margin-top:18px">Medidas (anotadas por você)</h3><p class="n">Peso e cintura são só um acompanhamento pessoal — não substituem avaliação profissional.</p>' +
     '<div class="two"><input id="dm-data" type="date" value="' + dashDataISO(new Date()) + '"><input id="dm-peso" placeholder="Peso (kg) — ex: 72,5"></div>' +
     '<div class="two"><input id="dm-cintura" placeholder="Cintura (cm) — ex: 84"><input id="dm-obs" placeholder="Observação (opcional)"></div>' +
-    '<button class="s" id="dm-salvar">Salvar medida (neste aparelho)</button> <span class="n" id="dm-msg"></span>';
+    '<button class="s" id="dm-salvar">Salvar medida</button> <span class="n" id="dm-msg"></span>';
   if (med.length) {
     h += '<div class="tw" style="margin-top:10px"><table><thead><tr><th>Data</th><th>Peso</th><th>Cintura</th><th>Observação</th></tr></thead><tbody>' +
       med.slice().reverse().slice(0, 10).map(function (m) {
@@ -377,6 +403,20 @@ function renderDashAluno() {
   var box = document.getElementById('dash-aluno');
   if (!box) return;
   if (typeof ME !== 'undefined' && !ME) { box.innerHTML = ''; return; }
+  /* Etapa 8-3: uma vez por carregamento da página, sincroniza com o banco
+     o que já estava salvo localmente (execuções e medidas) e lê do banco o
+     que é mais novo; sem banco, o local vale sozinho. */
+  if (!DASH_SYNC83_FEITO && typeof sincronizarExecucoesBanco83 === 'function') {
+    DASH_SYNC83_FEITO = true;
+    var uidSync = dashAlunoUid();
+    sincronizarExecucoesBanco83(uidSync).then(function () {
+      if (typeof carregarMedidasBanco83 === 'function') return carregarMedidasBanco83(uidSync);
+      return null;
+    }).then(function () {
+      if (typeof sincronizarMedidasBanco83 === 'function') return sincronizarMedidasBanco83(uidSync);
+      return null;
+    }).then(function () { renderDashAluno(); }).catch(function () {});
+  }
   var h = dashBannerOffline();
   h += '<span class="lab">// Painel do aluno</span>';
   h += dashTreinoDoDiaHTML();
@@ -409,7 +449,7 @@ function renderDashAluno() {
       observacao: ((document.getElementById('dm-obs') || {}).value || '').trim()
     });
     var msg = document.getElementById('dm-msg');
-    if (msg) msg.textContent = ok ? 'Medida salva neste aparelho.' : 'Não foi possível salvar neste aparelho.';
+    if (msg) msg.textContent = ok ? 'Medida salva (no banco, com cópia neste aparelho).' : 'Não foi possível salvar neste aparelho.';
     if (ok) renderDashAluno();
   };
   /* Treinos/módulos podem carregar depois do login (fetch assíncrono em
@@ -422,10 +462,13 @@ function renderDashAluno() {
 
 /* ==================================================================
    PARTE 2 — DASHBOARD ADMINISTRATIVO (admin.html)
-   Lê os globais já carregados pelo painel (LD, PR, VD, AC, FN, USERS)
-   e os rascunhos locais (prescrições, auditoria). NESTA FASE NÃO
-   ESCREVE NO BANCO: gestão de alunos e auditoria geram rascunho local
-   + trecho JSON. Nenhum segredo/chave/webhook é tocado.
+   Lê os globais já carregados pelo painel (LD, PR, VD, AC, FN, USERS),
+   as prescrições do banco (Etapa 8-1) e, desde a Etapa 8-3, a visão do
+   aluno (prescricoes/, execucoes/ e medidas/ do banco) e os indicadores
+   do servidor. A gestão de alunos continua sem apagar dados; ativar/
+   desativar gera rascunho local + trecho JSON (o botão escreve no banco
+   só quando o admin usa a aba Acessos, t3). Nenhum segredo/chave/webhook
+   é tocado.
    ================================================================== */
 var USERS = {};
 function dashAdminPapel() {
@@ -439,6 +482,8 @@ function calcularIndicadores(d) {
   var vendas = d.vendas || {}, acessos = d.acessos || {}, produtos = d.produtos || {};
   var leads = d.leads || [], funil = d.funil || {};
   var prescRasc = d.prescricoesRascunho || [];
+  var nPrescBanco = (typeof d.prescricoesBanco === 'number') ? d.prescricoesBanco : null;
+  var exB = d.execucoesBanco || null, medB = d.medidasBanco || null;
   var rec = 0, nVendas = 0;
   Object.keys(vendas).forEach(function (k) {
     var x = vendas[k] || {};
@@ -450,14 +495,23 @@ function calcularIndicadores(d) {
   alunosEmails.forEach(function (e) {
     Object.keys(acessos[e] || {}).forEach(function (p) { if (acessos[e][p] === true) programasLiberados++; });
   });
-  var treinosEntregues = programasLiberados + prescRasc.length;
+  var treinosEntregues = programasLiberados + (nPrescBanco != null ? nPrescBanco : prescRasc.length);
   var checkouts = 0;
   Object.keys(funil).forEach(function (k) { if ((funil[k] || {}).tipo === 'checkout') checkouts++; });
+  var adesao = { valor: null, fonte: 'execucoes/{uid} (servidor) — sem registros', status: 'nao-confirmado', obs: 'Adesão exige os registros de execução no servidor. Hoje eles ficam em localStorage no aparelho do aluno e o admin não os vê.' };
+  if (exB && exB.registros > 0) {
+    adesao = { valor: exB.feitos + ' de ' + exB.registros + ' itens registrados marcados como feitos', fonte: 'execucoes/ (servidor) — ' + exB.alunos + ' aluno(s) com registro', status: 'confirmado-parcial', obs: 'O denominador aqui é só o que foi registrado; a adesão contra o total prescrito está na visão do aluno (t10), por aluno.' };
+  }
+  var evolucao = { valor: null, fonte: 'execucoes/{uid} + medidas/{uid} (servidor) — vazios', status: 'nao-confirmado', obs: 'Evolução (cargas, RPE, medidas) só existe no aparelho de cada aluno até a migração D-5.' };
+  var nEv = (exB ? exB.registros : 0) + (medB ? medB.total : 0);
+  if (nEv > 0) {
+    evolucao = { valor: (exB ? exB.registros : 0) + ' registro(s) de execução · ' + (medB ? medB.total : 0) + ' medida(s)', fonte: 'execucoes/ + medidas/ (servidor) — ' + ((exB ? exB.alunos : 0) + (medB ? medB.alunos : 0)) + ' aluno(s) com dado', status: 'confirmado-parcial', obs: 'Última carga e último RPE por exercício estão na visão do aluno (t10).' };
+  }
   return {
     alunosAtivos: { valor: alunosEmails.length, fonte: 'acessos/ (e-mails com ao menos um programa liberado)', status: 'confirmado-parcial', obs: 'O campo ativo de users/{uid} não é lido aqui; aluno com acesso revogado em users/ pode continuar contando. Não confirmado como "ativo" pleno.' },
-    treinosEntregues: { valor: treinosEntregues, fonte: 'acessos/ (' + programasLiberados + ' programas liberados) + ' + prescRasc.length + ' prescrição(ões) em rascunho local (Etapa 5)', status: 'confirmado-parcial', obs: 'Prescrições no servidor (prescricoes/) ainda não existem — só o rascunho local do admin.' },
-    adesao: { valor: null, fonte: 'execucoes/{uid} (servidor) — vazio; execuções vivem só no aparelho de cada aluno', status: 'nao-confirmado', obs: 'Adesão exige os registros de execução no servidor. Hoje eles ficam em localStorage no aparelho do aluno e o admin não os vê.' },
-    evolucao: { valor: null, fonte: 'execucoes/{uid} + medidas/{uid} (servidor) — vazios', status: 'nao-confirmado', obs: 'Evolução (cargas, RPE, medidas) só existe no aparelho de cada aluno até a migração D-5.' },
+    treinosEntregues: { valor: treinosEntregues, fonte: 'acessos/ (' + programasLiberados + ' programas liberados) + ' + (nPrescBanco != null ? nPrescBanco + ' prescrição(ões) no servidor (prescricoes/)' : prescRasc.length + ' prescrição(ões) em rascunho local (Etapa 5)'), status: nPrescBanco != null ? 'confirmado' : 'confirmado-parcial', obs: nPrescBanco != null ? '' : 'Prescrições no servidor (prescricoes/) ainda não existem — só o rascunho local do admin.' },
+    adesao: adesao,
+    evolucao: evolucao,
     inadimplencia: { valor: null, fonte: 'modelo atual: pagamento único (Kiwify/Hotmart), sem recorrência', status: 'nao-confirmado', obs: 'Inadimplência só faz sentido com assinatura/recorrência, que não existe hoje. Não há dado para calcular.' },
     retencao: { valor: null, fonte: 'modelo atual: pagamento único, acesso vitalício', status: 'nao-confirmado', obs: 'Retenção pressupõe renovação/assinatura. Com pagamento único não há churn a medir.' },
     vendasLiquidas: { valor: nVendas, fonte: 'vendas/ (status ok menos no)', status: 'confirmado', obs: '' },
@@ -472,6 +526,39 @@ function dashIndicadorCard(rotulo, ind) {
   var valor = ind.valor == null ? '—' : ind.valor;
   return '<div class="kpi"><span>' + esc(rotulo) + ' ' + selo + '</span><b>' + esc(String(valor)) + '</b><small class="n">' + esc(ind.fonte) + (ind.obs ? '<br>' + esc(ind.obs) : '') + '</small></div>';
 }
+/* Etapa 8-3: contagens do servidor para os indicadores (uma leitura por
+   nó; volume pequeno hoje — se crescer muito, trocar por contagem por
+   aluno, como em P-8-1-3). Falha de leitura não quebra a tela: volta null
+   e os indicadores ficam "não confirmado". */
+function carregarIndicadoresBanco83() {
+  if (typeof bancoDisponivel !== 'function' || !bancoDisponivel()) return Promise.resolve({ prescricoes: null, execucoes: null, medidas: null });
+  function ler(p) { return DB(p).once('value').then(function (s) { return s.val() || {}; }).catch(function () { return {}; }); }
+  return Promise.all([ler('prescricoes'), ler('execucoes'), ler('medidas')]).then(function (r) {
+    var presc = 0;
+    Object.keys(r[0]).forEach(function (uid) {
+      Object.keys(r[0][uid] || {}).forEach(function (id) {
+        if (r[0][uid][id] && r[0][uid][id].status !== 'revogada') presc++;
+      });
+    });
+    var ex = { alunos: 0, registros: 0, feitos: 0 };
+    Object.keys(r[1]).forEach(function (uid) {
+      var porPresc = r[1][uid] || {}, temAlgo = false;
+      Object.keys(porPresc).forEach(function (pid) {
+        Object.keys(porPresc[pid] || {}).forEach(function (ref) {
+          temAlgo = true; ex.registros++;
+          if ((porPresc[pid][ref] || {}).feito) ex.feitos++;
+        });
+      });
+      if (temAlgo) ex.alunos++;
+    });
+    var med = { alunos: 0, total: 0 };
+    Object.keys(r[2]).forEach(function (uid) {
+      var n = Object.keys(r[2][uid] || {}).length;
+      if (n) { med.alunos++; med.total += n; }
+    });
+    return { prescricoes: presc, execucoes: ex, medidas: med };
+  }).catch(function () { return { prescricoes: null, execucoes: null, medidas: null }; });
+}
 function renderIndicadoresAdmin() {
   var box = document.getElementById('ind');
   if (!box) return;
@@ -480,30 +567,36 @@ function renderIndicadoresAdmin() {
       box.innerHTML = dashEstado('sem-permissao', { titulo: 'Indicadores só para administradores', texto: 'Esta aba exige o papel admin em users/{uid}/role. Faça login com a conta administradora.' });
       return;
     }
-    var rasc = [];
-    try { rasc = JSON.parse(localStorage.getItem('ts_atribuicoes_rascunho') || '[]'); } catch (e) {}
-    var ind = calcularIndicadores({
-      vendas: (typeof VD !== 'undefined') ? VD : {},
-      leads: (typeof LD !== 'undefined') ? LD : [],
-      acessos: (typeof AC !== 'undefined') ? AC : {},
-      produtos: (typeof PR !== 'undefined') ? PR : {},
-      funil: (typeof FN !== 'undefined') ? FN : {},
-      prescricoesRascunho: rasc
+    box.innerHTML = dashEstado('carregando', { titulo: 'Carregando indicadores…' });
+    return carregarIndicadoresBanco83().then(function (srv) {
+      var rasc = [];
+      try { rasc = JSON.parse(localStorage.getItem('ts_atribuicoes_rascunho') || '[]'); } catch (e) {}
+      var ind = calcularIndicadores({
+        vendas: (typeof VD !== 'undefined') ? VD : {},
+        leads: (typeof LD !== 'undefined') ? LD : [],
+        acessos: (typeof AC !== 'undefined') ? AC : {},
+        produtos: (typeof PR !== 'undefined') ? PR : {},
+        funil: (typeof FN !== 'undefined') ? FN : {},
+        prescricoesRascunho: rasc,
+        prescricoesBanco: srv.prescricoes,
+        execucoesBanco: srv.execucoes,
+        medidasBanco: srv.medidas
+      });
+      box.innerHTML = '<div class="kpis">' +
+        dashIndicadorCard('Alunos ativos', ind.alunosAtivos) +
+        dashIndicadorCard('Treinos entregues', ind.treinosEntregues) +
+        dashIndicadorCard('Adesão', ind.adesao) +
+        dashIndicadorCard('Evolução', ind.evolucao) +
+        dashIndicadorCard('Inadimplência', ind.inadimplencia) +
+        dashIndicadorCard('Retenção', ind.retencao) +
+        dashIndicadorCard('Vendas líquidas', ind.vendasLiquidas) +
+        dashIndicadorCard('Faturamento estimado', ind.faturamentoEstimado) +
+        dashIndicadorCard('Leads', ind.leads) +
+        dashIndicadorCard('Programas ativos', ind.programasAtivos) +
+        dashIndicadorCard('Vendas ÷ cliques', ind.conversao) +
+        '</div>' +
+        '<p class="n">Os indicadores marcados "não confirmado" não têm dado no modelo atual — não são zero, são desconhecidos. Inadimplência e retenção só passam a existir com assinatura/recorrência, que o projeto não tem hoje.</p>';
     });
-    box.innerHTML = '<div class="kpis">' +
-      dashIndicadorCard('Alunos ativos', ind.alunosAtivos) +
-      dashIndicadorCard('Treinos entregues', ind.treinosEntregues) +
-      dashIndicadorCard('Adesão', ind.adesao) +
-      dashIndicadorCard('Evolução', ind.evolucao) +
-      dashIndicadorCard('Inadimplência', ind.inadimplencia) +
-      dashIndicadorCard('Retenção', ind.retencao) +
-      dashIndicadorCard('Vendas líquidas', ind.vendasLiquidas) +
-      dashIndicadorCard('Faturamento estimado', ind.faturamentoEstimado) +
-      dashIndicadorCard('Leads', ind.leads) +
-      dashIndicadorCard('Programas ativos', ind.programasAtivos) +
-      dashIndicadorCard('Vendas ÷ cliques', ind.conversao) +
-      '</div>' +
-      '<p class="n">Os indicadores marcados "não confirmado" não têm dado no modelo atual — não são zero, são desconhecidos. Inadimplência e retenção só passam a existir com assinatura/recorrência, que o projeto não tem hoje.</p>';
   }).catch(function () {
     box.innerHTML = dashEstado('erro', { titulo: 'Não foi possível verificar o papel', texto: 'Verifique a conexão e tente de novo.', retry: 'dash-ind' });
     dashLigarRetry(box, renderIndicadoresAdmin);
@@ -553,7 +646,7 @@ function renderAlunosAdmin() {
     var lista = dashAlunosLista().filter(function (a) {
       return !f || (a.email + ' ' + a.uid + ' ' + a.programas.join(' ')).toLowerCase().indexOf(f) >= 0;
     });
-    box.innerHTML = '<p class="n">' + lista.length + ' aluno(s) · fonte: users/ + acessos/ · <b>nenhum dado é apagado aqui</b>. Ativar/desativar gera trecho JSON + rascunho local — nada é escrito no banco nesta fase (D-5).</p>' +
+    box.innerHTML = '<p class="n">' + lista.length + ' aluno(s) · fonte: users/ + acessos/ · <b>nenhum dado é apagado aqui</b>. Ativar/desativar gera trecho JSON + rascunho local — nada é escrito no banco nesta fase (D-5). "Ver evolução" lê do banco (prescricoes/, execucoes/ e medidas/ do aluno) — Etapa 8-3.</p>' +
       (lista.length ? '<div class="tw"><table><thead><tr><th>Aluno</th><th>Programas liberados</th><th>Papel</th><th>Ativo</th><th>Último login</th><th></th></tr></thead><tbody>' +
       lista.map(function (a) {
         var ativoTxt = (a.ativoRascunho !== undefined) ? (a.ativoRascunho ? 'Ativo (rascunho)' : 'Inativo (rascunho)') : (a.ativo ? 'Ativo' : 'Inativo');
@@ -561,8 +654,11 @@ function renderAlunosAdmin() {
           '<td>' + (a.programas.length ? a.programas.map(function (p) { return '<span class="tg g">' + esc(((typeof PR !== 'undefined' && PR[p]) || {}).titulo || p) + '</span>'; }).join('') : '<span class="n">nenhum</span>') + '</td>' +
           '<td>' + esc(a.role) + '</td><td><span class="st ' + (a.ativoRascunho !== undefined ? (a.ativoRascunho ? 'ok' : 'no') : (a.ativo ? 'ok' : 'no')) + '">' + esc(ativoTxt) + '</span></td>' +
           '<td>' + (a.ultimoLogin ? dashDataBR(new Date(a.ultimoLogin).toISOString()) : '—') + '</td>' +
-          '<td>' + (a.uid ? '<button class="s sm" data-dash-toggle-aluno="' + esc(a.uid) + '" data-dash-ativo="' + (a.ativoRascunho !== undefined ? a.ativoRascunho : a.ativo) + '">Gerar trecho ' + ((a.ativoRascunho !== undefined ? a.ativoRascunho : a.ativo) ? 'desativar' : 'ativar') + '</button>' : '<span class="n">sem uid</span>') + '</td></tr>';
+          '<td>' + (a.uid ? '<button class="s sm" data-dash-visao-aluno="' + esc(a.uid) + '">Ver evolução</button> ' : '') + (a.uid ? '<button class="s sm" data-dash-toggle-aluno="' + esc(a.uid) + '" data-dash-ativo="' + (a.ativoRascunho !== undefined ? a.ativoRascunho : a.ativo) + '">Gerar trecho ' + ((a.ativoRascunho !== undefined ? a.ativoRascunho : a.ativo) ? 'desativar' : 'ativar') + '</button>' : '<span class="n">sem uid</span>') + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="n">Nenhum aluno encontrado para essa busca.</p>');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-dash-visao-aluno]'), function (b) {
+      b.onclick = function () { renderVisaoAlunoAdmin83(b.getAttribute('data-dash-visao-aluno')); };
+    });
     Array.prototype.forEach.call(box.querySelectorAll('[data-dash-toggle-aluno]'), function (b) {
       b.onclick = function () {
         var uid = b.getAttribute('data-dash-toggle-aluno');
@@ -583,6 +679,139 @@ function renderAlunosAdmin() {
   }).catch(function () {
     box.innerHTML = dashEstado('erro', { titulo: 'Não foi possível verificar o papel', texto: 'Verifique a conexão e tente de novo.', retry: 'dash-alunos' });
     dashLigarRetry(box, renderAlunosAdmin);
+  });
+}
+/* ---------- visão do aluno (t10) — Etapa 8-3: lê do banco ----------
+   Só o admin lê prescricoes/, execucoes/ e medidas/ de outro usuário (as
+   regras negam ao aluno). O treino de cada prescrição vem do espelho em
+   conteudo/{prescId} (o instantâneo da versão atribuída); sem espelho,
+   cai para o modelo de treinos.json (TREINOS_MAP). Sem treino conhecido,
+   a adesão daquele treino fica "não confirmado" — nunca inventada. */
+function carregarVisaoAlunoBanco83(uid) {
+  if (!uid || typeof bancoDisponivel !== 'function' || !bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível'] });
+  function ler(p) { return DB(p).once('value').then(function (s) { return s.val() || {}; }).catch(function () { return {}; }); }
+  return Promise.all([ler('prescricoes/' + uid), ler('execucoes/' + uid), ler('medidas/' + uid)]).then(function (r) {
+    var prescs = [];
+    Object.keys(r[0]).forEach(function (id) { if (r[0][id]) prescs.push(r[0][id]); });
+    prescs.sort(function (a, b) { return String(b.atribuidoEm || '').localeCompare(String(a.atribuidoEm || '')); });
+    var ids = prescs.map(function (p) { return p.id; });
+    return Promise.all(ids.map(function (id) { return ler('conteudo/' + id); })).then(function (esp) {
+      var treinos = {};
+      esp.forEach(function (e, i) { if (e && e.treino) treinos[ids[i]] = e.treino; });
+      return { ok: true, prescricoes: prescs, execucoes: r[1], medidas: r[2], treinos: treinos };
+    });
+  }).catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+/* Resumo puro (testável): só recebe dados, não lê DOM nem banco. */
+function resumirVisaoAluno83(visao) {
+  var v = visao || {};
+  var prescs = v.prescricoes || [], execs = v.execucoes || {}, medidasObj = v.medidas || {}, treinos = v.treinos || {};
+  var treinosResumo = [], porExercicio = {};
+  var adesaoFeitos = 0, adesaoTotal = 0, adesaoSemTreino = 0;
+  prescs.forEach(function (p) {
+    var treino = treinos[p.id] || ((typeof TREINOS_MAP !== 'undefined') ? TREINOS_MAP[p.treinoId] : null) || null;
+    var ex = execs[p.id] || {};
+    var total = 0, feitos = 0, ultimo = '';
+    if (treino) {
+      (treino.semanas || []).forEach(function (sem) {
+        (sem.sessoes || []).forEach(function (ses) {
+          (ses.blocos || []).forEach(function (bl, bi) {
+            (bl.itens || []).forEach(function (it, ii) {
+              total++;
+              var ref = sem.numero + '|' + ses.id + '|' + bi + '|' + ii;
+              var reg = ex[ref] || {};
+              if (reg.feito) feitos++;
+              if (reg.atualizadoEm && (!ultimo || reg.atualizadoEm > ultimo)) ultimo = reg.atualizadoEm;
+              var nome = it.nome || (it.exercicioId && typeof EXERCICIOS_MAP !== 'undefined' && EXERCICIOS_MAP[it.exercicioId] ? EXERCICIOS_MAP[it.exercicioId].nome : '') || 'Exercício a validar pelo Jeronimo';
+              var alvo = porExercicio[nome] || { nome: nome, registros: 0, ultimaCarga: '', ultimoRpe: '', ultimo: '' };
+              if (reg.feito || reg.cargaUsada || reg.rpe) {
+                alvo.registros++;
+                if (reg.atualizadoEm && (!alvo.ultimo || reg.atualizadoEm > alvo.ultimo)) { alvo.ultimo = reg.atualizadoEm; alvo.ultimaCarga = reg.cargaUsada || alvo.ultimaCarga; alvo.ultimoRpe = reg.rpe || alvo.ultimoRpe; }
+                else if (!alvo.ultimo) { alvo.ultimaCarga = reg.cargaUsada || alvo.ultimaCarga; alvo.ultimoRpe = reg.rpe || alvo.ultimoRpe; }
+                porExercicio[nome] = alvo;
+              }
+            });
+          });
+        });
+      });
+      adesaoFeitos += feitos; adesaoTotal += total;
+    } else {
+      adesaoSemTreino++;
+      Object.keys(ex).forEach(function (ref) {
+        if ((ex[ref] || {}).feito) feitos++;
+        if ((ex[ref] || {}).atualizadoEm && (!ultimo || (ex[ref] || {}).atualizadoEm > ultimo)) ultimo = (ex[ref] || {}).atualizadoEm;
+      });
+    }
+    treinosResumo.push({ presc: p, treinoId: p.treinoId, versao: p.versao, status: p.status || 'ativa', atribuidoEm: p.atribuidoEm || '', total: total, feitos: feitos, temTreino: !!treino, ultimo: ultimo });
+  });
+  var ev = Object.keys(porExercicio).map(function (k) { return porExercicio[k]; });
+  ev.sort(function (a, b) { return String(b.ultimo || '').localeCompare(String(a.ultimo || '')); });
+  var meds = Object.keys(medidasObj).map(function (k) { return medidasObj[k]; }).filter(function (m) { return m && m.data; });
+  meds.sort(function (a, b) { return String(a.data || '').localeCompare(String(b.data || '')); });
+  return {
+    treinos: treinosResumo,
+    treinosFeitos: treinosResumo.filter(function (t) { return t.temTreino && t.total > 0 && t.feitos >= t.total; }).length,
+    adesao: adesaoTotal > 0 ? { feitos: adesaoFeitos, total: adesaoTotal, pct: Math.round(adesaoFeitos / adesaoTotal * 100), semTreino: adesaoSemTreino } : null,
+    evolucao: ev,
+    medidas: meds,
+    ultimaMedida: meds.length ? meds[meds.length - 1] : null
+  };
+}
+function renderVisaoAlunoAdmin83(uid, email) {
+  var box = document.getElementById('mm10d');
+  if (!box) return;
+  box.innerHTML = dashEstado('carregando', { titulo: 'Carregando visão do aluno…' });
+  dashAdminPapel().then(function (papel) {
+    if (papel !== 'admin') {
+      box.innerHTML = dashEstado('sem-permissao', { titulo: 'Visão do aluno só para administradores', texto: 'Esta aba exige o papel admin em users/{uid}/role.' });
+      return;
+    }
+    return carregarVisaoAlunoBanco83(uid).then(function (r) {
+      if (!r.ok) {
+        box.innerHTML = dashEstado('erro', { titulo: 'Não foi possível carregar a visão do aluno', texto: (r.erros || []).join('; '), retry: 'dash-visao' });
+        dashLigarRetry(box, function () { renderVisaoAlunoAdmin83(uid, email); });
+        return;
+      }
+      var s = resumirVisaoAluno83(r);
+      var h = '<h3 style="margin-top:18px">Visão do aluno — ' + esc(email || uid) + '</h3><p class="n">Fonte: prescricoes/, execucoes/ e medidas/ no banco (só admin lê). Nada aqui é editado.</p>';
+      if (!s.treinos.length) {
+        h += dashEstado('vazio', { titulo: 'Nenhum treino atribuído a este aluno', texto: 'Atribua um treino na aba Montagem (t9).' });
+      } else {
+        h += '<h4>Treinos atribuídos (' + s.treinos.length + ' · ' + s.treinosFeitos + ' concluído(s))</h4>' +
+          '<div class="tw"><table><thead><tr><th>Treino</th><th>Versão</th><th>Status</th><th>Feitos</th><th>Último registro</th></tr></thead><tbody>' +
+          s.treinos.map(function (t) {
+            return '<tr><td><b>' + esc(t.treinoId) + '</b></td><td>' + esc(String(t.versao)) + '</td><td>' + esc(t.status) + '</td>' +
+              '<td>' + (t.temTreino ? t.feitos + ' de ' + t.total : '<span class="st dr">não confirmado</span> (treino não encontrado)') + '</td>' +
+              '<td>' + (t.ultimo ? dashDataBR(t.ultimo) : '—') + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+        h += '<h4>Adesão</h4>';
+        if (s.adesao) h += '<p class="n"><b>' + s.adesao.feitos + ' de ' + s.adesao.total + ' itens marcados como feitos (' + s.adesao.pct + '%)</b>' + (s.adesao.semTreino ? ' · ' + s.adesao.semTreino + ' treino(s) sem estrutura conhecida (não entram na conta)' : '') + ' — denominador: itens dos treinos atribuídos com estrutura conhecida.</p>';
+        else h += '<p class="n"><span class="st dr">não confirmado</span> — nenhum treino com estrutura conhecida para calcular a adesão.</p>';
+      }
+      if (!s.evolucao.length) h += '<h4>Evolução (cargas e RPE)</h4><p class="n">Sem registros de execução com carga ou RPE ainda.</p>';
+      else {
+        h += '<h4>Evolução — última carga e último RPE por exercício</h4>' +
+          '<div class="tw"><table><thead><tr><th>Exercício</th><th>Registros</th><th>Última carga</th><th>Último RPE</th><th>Último registro</th></tr></thead><tbody>' +
+          s.evolucao.map(function (e) {
+            return '<tr><td><b>' + esc(e.nome) + '</b></td><td>' + e.registros + '</td><td>' + esc(e.ultimaCarga || '—') + '</td><td>' + esc(e.ultimoRpe || '—') + '</td><td>' + (e.ultimo ? dashDataBR(e.ultimo) : '—') + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      h += '<h4>Medidas (' + s.medidas.length + ')</h4>';
+      if (!s.medidas.length) h += '<p class="n">Nenhuma medida registrada por este aluno ainda.</p>';
+      else {
+        var u = s.ultimaMedida;
+        h += '<p class="n">Última medida: ' + dashDataBR(u.data) + ' · peso ' + esc(u.pesoKg || '—') + ' · cintura ' + esc(u.cinturaCm || '—') + '</p>' +
+          '<div class="tw"><table><thead><tr><th>Data</th><th>Peso</th><th>Cintura</th><th>Observação</th></tr></thead><tbody>' +
+          s.medidas.slice().reverse().slice(0, 10).map(function (m) {
+            return '<tr><td>' + dashDataBR(m.data) + '</td><td>' + esc(m.pesoKg || '—') + '</td><td>' + esc(m.cinturaCm || '—') + '</td><td>' + esc(m.observacao || '') + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      h += '<p class="n">Inadimplência: <span class="st dr">não confirmado</span> — não há fonte de pagamento/recorrência no modelo atual (pagamento único), então não há número a mostrar.</p>';
+      box.innerHTML = h;
+      box.scrollIntoView({ behavior: 'smooth' });
+    });
+  }).catch(function () {
+    box.innerHTML = dashEstado('erro', { titulo: 'Não foi possível verificar o papel', texto: 'Verifique a conexão e tente de novo.' });
   });
 }
 function dashCadastrarAluno(nome, email, programaId) {
@@ -651,6 +880,16 @@ function dashCSVIndicadores() {
 function dashCSVAuditoria() {
   var linhas = [['data', 'por', 'acao', 'detalhe']];
   lerAuditoria().forEach(function (a) { linhas.push([a.em || '', a.por || '', a.acao || '', a.detalhe || '']); });
+  return dashCSV(linhas);
+}
+/* Etapa 8-3: CSV da trilha do banco (a lista que a t12 mostra em mm12b). */
+function dashCSVAuditoriaBanco83(registros) {
+  var linhas = [['data', 'por', 'acao', 'detalhe']];
+  (registros || []).forEach(function (a) {
+    var em = a.em;
+    if (typeof em === 'number') { try { em = new Date(em).toISOString(); } catch (e) {} }
+    linhas.push([em || '', a.por || '', a.acao || '', a.detalhe || '']);
+  });
   return dashCSV(linhas);
 }
 function renderAuditoriaAdmin() {

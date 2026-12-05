@@ -168,3 +168,24 @@ Nenhuma prescrição foi criada: séries, repetições, tempo e descanso continu
 - **E-4** Pesquisar vídeos para os 66 exercícios sem vídeo (ou decidir que ficam sem vídeo). Nenhuma URL foi inventada.
 - **E-5** Confirmar a grafia canônica dos 2 nomes reconciliados (Agachamento sumô / Cachorro-pássaro) — a grafia de `videos.json` foi mantida e a de `modulos-mulheres.json` diverge.
 - **E-6** Renderização visual da biblioteca (vitrine, aluno e admin) não foi conferida em navegador (validação estática nesta etapa).
+
+## Etapa 8-2 — Exercícios editáveis no painel (t8 salva no banco)
+
+- `admin-banco.js` — `salvarExercicioBanco82()` grava a ficha completa em
+  `exercicios/{id}` (leitura pública, escrita só admin); `reverterOverrideBanco82()`
+  apaga só o override (com `confirm()` + auditoria); `validarVideoExercicio82()`
+  rejeita `/shorts/`, youtubeId inválido e aprovado sem vídeo.
+- `biblioteca.js` (v12) — a vitrine e a Área do aluno leem `exercicios/` no
+  banco e mesclam sobre `exercicios.json` por id (o banco vence por campo;
+  id e nome nunca vêm do banco; ids fora do arquivo são ignorados). Sem
+  banco, o arquivo vale sozinho.
+- `admin.html` — aba t8 escreve no banco: "Salvar no banco" (principal),
+  selo "no banco"/"só arquivo", antes/depois + quem fez; aprovar um vídeo
+  pede confirmação de validação manual e registra `video.aprovadoPor`/
+  `video.aprovadoEm`; exercício novo só entra por PR (o banco só guarda
+  edições dos 106). "Gerar trecho" continua como exportação.
+- O nome do exercício nunca é editado no painel (vem de `videos.json`);
+  o embed continua só com `status === 'aprovado'` (`videoAprovadoEx()`).
+- `docs/validacao-etapa-8-2.md` — 115/115 verificações com mock do RTDB
+  (inclui a regressão 52/52 da Etapa 8-1); conteúdo ao vivo do RTDB nunca
+  lido ("não confirmado"); sem teste em navegador nem edição real ainda.

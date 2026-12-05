@@ -61,3 +61,31 @@ Observações registradas no spec (a validar): Agachamento livre (~10 min, fora 
 - **P-6 Vídeos:** um por exercício ou um por módulo, e quem valida (status aprovado só com validação manual).
 - **P-7 Capas tipográficas:** aprovar padrão e logo real; foto real só depois.
 - **P-8 Confirmar WhatsApp do CTA (5549991901800 vs 55499991901800 citado num relatório de teste).** O CTA desta entrega usa `wa.me/5549991901800`, igual ao ZAP em `firebase-config.js`.
+
+## Etapa 8-2 — Módulos editáveis no painel (t6 salva no banco)
+
+- `admin-banco.js` — `salvarModuloBanco82()` grava os metadados em
+  `conteudo/modulos-mulheres/{id}` (só admin lê/escreve). Não existe um nó
+  `modulos-mulheres/` nas regras (seria negado por padrão); criar o nó é
+  mudança de regra da Etapa 3 desta Etapa 8. `conteudo/` é o nó que o
+  admin já escreve, com prefixo próprio para não colidir com produtos.
+- `mulheres.js` (v12) — a mescla do banco só é tentada com usuário
+  autenticado; a vitrine anônima não lê `conteudo/` e continua lendo
+  `modulos-mulheres.json` até a mudança de regra da Etapa 3.
+  `modulos-mulheres.json` segue como fallback e não foi apagado.
+- `admin.html` — aba t6 escreve no banco: "Salvar no banco" (principal),
+  selo "no banco"/"só arquivo", antes/depois + quem fez. Editáveis:
+  `titulo`, `subtitulo`, `descricao`, `publicoAlvo`, `objetivo`, `nivel`,
+  `duracao`, `duracaoMin`, `equipamento`, `frequencia`,
+  `categoriasMulheres`, `inclui`, `capa.status`, `ativo` (flag editorial —
+  a venda é ativada em t2, `produtos/{id}.ativo`).
+- Imutáveis no painel (a validação recusa qualquer mudança, sem escrever):
+  `avisoMedico` e `avisosSeguranca` (texto exato aprovado, módulos 8 e 9
+  incluídos), `exercicios` (com os vídeos pendentes), `video` e
+  `capa.arquivo`/`capa.tipo`. Textos com frase proibida (cura, garantido,
+  resultado em 3 dias, sem esforço, tratamento definitivo, elimine
+  celulite etc.) são recusados antes de salvar.
+- Os vídeos dos módulos continuam pendentes até validação manual do
+  Jeronimo; os 10 módulos seguem com `ativo=false` no arquivo.
+- `docs/validacao-etapa-8-2.md` — 115/115 verificações com mock do RTDB;
+  conteúdo ao vivo do RTDB nunca lido ("não confirmado").

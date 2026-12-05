@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel do treinador — Spancerski Team</title><meta name="theme-color" content="#0A0C0E"><meta name="description" content="Treinos online do Spancerski Team: programas para casa e academia, pagamento único e acesso vitalício."><meta property="og:image" content="img/og.png"><link rel="icon" href="img/icon-192.png?v=11"><link rel="apple-touch-icon" href="img/icon-192.png?v=11"><link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="tema.css?v=11"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="exercicios.js?v=10"></script><script src="shared.js?v=11"></script><script src="app.js?v=11"></script><script src="mulheres.js?v=11"></script><script src="metodos.js?v=11"></script><script src="biblioteca.js?v=11"></script><script src="montagem.js?v=11"></script><script src="dashboards.js?v=11"></script></head><body><main>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel do treinador — Spancerski Team</title><meta name="theme-color" content="#0A0C0E"><meta name="description" content="Treinos online do Spancerski Team: programas para casa e academia, pagamento único e acesso vitalício."><meta property="og:image" content="img/og.png"><link rel="icon" href="img/icon-192.png?v=11"><link rel="apple-touch-icon" href="img/icon-192.png?v=11"><link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="tema.css?v=11"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script src="exercicios.js?v=10"></script><script src="shared.js?v=11"></script><script src="app.js?v=11"></script><script src="mulheres.js?v=13"></script><script src="metodos.js?v=12"></script><script src="biblioteca.js?v=12"></script><script src="montagem.js?v=13"></script><script src="admin-banco.js?v=12"></script><script src="dashboards.js?v=13"></script></head><body><main>
 <span class="lab">// Backoffice · modo administrador</span><h1 style="font-size:clamp(28px,5vw,44px);line-height:1.1;margin:6px 0 6px">Painel do <span style="color:var(--ac2)">treinador</span></h1><p class="n" style="max-width:640px">Controle de programas, acessos liberados, leads e vendas em um só lugar.</p>
 <div id="out" class="r ok" style="max-width:560px"><h3>Entrar como administrador</h3><p class="n">Use o Gmail de administrador configurado nas regras do banco. Este mesmo domínio (<b id="dom"></b>) precisa estar em Firebase → Authentication → Configurações → Domínios autorizados.</p><button id="lg">Entrar com Google (admin)</button><div id="lmsg" class="msg" style="display:none"></div></div>
 <div id="app" style="display:none">
@@ -38,30 +38,33 @@
 <p class="n">3) <b>Webhook</b> (Worker do Cloudflare): <code>https://webhook-treinos.SEUUSER.workers.dev/?t=SEU_TOKEN</code> com eventos de compra aprovada, reembolso, chargeback e cancelamento.</p>
 <p class="n">Teste rápido: abra o endereço do Worker no navegador com <code>?t=SEU_TOKEN</code>; deve aparecer “webhook ativo”.</p></div></section>
 
-<section id="t6" style="display:none"><div class="r"><h3>Módulos para Mulheres — somente leitura</h3><p class="n">Metadados editoriais de <code>modulos-mulheres.json</code>. Esta aba não escreve no banco: para cadastrar um módulo como produto, use "Editar em t2" e salve na aba Programas. Todos os módulos nascem com ativo=false e vídeos pendentes até validação manual.</p><div id="mm"><p class="n">Carregando…</p></div></div></section>
-<section id="t7" style="display:none"><div class="r"><h3>Métodos de treino — somente leitura</h3><p class="n">Fichas de <code>metodos.json</code> (16 métodos migrados de <code>exercicios.js</code>, texto integral preservado). Esta aba <b>não escreve no banco</b> e <b>nunca edita a regra integral</b>: para mudar <code>descricaoCurta</code>, <code>objetivo</code>, <code>nivel</code> ou o status da capa, gere o trecho abaixo e altere <code>metodos.json</code> num PR versionado. Os 17 métodos restantes (de 33) serão definidos pelo Jeronimo.</p><div id="mm7"><p class="n">Carregando…</p></div></div><div class="r" id="ed7" style="display:none"><h3 id="edt7">Trecho para metodos.json</h3><p class="n">Copie este trecho e cole-o substituindo o objeto do mesmo <code>id</code> em <code>metodos.json</code>; depois abra um PR. O campo <code>regra</code> vem intacto no trecho — não o altere sem aprovação do Jeronimo.</p><textarea id="tx7" rows="14" readonly></textarea></div></section>
-<section id="t8" style="display:none"><div class="r"><h3>Exercícios — edição via arquivo versionado</h3><p class="n">Fichas de <code>exercicios.json</code> (106 exercícios de <code>videos.json</code>). Esta aba <b>não escreve no banco</b>: edite os campos abaixo e gere o trecho para colar em <code>exercicios.json</code> num PR. <b>Aprovar um vídeo aqui só gera o trecho — a aprovação final é manual do Jeronimo no PR</b>; enquanto o status for <code>pendente</code>, nenhum embed aparece na vitrine ou na Área do aluno. O nome do exercício nunca é editado aqui (ele vem de <code>videos.json</code>).</p><div class="two"><input id="fq8" placeholder="Buscar exercício"><select id="ff8"><option value="">Todos os vídeos</option><option value="com">Com vídeo pesquisado</option><option value="sem">Sem vídeo pesquisado</option><option value="aprovado">Vídeo aprovado</option></select></div><div id="mm8"><p class="n">Carregando…</p></div></div><div class="r" id="ed8" style="display:none"><h3 id="edt8">Trecho para exercicios.json</h3><p class="n">Edite os campos e clique em "Gerar trecho". Depois copie o trecho e cole-o substituindo o objeto do mesmo <code>id</code> em <code>exercicios.json</code> (ou acrescente-o ao fim da lista, se for um exercício novo); depois abra um PR. Campos de classificação nascem como "não confirmado" / "a validar pelo Jeronimo" — só mude o que o Jeronimo validou.</p><div class="two"><input id="e8nome" placeholder="Nome exato (de videos.json)" readonly><input id="e8id" placeholder="id (slug)" readonly></div><div class="two"><input id="e8grupo" placeholder="Grupo muscular"><input id="e8padrao" placeholder="Padrão de movimento"></div><div class="two"><input id="e8equip" placeholder="Equipamento"><input id="e8nivel" placeholder="Nível"></div><textarea id="e8instr" rows="4" placeholder="Instruções de execução"></textarea><textarea id="e8erros" rows="3" placeholder="Erros comuns (um por linha)"></textarea><textarea id="e8vars" rows="2" placeholder="Variações (uma por linha)"></textarea><div class="two"><input id="e8yt" placeholder="youtubeId (11 caracteres)"><input id="e8url" placeholder="URL do vídeo (https://www.youtube.com/watch?v=...)"></div><div class="two"><input id="e8canal" placeholder="Canal"><input id="e8dur" placeholder="Duração (ex: ~2 min ou não confirmado)"></div><input id="e8obs" placeholder="Observação sobre o vídeo"><select id="e8status"><option value="pendente">Vídeo: pendente</option><option value="aprovado">Vídeo: aprovado</option><option value="desativado">Vídeo: desativado</option></select><div class="two"><button id="g8" class="s">Gerar trecho</button><button id="n8" class="s">Novo exercício…</button></div><textarea id="tx8" rows="14" readonly placeholder="O trecho JSON aparece aqui."></textarea></div></section>
-<section id="t9" style="display:none"><div class="r"><h3>Montagem de treinos — editor estruturado</h3><p class="n">Modelos de <code>treinos.json</code> (44 programas de <code>previa.json</code> + 10 módulos para mulheres, todos v1 em rascunho). Estrutura: programa → semanas → sessões (A/B/C) → blocos (<b>metodoId explícito</b>, um dos 16) → itens (exercicioId da biblioteca). Esta aba <b>não escreve no banco</b>: edite aqui, salve o <b>rascunho local</b> e gere o trecho para colar em <code>treinos.json</code> num PR. A atribuição gera prescrições como trecho JSON + rascunho local — a escrita de <code>prescricoes/</code> no banco continua pendente (D-5, Etapa 6).</p><div class="two"><input id="fq9" placeholder="Buscar treino"><select id="ff9"><option value="">Todas as origens</option><option value="previa">Programas (previa.json)</option><option value="modulos-mulheres">Módulos para Mulheres</option><option value="editor">Criados no editor</option><option value="copia-de">Cópias</option></select></div><div id="mm9"><p class="n">Carregando…</p></div><div class="two"><button id="n9" class="s">Novo treino…</button></div></div>
+<section id="t6" style="display:none"><div class="r"><h3>Módulos para Mulheres — edição no banco</h3><p class="n">Metadados editoriais de <code>modulos-mulheres.json</code>. Esta aba <b>escreve no banco</b> desde a Etapa 8-2: "Salvar no banco" grava em <code>conteudo/modulos-mulheres/{id}</code> (não existe um nó <code>modulos-mulheres/</code> nas regras — ele seria negado; <code>conteudo/</code> é o nó que o admin já escreve, com prefixo próprio para não colidir com produtos). A vitrine pública lê os overrides do banco desde a Etapa 8-3 (regra nova em <code>database.rules.json</code>, a publicar no console — ver <code>docs/regras-migracao-etapa-8.md</code>); para cadastrar um módulo como produto (venda), use "Editar em t2". Os avisos médicos dos módulos 8 e 9 e os avisos de segurança têm texto exato aprovado e <b>nunca</b> são editáveis aqui; os vídeos dos exercícios continuam pendentes até validação manual. Todos os módulos nascem com ativo=false.</p><div id="mm"><p class="n">Carregando…</p></div></div><div class="r" id="ed6" style="display:none"><h3 id="edt6">Editar módulo</h3><p class="n">Edite só os metadados. O <code>id</code>, os exercícios (com os vídeos pendentes), o vídeo do módulo, a capa (arquivo), o aviso médico e os avisos de segurança <b>não</b> mudam aqui. Textos com frase proibida (cura, garantido, resultado em 3 dias, sem esforço, tratamento definitivo, elimine celulite etc.) são recusados antes de salvar.</p><div class="two"><input id="m6id" placeholder="id" readonly><input id="m6titulo" placeholder="Título"></div><input id="m6sub" placeholder="Subtítulo"><textarea id="m6desc" rows="3" placeholder="Descrição"></textarea><div class="two"><input id="m6pub" placeholder="Público-alvo"><input id="m6obj" placeholder="Objetivo"></div><div class="two"><input id="m6nivel" placeholder="Nível"><input id="m6dur" placeholder="Duração (ex: 15 min)"></div><div class="two"><input id="m6durmin" placeholder="Duração em minutos" type="number" min="1"><input id="m6equip" placeholder="Equipamento"></div><input id="m6freq" placeholder="Frequência"><div id="m6cats"></div><input id="m6inclui" placeholder="Inclui (texto curto)"><div class="two"><select id="m6capa"><option value="a validar">Capa: a validar</option><option value="aprovado">Capa: aprovado</option></select><label class="c"><input type="checkbox" id="m6ativo"><span>Ativo (flag editorial — a venda é ativada em t2)</span></label></div><p class="n" id="m6aviso"></p><div class="two"><button id="s6">Salvar no banco</button><button id="r6" class="dg">Reverter ao arquivo</button></div><div class="two"><button id="g6" class="s">Gerar trecho</button><span class="n" id="m6msg"></span></div><div id="m6diff"></div><textarea id="tx6" rows="10" readonly placeholder="O trecho JSON aparece aqui."></textarea></div></section>
+<section id="t7" style="display:none"><div class="r"><h3>Métodos de treino — edição no banco</h3><p class="n">Fichas de <code>metodos.json</code> (16 métodos migrados de <code>exercicios.js</code>, texto integral preservado). Esta aba <b>escreve no banco</b> desde a Etapa 8-2: "Salvar no banco" grava em <code>metodos/{id}</code> (leitura pública, escrita só admin). A <b>regra integral nunca é editável aqui</b>: não há campo para ela no formulário e o banco nunca a recebe — só muda via PR versionado em <code>metodos.json</code>. Os 17 métodos restantes (de 33) serão definidos pelo Jeronimo.</p><div id="mm7"><p class="n">Carregando…</p></div></div><div class="r" id="ed7" style="display:none"><h3 id="edt7">Editar método</h3><p class="n">A regra integral é preservada do arquivo e não aparece neste formulário. O trecho JSON abaixo continua disponível como exportação — e traz a regra intacta.</p><div class="two"><input id="m7id" placeholder="id" readonly><input id="m7nome" placeholder="Nome" readonly></div><textarea id="m7desc" rows="2" placeholder="Descrição curta"></textarea><input id="m7obj" placeholder="Objetivo"><div class="two"><input id="m7nivel" placeholder="Nível"><input id="m7est" placeholder="Tipo de estímulo"></div><div class="two"><select id="m7capa"><option value="a validar">Capa: a validar</option><option value="aprovado">Capa: aprovado</option></select><label class="c"><input type="checkbox" id="m7ativo"><span>Ativo (visível na vitrine)</span></label></div><div class="two"><button id="s7">Salvar no banco</button><button id="r7" class="dg">Reverter ao arquivo</button></div><div class="two"><button id="g7" class="s">Gerar trecho</button><span class="n" id="m7msg"></span></div><div id="m7diff"></div><textarea id="tx7" rows="14" readonly placeholder="O trecho JSON aparece aqui."></textarea></div></section>
+<section id="t8" style="display:none"><div class="r"><h3>Exercícios — edição no banco</h3><p class="n">Fichas de <code>exercicios.json</code> (106 exercícios de <code>videos.json</code>). Esta aba <b>escreve no banco</b> desde a Etapa 8-2: "Salvar no banco" grava em <code>exercicios/{id}</code> (leitura pública, escrita só admin) e a vitrine e a Área do aluno passam a ler do banco, com o arquivo como fallback. <b>Aprovar um vídeo aqui salva no banco com quem aprovou e quando</b> — a aprovação final continua sendo validação manual do Jeronimo: só marque APROVADO depois que ele validar o vídeo. Enquanto o status for <code>pendente</code>, nenhum embed aparece na vitrine ou na Área do aluno. O nome do exercício nunca é editado aqui (ele vem de <code>videos.json</code>). Exercício novo só entra por PR — o banco só guarda edições dos 106 do arquivo.</p><div class="two"><input id="fq8" placeholder="Buscar exercício"><select id="ff8"><option value="">Todos os vídeos</option><option value="com">Com vídeo pesquisado</option><option value="sem">Sem vídeo pesquisado</option><option value="aprovado">Vídeo aprovado</option></select></div><div id="mm8"><p class="n">Carregando…</p></div></div><div class="r" id="ed8" style="display:none"><h3 id="edt8">Trecho para exercicios.json</h3><p class="n">Edite os campos e clique em "Gerar trecho". Depois copie o trecho e cole-o substituindo o objeto do mesmo <code>id</code> em <code>exercicios.json</code> (ou acrescente-o ao fim da lista, se for um exercício novo); depois abra um PR. Campos de classificação nascem como "não confirmado" / "a validar pelo Jeronimo" — só mude o que o Jeronimo validou.</p><div class="two"><input id="e8nome" placeholder="Nome exato (de videos.json)" readonly><input id="e8id" placeholder="id (slug)" readonly></div><div class="two"><input id="e8grupo" placeholder="Grupo muscular"><input id="e8padrao" placeholder="Padrão de movimento"></div><div class="two"><input id="e8equip" placeholder="Equipamento"><input id="e8nivel" placeholder="Nível"></div><textarea id="e8instr" rows="4" placeholder="Instruções de execução"></textarea><textarea id="e8erros" rows="3" placeholder="Erros comuns (um por linha)"></textarea><textarea id="e8vars" rows="2" placeholder="Variações (uma por linha)"></textarea><div class="two"><input id="e8yt" placeholder="youtubeId (11 caracteres)"><input id="e8url" placeholder="URL do vídeo (https://www.youtube.com/watch?v=...)"></div><div class="two"><input id="e8canal" placeholder="Canal"><input id="e8dur" placeholder="Duração (ex: ~2 min ou não confirmado)"></div><input id="e8obs" placeholder="Observação sobre o vídeo"><select id="e8status"><option value="pendente">Vídeo: pendente</option><option value="aprovado">Vídeo: aprovado</option><option value="desativado">Vídeo: desativado</option></select><div class="two"><button id="s8">Salvar no banco</button><button id="r8" class="dg">Reverter ao arquivo</button></div><div class="two"><button id="g8" class="s">Gerar trecho</button><button id="n8" class="s">Novo exercício…</button></div><span class="n" id="e8msg"></span><div id="e8diff"></div><textarea id="tx8" rows="14" readonly placeholder="O trecho JSON aparece aqui."></textarea></div></section>
+<section id="t9" style="display:none"><div class="r"><h3>Montagem de treinos — editor estruturado</h3><p class="n">Modelos de <code>treinos.json</code> (44 programas de <code>previa.json</code> + 10 módulos para mulheres, todos v1 em rascunho) + modelos salvos no banco (selo "no banco"). Estrutura: programa → semanas → sessões (A/B/C) → blocos (<b>metodoId explícito</b>, um dos 16) → itens (exercicioId da biblioteca). Esta aba <b>escreve no banco</b> desde a Etapa 8-1: o botão principal é <b>Salvar no banco</b> (modelo em <code>conteudo/treino-estruturado-{id}</code>); o rascunho local e o trecho JSON continuam como exportação/fallback. A atribuição escreve de verdade (<code>prescricoes/</code> + espelho legível pelo aluno em <code>conteudo/</code>) — pendência D-5 resolvida para t9; a regra que deixa o aluno ler <code>prescricoes/</code> direto está neste PR (Etapa 8-3, <code>database.rules.json</code>) e precisa ser publicada no console — ver <code>docs/regras-migracao-etapa-8.md</code>; sem ela publicada, o aluno continua vendo a atribuição só pelo espelho.</p><div class="two"><input id="fq9" placeholder="Buscar treino"><select id="ff9"><option value="">Todas as origens</option><option value="previa">Programas (previa.json)</option><option value="modulos-mulheres">Módulos para Mulheres</option><option value="editor">Criados no editor</option><option value="copia-de">Cópias</option></select></div><div id="mm9"><p class="n">Carregando…</p></div><div class="two"><button id="n9" class="s">Novo treino…</button></div></div>
 <div class="r" id="ed9" style="display:none"><h3 id="edt9">Editor de treino</h3><p class="n">O <b>metodoId</b> é campo explícito: escolha um dos 16 métodos; o botão "Sugerir" usa a regex atual (<code>metId()</code>) só como sugestão. Campos novos do item (carga-alvo, tempo sob tensão, cadência, RIR/RPE) nascem vazios — nunca preencha por inferência. O nome do exercício vem da biblioteca; itens de <code>previa.json</code> nascem com o nome vazio (é assim no arquivo) e <code>exercicioId</code> vazio — a validar pelo Jeronimo.</p>
 <div class="two"><input id="t9id" placeholder="id curto (ex: treino-forca-a)"><input id="t9titulo" placeholder="Título do treino"></div>
 <div class="two"><select id="t9status"><option value="rascunho">Rascunho</option><option value="ativo">Ativo</option></select><input id="t9versao" placeholder="versão" readonly></div>
 <div id="t9estrutura"></div>
 <div class="two"><button id="s9sem" class="s sm">+ Semana</button><button id="s9rasc" class="s">Salvar rascunho local</button></div>
+<div class="two"><button id="s9banco">Salvar no banco</button><span class="n" id="s9msg"></span></div>
 <div class="two"><button id="s9ver" class="s">Nova versão</button><button id="s9dup" class="s">Duplicar treino</button></div>
-<h3>Atribuir (individual ou em lote)</h3><p class="n">Um aluno por linha (uid ou e-mail). A atribuição aponta para a <b>versão atual</b> do treino. Gera as prescrições como trecho JSON + rascunho local neste aparelho; a escrita no banco é a Etapa 6.</p>
+<h3>Atribuir (individual ou em lote)</h3><p class="n">Um aluno por linha (uid ou e-mail). A atribuição aponta para a <b>versão atual</b> do treino e <b>escreve no banco</b>: o treino atribuído aparece na Área do aluno. E-mails são resolvidos em <code>users/</code> — o aluno precisa ter entrado ao menos uma vez; linhas sem e-mail são tratadas como uid direto. O trecho JSON continua disponível como exportação.</p>
 <textarea id="at9uids" rows="3" placeholder="uid-ou-email-do-aluno-1&#10;uid-ou-email-do-aluno-2"></textarea>
-<div class="two"><button id="a9" class="s">Atribuir versão atual</button><button id="g9" class="s">Gerar trecho do treino</button></div>
+<div class="two"><button id="a9">Atribuir versão atual (no banco)</button><button id="g9" class="s">Gerar trecho do treino</button></div>
+<div class="two"><button id="a9ver" class="s">Ver atribuições no banco</button><span class="n" id="a9msg"></span></div>
+<div id="a9lista"></div>
 <textarea id="tx9" rows="14" readonly placeholder="O trecho JSON (treino ou atribuições) aparece aqui."></textarea></div></section>
-<section id="t10" style="display:none"><div class="r"><h3>Alunos — gestão (leitura + rascunho, sem apagar dados)</h3><p class="n">Lista de <code>users/</code> + <code>acessos/</code>. Buscar por e-mail, uid ou programa. <b>Nenhum dado é apagado aqui.</b> Ativar/desativar gera <b>trecho JSON + rascunho local</b> — nada é escrito no banco nesta fase (pendência D-5); para liberar acesso de imediato, use a aba Acessos (t3).</p>
+<section id="t10" style="display:none"><div class="r"><h3>Alunos — gestão (leitura + rascunho, sem apagar dados)</h3><p class="n">Lista de <code>users/</code> + <code>acessos/</code>. Buscar por e-mail, uid ou programa. <b>Nenhum dado é apagado aqui.</b> Ativar/desativar gera <b>trecho JSON + rascunho local</b> — nada é escrito no banco nesta fase (pendência D-5); para liberar acesso de imediato, use a aba Acessos (t3). "Ver evolução" abre a visão do aluno lida do banco (Etapa 8-3): treinos atribuídos, feitos, última carga/RPE, medidas e adesão.</p>
 <div class="two"><input id="fq10" placeholder="Buscar aluno (e-mail, uid ou programa)"><button class="s" id="bq10">Buscar</button></div>
-<div id="mm10"><p class="n">Carregando…</p></div></div>
+<div id="mm10"><p class="n">Carregando…</p></div><div id="mm10d"></div></div>
 <div class="r" id="ed10" style="display:none"><h3 id="edt10">Trecho para users/ (rascunho)</h3><p class="n">Copie este trecho e aplique-o no console do Firebase (ou num PR de dados) depois da aprovação. O rascunho fica salvo neste aparelho.</p><textarea id="tx10" rows="6" readonly></textarea></div>
 <div class="r"><h3>Cadastrar aluno (rascunho + trecho)</h3><p class="n">Gera o trecho de liberação de acesso (<code>acessos/{emailKey}</code>) e guarda o cadastro neste aparelho. A liberação imediata continua sendo a aba Acessos (t3).</p>
 <div class="two"><input id="c10nome" placeholder="Nome do aluno"><input id="c10email" type="email" placeholder="E-mail do aluno"></div>
 <div class="two"><select id="c10prog"></select><button class="s" id="c10go">Gerar trecho de cadastro</button></div>
 <p class="n" id="c10msg"></p><textarea id="tx10c" rows="6" readonly placeholder="O trecho JSON aparece aqui."></textarea></div></section>
-<section id="t11" style="display:none"><div class="r"><h3>Indicadores</h3><p class="n">Calculados dos dados já lidos pelo painel (vendas, leads, acessos, produtos, funil) + rascunhos locais de prescrição. Indicadores sem dado no modelo atual aparecem como <b>não confirmado</b> — não são zero, são desconhecidos.</p><div id="ind"><p class="n">Carregando…</p></div></div></section>
-<section id="t12" style="display:none"><div class="r"><h3>Relatórios e auditoria</h3><p class="n">Exportações em CSV e trilha de auditoria das ações administrativas. A auditoria é <b>local</b> (neste aparelho) nesta fase; o trecho JSON é o formato do nó <code>auditoria/</code> (regras da Etapa 2: só admin) para aplicação futura (D-5).</p><div id="mm12"><p class="n">Carregando…</p></div></div></section>
+<section id="t11" style="display:none"><div class="r"><h3>Indicadores</h3><p class="n">Calculados dos dados já lidos pelo painel (vendas, leads, acessos, produtos, funil) + prescrições, execuções e medidas do servidor (Etapa 8-3). Indicadores sem dado no modelo atual aparecem como <b>não confirmado</b> — não são zero, são desconhecidos.</p><div id="ind"><p class="n">Carregando…</p></div></div></section>
+<section id="t12" style="display:none"><div class="r"><h3>Relatórios e auditoria</h3><p class="n">Exportações em CSV e trilha de auditoria das ações administrativas. A auditoria <b>no banco</b> está no bloco abaixo (desde a Etapa 8-2: cada ação das abas t6/t7/t8/t9 grava aqui quem fez, quando e o antes/depois); a lista local continua existindo neste aparelho.</p><div id="mm12"><p class="n">Carregando…</p></div></div><div class="r"><h3>Auditoria no banco</h3><p class="n">Registros de <code>auditoria/</code> no banco (só admin lê). Cada ação das abas t6/t7/t8/t9 grava aqui quem fez, quando e o antes/depois dos campos alterados. Filtro por texto (quem/ação/detalhe) e quantidade por página — a lista é carregada do banco e filtrada neste aparelho.</p><div class="two"><input id="fq12" placeholder="Filtrar por aluno, ação ou detalhe"><select id="fl12"><option value="50">Últimas 50</option><option value="100">Últimas 100</option><option value="200">Últimas 200</option></select></div><div class="two"><button class="s" id="bq12">Aplicar filtro</button><button class="s" id="csv12">Exportar filtrados (CSV)</button></div><div id="mm12b"><p class="n">Carregando…</p></div></div></section>
 </div></main>
 <script>
 var LD=[],PR={},VD={},AC={},ADM=null;
@@ -115,61 +118,154 @@ $('sv').onclick=function(){var id=g('pid').toLowerCase().replace(/[^a-z0-9-]/g,'
  Promise.all(pr).then(function(){if(typeof auditarAdmin==='function')auditarAdmin('programa.salvo',id);alert('Salvo')},function(e){alert('Erro: '+e.message)})};
 $('del').onclick=function(){var id=g('pid');if(!id||!PR[id])return alert('Selecione um programa na lista (Editar).');if(!confirm('Excluir "'+PR[id].titulo+'" e o treino? Não dá para desfazer.'))return;var tit=PR[id].titulo;Promise.all([DB('produtos/'+id).remove(),DB('conteudo/'+id).remove()]).then(function(){if(typeof auditarAdmin==='function')auditarAdmin('programa.excluido',id+' — '+tit);alert('Excluído')})};
 /* ----- módulos mulheres (somente leitura) ----- */
-function carregarMulheresAdmin(){fetch('modulos-mulheres.json?v=11').then(function(r){return r.json()}).then(function(j){var ms=j.modulos||[];
- $('mm').innerHTML='<table><thead><tr><th>Módulo</th><th>Categorias</th><th>Vídeo</th><th>Capa</th><th>Status</th><th></th></tr></thead><tbody>'+ms.map(function(m){var p=PR[m.id]||null;
-  return '<tr><td><b>'+esc(m.titulo)+'</b><br><small>'+esc(m.id)+'</small></td><td>'+esc((m.categoriasMulheres||[]).map(function(c){return CATEGORIAS_MULHERES[c]||c}).join(', '))+'</td><td><span class="st '+(m.video.status=='aprovado'?'ok':'dr')+'">'+esc(m.video.status)+'</span></td><td><span class="st dr">'+esc(m.capa.status)+'</span></td><td>'+(p?(p.ativo?'<span class="st ok">Ativo no banco</span>':'<span class="st dr">Rascunho no banco</span>'):'<span class="st dr">Não cadastrado</span>')+'</td><td><button class="s sm" data-mm="'+esc(m.id)+'">Editar em t2</button></td></tr>'}).join('')+'</tbody></table>';
- Array.prototype.forEach.call($('mm').querySelectorAll('[data-mm]'),function(b){b.onclick=function(){var id=b.getAttribute('data-mm'),m=ms.filter(function(x){return x.id==id})[0];if(!m)return;
+/* ----- módulos mulheres (COM escrita no banco desde a Etapa 8-2) -----
+   O painel lê modulos-mulheres.json + os overrides de
+   conteudo/modulos-mulheres/{id} (só admin); o banco vence por id. A
+   vitrine pública lê os overrides desde a Etapa 8-3 (regra nova). */
+var MM_ADMIN = [], MM_BANCO_IDS = {};
+function carregarMulheresAdmin(){fetch('modulos-mulheres.json?v=12').then(function(r){return r.json()}).then(function(j){var ms=j.modulos||[];
+ Promise.all([Promise.resolve(ms),(typeof carregarOverridesBanco82==='function'?carregarOverridesBanco82('modulo'):Promise.resolve({ok:false,overrides:{}}))]).then(function(res){
+  var mrg=mesclarComBanco82(res[0],res[1].overrides,['id']);
+  MM_ADMIN=mrg.lista;MM_BANCO_IDS={};mrg.idsBanco.forEach(function(id){MM_BANCO_IDS[id]=true});
+  listarMulheresAdmin();
+ });}).catch(function(){$('mm').innerHTML='<p class="n">Não foi possível carregar modulos-mulheres.json.</p>'})}
+function listarMulheresAdmin(){var ms=MM_ADMIN;
+ $('mm').innerHTML='<table><thead><tr><th>Módulo</th><th>Categorias</th><th>Vídeo</th><th>Capa</th><th>Status</th><th>Banco</th><th></th></tr></thead><tbody>'+ms.map(function(m){var p=PR[m.id]||null;
+  return '<tr><td><b>'+esc(m.titulo)+'</b><br><small>'+esc(m.id)+'</small></td><td>'+esc((m.categoriasMulheres||[]).map(function(c){return CATEGORIAS_MULHERES[c]||c}).join(', '))+'</td><td><span class="st '+(m.video.status=='aprovado'?'ok':'dr')+'">'+esc(m.video.status)+'</span></td><td><span class="st dr">'+esc(m.capa.status)+'</span></td><td>'+(p?(p.ativo?'<span class="st ok">Ativo no banco</span>':'<span class="st dr">Rascunho no banco</span>'):'<span class="st dr">Não cadastrado</span>')+'</td><td>'+(MM_BANCO_IDS[m.id]?'<span class="st ok">no banco</span>':'<span class="st dr">só arquivo</span>')+'</td><td><button class="s sm" data-m6="'+esc(m.id)+'">Editar</button> <button class="s sm" data-mm="'+esc(m.id)+'">Editar em t2</button></td></tr>'}).join('')+'</tbody></table>';
+ Array.prototype.forEach.call($('mm').querySelectorAll('[data-m6]'),function(b){b.onclick=function(){editarModuloAdmin(b.getAttribute('data-m6'))}});
+ Array.prototype.forEach.call($('mm').querySelectorAll('[data-mm]'),function(b){b.onclick=function(){var id=b.getAttribute('data-mm'),m=MM_ADMIN.filter(function(x){return x.id==id})[0];if(!m)return;
   document.querySelector('#tabs [data-t="t2"]').click();
-  $('edt').textContent='Novo programa (a partir do módulo): '+m.titulo;$('pid').value=m.id;$('pt').value=m.titulo;$('pc').value='mulheres';$('pp').value='';$('pn').value='iniciante';$('pm').value='casa';$('pd').value=m.duracao||'';$('po').value='';$('pdesc').value=m.descricao||'';$('pl').value='';$('pg').value=m.gatilho||'';$('pinc').value='';$('pi').value=m.capa.arquivo;$('pa').checked=false;$('pit').value='';$('ed').scrollIntoView({behavior:'smooth'})}});
-}).catch(function(){$('mm').innerHTML='<p class="n">Não foi possível carregar modulos-mulheres.json.</p>'})}
+  $('edt').textContent='Novo programa (a partir do módulo): '+m.titulo;$('pid').value=m.id;$('pt').value=m.titulo;$('pc').value='mulheres';$('pp').value='';$('pn').value='iniciante';$('pm').value='casa';$('pd').value=m.duracao||'';$('po').value='';$('pdesc').value=m.descricao||'';$('pl').value='';$('pg').value=m.gatilho||'';$('pinc').value='';$('pi').value=m.capa.arquivo;$('pa').checked=false;$('pit').value='';$('ed').scrollIntoView({behavior:'smooth'})}});}
+function editarModuloAdmin(id){var m=MM_ADMIN.filter(function(x){return x.id==id})[0];if(!m)return;
+ $('ed6').style.display='block';$('edt6').textContent='Editar módulo — '+m.titulo+' ('+m.id+')';
+ $('m6id').value=m.id;$('m6titulo').value=m.titulo||'';$('m6sub').value=m.subtitulo||'';$('m6desc').value=m.descricao||'';
+ $('m6pub').value=m.publicoAlvo||'';$('m6obj').value=m.objetivo||'';$('m6nivel').value=m.nivel||'';$('m6dur').value=m.duracao||'';
+ $('m6durmin').value=(m.duracaoMin==null?'':m.duracaoMin);$('m6equip').value=m.equipamento||'';$('m6freq').value=m.frequencia||'';
+ $('m6inclui').value=m.inclui||'';$('m6capa').value=(m.capa&&m.capa.status)||'a validar';$('m6ativo').checked=!!m.ativo;
+ $('m6cats').innerHTML=Object.keys(CATEGORIAS_MULHERES).map(function(k){return '<label class="c"><input type="checkbox" data-cat6="'+k+'"'+((m.categoriasMulheres||[]).indexOf(k)>=0?' checked':'')+'><span>'+esc(CATEGORIAS_MULHERES[k])+'</span></label>'}).join('');
+ $('m6aviso').textContent='Aviso médico (texto exato aprovado, não editável): '+(m.avisoMedico||'(sem aviso médico)')+' · Avisos de segurança ('+(m.avisosSeguranca||[]).length+'): '+((m.avisosSeguranca||[]).join(' | ')||'(nenhum)');
+ $('m6msg').textContent='';$('m6diff').innerHTML='';$('tx6').value='';
+ $('ed6').scrollIntoView({behavior:'smooth'})}
+function coletarModuloAdmin(){var id=g('m6id'),antigo=MM_ADMIN.filter(function(x){return x.id==id})[0];if(!antigo)return null;
+ var cats=[];Array.prototype.forEach.call(document.querySelectorAll('[data-cat6]'),function(c){if(c.checked)cats.push(c.getAttribute('data-cat6'))});
+ var m=JSON.parse(JSON.stringify(antigo));
+ m.titulo=g('m6titulo');m.subtitulo=g('m6sub');m.descricao=$('m6desc').value;m.publicoAlvo=g('m6pub');m.objetivo=g('m6obj');
+ m.nivel=g('m6nivel');m.duracao=g('m6dur');m.duracaoMin=$('m6durmin').value===''?(antigo.duracaoMin==null?'':antigo.duracaoMin):parseInt($('m6durmin').value,10);m.equipamento=g('m6equip');
+ m.frequencia=g('m6freq');m.categoriasMulheres=cats;m.inclui=g('m6inclui');m.capa=Object.assign({},m.capa,{status:$('m6capa').value});m.ativo=$('m6ativo').checked;
+ return {antes:antigo,depois:m}}
+/* Antes/depois da última edição salva (por aba): mostra os campos que
+   mudaram e quem fez. */
+function mostrarDiffAdmin(box,alt,por){var el=$(box);if(!el)return;if(!alt||!alt.length){el.innerHTML='<p class="n">Nenhum campo alterado.</p>';return}
+ el.innerHTML='<p><b>Antes → depois</b> (por '+esc(por||'')+'):</p><p class="n" style="white-space:pre-line">'+esc(resumoDiff82(alt))+'</p>'}
+$('s6').onclick=function(){var c=coletarModuloAdmin();if(!c)return alert('Selecione um módulo na lista (Editar).');
+ salvarModuloBanco82(c.antes,c.depois,ADM?ADM.email:'').then(function(r){if(!r.ok)return alert('Não foi possível salvar: '+r.erros.join('; '));
+  mostrarDiffAdmin('m6diff',r.alteracoes,ADM?ADM.email:'');$('m6msg').textContent='Salvo no banco em conteudo/modulos-mulheres/'+c.antes.id+'.';
+  if(typeof auditarAdmin==='function')auditarAdmin('modulo.salvo-banco',c.antes.id+' — '+(r.alteracoes||[]).length+' campo(s)');
+  carregarMulheresAdmin()},function(e){alert('Erro: '+e.message)})};
+$('r6').onclick=function(){var id=g('m6id');if(!id)return alert('Selecione um módulo na lista (Editar).');
+ if(!confirm('Reverter "'+id+'" ao arquivo? A versão do banco será apagada e o arquivo volta a valer. O arquivo não é alterado.'))return;
+ reverterOverrideBanco82('modulo',id,ADM?ADM.email:'',true).then(function(r){if(!r.ok)return alert('Não foi possível reverter: '+r.erros.join('; '));
+  if(typeof auditarAdmin==='function')auditarAdmin('modulo.revertido-banco',id);$('ed6').style.display='none';carregarMulheresAdmin();alert('Revertido ao arquivo.')},function(e){alert('Erro: '+e.message)})};
+$('g6').onclick=function(){var c=coletarModuloAdmin();if(!c)return alert('Selecione um módulo na lista (Editar).');$('tx6').value=JSON.stringify(c.depois,null,1)};
 document.querySelector('#tabs [data-t="t6"]').addEventListener('click',function(){carregarMulheresAdmin()});
-/* ----- métodos (somente leitura; edição via arquivo versionado) ----- */
-function carregarMetodosAdmin(){fetch('metodos.json?v=11').then(function(r){return r.json()}).then(function(j){var ms=j.metodos||[];
- $('mm7').innerHTML='<table><thead><tr><th>Método</th><th>Objetivo</th><th>Nível</th><th>Estímulo</th><th>Capa</th><th>Status</th><th></th></tr></thead><tbody>'+ms.map(function(m){
-  return '<tr><td><b>'+esc(m.nome)+'</b><br><small>'+esc(m.id)+'</small></td><td>'+esc(m.objetivo||'')+'</td><td>'+esc(m.nivel||'')+'</td><td>'+esc(m.tipoDeEstimulo||'')+'</td><td><span class="st dr">'+esc((m.capa||{}).status||'a validar')+'</span></td><td>'+(m.ativo?'<span class="st ok">Ativo</span>':'<span class="st dr">Inativo</span>')+'</td><td><button class="s sm" data-m7="'+esc(m.id)+'">Gerar trecho</button></td></tr>'}).join('')+'</tbody></table><p class="n">16 de 33 métodos definidos · '+(j.aDefinir||17)+' a definir pelo Jeronimo (sem nomes nem regras inventadas).</p>';
-  Array.prototype.forEach.call($('mm7').querySelectorAll('[data-m7]'),function(b){b.onclick=function(){var id=b.getAttribute('data-m7'),m=ms.filter(function(x){return x.id==id})[0];if(!m)return;
-   $('ed7').style.display='block';$('edt7').textContent='Trecho para metodos.json — '+m.nome+' ('+m.id+')';$('tx7').value=JSON.stringify(m,null,1);$('ed7').scrollIntoView({behavior:'smooth'})}});
- }).catch(function(){$('mm7').innerHTML='<p class="n">Não foi possível carregar metodos.json.</p>'})}
+/* ----- métodos (COM escrita no banco desde a Etapa 8-2) -----
+   O painel lê metodos.json + os overrides de metodos/{id} (só admin); o
+   banco vence por id, EXCETO a `regra`, que sempre vem do arquivo. */
+var MT_ADMIN = [], MT_BANCO_IDS = {};
+function carregarMetodosAdmin(){fetch('metodos.json?v=12').then(function(r){return r.json()}).then(function(j){var ms=j.metodos||[];
+ Promise.all([Promise.resolve(ms),(typeof carregarOverridesBanco82==='function'?carregarOverridesBanco82('metodo'):Promise.resolve({ok:false,overrides:{}}))]).then(function(res){
+  var mrg=mesclarComBanco82(res[0],res[1].overrides,['id','nome','regra']);
+  MT_ADMIN=mrg.lista;MT_BANCO_IDS={};mrg.idsBanco.forEach(function(id){MT_BANCO_IDS[id]=true});
+  listarMetodosAdmin();
+ });}).catch(function(){$('mm7').innerHTML='<p class="n">Não foi possível carregar metodos.json.</p>'})}
+function listarMetodosAdmin(){var ms=MT_ADMIN;
+ $('mm7').innerHTML='<table><thead><tr><th>Método</th><th>Objetivo</th><th>Nível</th><th>Estímulo</th><th>Capa</th><th>Status</th><th>Banco</th><th></th></tr></thead><tbody>'+ms.map(function(m){
+  return '<tr><td><b>'+esc(m.nome)+'</b><br><small>'+esc(m.id)+'</small></td><td>'+esc(m.objetivo||'')+'</td><td>'+esc(m.nivel||'')+'</td><td>'+esc(m.tipoDeEstimulo||'')+'</td><td><span class="st dr">'+esc((m.capa||{}).status||'a validar')+'</span></td><td>'+(m.ativo?'<span class="st ok">Ativo</span>':'<span class="st dr">Inativo</span>')+'</td><td>'+(MT_BANCO_IDS[m.id]?'<span class="st ok">no banco</span>':'<span class="st dr">só arquivo</span>')+'</td><td><button class="s sm" data-m7="'+esc(m.id)+'">Editar</button></td></tr>'}).join('')+'</tbody></table><p class="n">16 de 33 métodos definidos · 17 a definir pelo Jeronimo (sem nomes nem regras inventadas).</p>';
+  Array.prototype.forEach.call($('mm7').querySelectorAll('[data-m7]'),function(b){b.onclick=function(){editarMetodoAdmin(b.getAttribute('data-m7'))}});}
+function editarMetodoAdmin(id){var m=MT_ADMIN.filter(function(x){return x.id==id})[0];if(!m)return;
+ $('ed7').style.display='block';$('edt7').textContent='Editar método — '+m.nome+' ('+m.id+')';
+ $('m7id').value=m.id;$('m7nome').value=m.nome;$('m7desc').value=m.descricaoCurta||'';$('m7obj').value=m.objetivo||'';
+ $('m7nivel').value=m.nivel||'';$('m7est').value=m.tipoDeEstimulo||'';$('m7capa').value=(m.capa&&m.capa.status)||'a validar';$('m7ativo').checked=m.ativo!==false;
+ $('m7msg').textContent='';$('m7diff').innerHTML='';$('tx7').value='';$('ed7').scrollIntoView({behavior:'smooth'})}
+function coletarMetodoAdmin(){var id=g('m7id'),antigo=MT_ADMIN.filter(function(x){return x.id==id})[0];if(!antigo)return null;
+ var m=JSON.parse(JSON.stringify(antigo));
+ m.descricaoCurta=$('m7desc').value;m.objetivo=g('m7obj');m.nivel=g('m7nivel');m.tipoDeEstimulo=g('m7est');
+ m.capa=Object.assign({},m.capa,{status:$('m7capa').value});m.ativo=$('m7ativo').checked;
+ return {antes:antigo,depois:m}}
+$('s7').onclick=function(){var c=coletarMetodoAdmin();if(!c)return alert('Selecione um método na lista (Editar).');
+ salvarMetodoBanco82(c.antes,c.depois,ADM?ADM.email:'').then(function(r){if(!r.ok)return alert('Não foi possível salvar: '+r.erros.join('; '));
+  mostrarDiffAdmin('m7diff',r.alteracoes,ADM?ADM.email:'');$('m7msg').textContent='Salvo no banco em metodos/'+c.antes.id+' (regra preservada do arquivo).';
+  if(typeof auditarAdmin==='function')auditarAdmin('metodo.salvo-banco',c.antes.id+' — '+(r.alteracoes||[]).length+' campo(s)');
+  carregarMetodosAdmin()},function(e){alert('Erro: '+e.message)})};
+$('r7').onclick=function(){var id=g('m7id');if(!id)return alert('Selecione um método na lista (Editar).');
+ if(!confirm('Reverter "'+id+'" ao arquivo? A versão do banco será apagada e o arquivo volta a valer. A regra integral não é tocada.'))return;
+ reverterOverrideBanco82('metodo',id,ADM?ADM.email:'',true).then(function(r){if(!r.ok)return alert('Não foi possível reverter: '+r.erros.join('; '));
+  if(typeof auditarAdmin==='function')auditarAdmin('metodo.revertido-banco',id);$('ed7').style.display='none';carregarMetodosAdmin();alert('Revertido ao arquivo.')},function(e){alert('Erro: '+e.message)})};
+$('g7').onclick=function(){var c=coletarMetodoAdmin();if(!c)return alert('Selecione um método na lista (Editar).');$('tx7').value=JSON.stringify(c.depois,null,1)};
 document.querySelector('#tabs [data-t="t7"]').addEventListener('click',function(){carregarMetodosAdmin()});
-/* ----- exercícios (edição via arquivo versionado; sem escrita no banco) ----- */
-var EX_ADMIN = [];
-function carregarExerciciosAdmin(){fetch('exercicios.json?v=11').then(function(r){return r.json()}).then(function(j){EX_ADMIN=(j&&j.exercicios)||[];listarExerciciosAdmin()}).catch(function(){$('mm8').innerHTML='<p class="n">Não foi possível carregar exercicios.json.</p>'})}
+/* ----- exercícios (COM escrita no banco desde a Etapa 8-2) -----
+   O painel lê exercicios.json + os overrides de exercicios/{id} (só
+   admin); o banco vence por id. O nome nunca é editado (vem de
+   videos.json) e exercício novo só entra por PR. */
+var EX_ADMIN = [], EX_BANCO_IDS = {};
+function carregarExerciciosAdmin(){fetch('exercicios.json?v=12').then(function(r){return r.json()}).then(function(j){var es=(j&&j.exercicios)||[];
+ Promise.all([Promise.resolve(es),(typeof carregarOverridesBanco82==='function'?carregarOverridesBanco82('exercicio'):Promise.resolve({ok:false,overrides:{}}))]).then(function(res){
+  var mrg=mesclarComBanco82(res[0],res[1].overrides,['id','nome']);
+  EX_ADMIN=mrg.lista;EX_BANCO_IDS={};mrg.idsBanco.forEach(function(id){EX_BANCO_IDS[id]=true});
+  listarExerciciosAdmin();
+ });}).catch(function(){$('mm8').innerHTML='<p class="n">Não foi possível carregar exercicios.json.</p>'})}
 function listarExerciciosAdmin(){var f=g('fq8').toLowerCase(),s=$('ff8').value;
  var L=EX_ADMIN.filter(function(e){var v=e.video||{};if(f&&e.nome.toLowerCase().indexOf(f)<0)return false;
   if(s=='com')return !!v.youtubeId;if(s=='sem')return !v.youtubeId;if(s=='aprovado')return v.status=='aprovado';return true});
- $('mm8').innerHTML='<p class="n">'+L.length+' de '+EX_ADMIN.length+' exercícios · '+EX_ADMIN.filter(function(e){return e.video&&e.video.youtubeId}).length+' com vídeo pesquisado (todos pendentes até validação manual) · '+EX_ADMIN.filter(function(e){return !(e.video&&e.video.youtubeId)}).length+' sem vídeo.</p><table><thead><tr><th>Exercício</th><th>Grupo</th><th>Equipamento</th><th>Nível</th><th>Vídeo</th><th>Módulos</th><th></th></tr></thead><tbody>'+L.map(function(e){var v=e.video||{};
-  return '<tr><td><b>'+esc(e.nome)+'</b><br><small>'+esc(e.id)+'</small></td><td>'+esc(e.grupoMuscular||'')+'</td><td>'+esc(e.equipamento||'')+'</td><td>'+esc(e.nivel||'')+'</td><td>'+(v.youtubeId?'<span class="st '+(v.status=='aprovado'?'ok':'dr')+'">'+esc(v.status)+'</span><br><small>'+esc(v.youtubeId)+'</small>':'<span class="st dr">sem vídeo</span>')+'</td><td>'+esc((e.modulos||[]).join(', '))+'</td><td><button class="s sm" data-e8="'+esc(e.id)+'">Editar</button></td></tr>'}).join('')+'</tbody></table>';
+ $('mm8').innerHTML='<p class="n">'+L.length+' de '+EX_ADMIN.length+' exercícios · '+EX_ADMIN.filter(function(e){return e.video&&e.video.youtubeId}).length+' com vídeo pesquisado (todos pendentes até validação manual) · '+EX_ADMIN.filter(function(e){return !(e.video&&e.video.youtubeId)}).length+' sem vídeo.</p><table><thead><tr><th>Exercício</th><th>Grupo</th><th>Equipamento</th><th>Nível</th><th>Vídeo</th><th>Módulos</th><th>Banco</th><th></th></tr></thead><tbody>'+L.map(function(e){var v=e.video||{};
+  return '<tr><td><b>'+esc(e.nome)+'</b><br><small>'+esc(e.id)+'</small></td><td>'+esc(e.grupoMuscular||'')+'</td><td>'+esc(e.equipamento||'')+'</td><td>'+esc(e.nivel||'')+'</td><td>'+(v.youtubeId?'<span class="st '+(v.status=='aprovado'?'ok':'dr')+'">'+esc(v.status)+'</span><br><small>'+esc(v.youtubeId)+'</small>':'<span class="st dr">sem vídeo</span>')+'</td><td>'+esc((e.modulos||[]).join(', '))+'</td><td>'+(EX_BANCO_IDS[e.id]?'<span class="st ok">no banco</span>':'<span class="st dr">só arquivo</span>')+'</td><td><button class="s sm" data-e8="'+esc(e.id)+'">Editar</button></td></tr>'}).join('')+'</tbody></table>';
  Array.prototype.forEach.call($('mm8').querySelectorAll('[data-e8]'),function(b){b.onclick=function(){editarExercicioAdmin(b.getAttribute('data-e8'))}})}
 function slugEx(nome){return String(nome||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function editarExercicioAdmin(id){var e=EX_ADMIN.filter(function(x){return x.id==id})[0];if(!e)return;
- $('ed8').style.display='block';$('edt8').textContent='Trecho para exercicios.json — '+e.nome+' ('+e.id+')';
+ $('ed8').style.display='block';$('edt8').textContent='Editar exercício — '+e.nome+' ('+e.id+')';
  $('e8nome').value=e.nome;$('e8nome').readOnly=true;$('e8id').value=e.id;
  $('e8grupo').value=e.grupoMuscular||'';$('e8padrao').value=e.padraoMovimento||'';$('e8equip').value=e.equipamento||'';$('e8nivel').value=e.nivel||'';
  $('e8instr').value=e.instrucoes||'';$('e8erros').value=(e.errosComuns||[]).join('\n');$('e8vars').value=(e.variacoes||[]).join('\n');
  var v=e.video||{};$('e8yt').value=v.youtubeId||'';$('e8url').value=v.url||'';$('e8canal').value=v.canal||'';$('e8dur').value=v.duracao||'';$('e8obs').value=v.observacao||'';$('e8status').value=v.status||'pendente';
- $('tx8').value='';$('ed8').scrollIntoView({behavior:'smooth'})}
-$('g8').onclick=function(){var nome=g('e8nome');if(!nome)return alert('Informe o nome do exercício');
+ $('tx8').value='';$('e8msg').textContent='';$('e8diff').innerHTML='';$('ed8').scrollIntoView({behavior:'smooth'})}
+function coletarExercicioAdmin(){var nome=g('e8nome');if(!nome)return {erro:'Informe o nome do exercício'};
  var yt=g('e8yt');
- if(yt&&!/^[\w-]{11}$/.test(yt))return alert('youtubeId inválido (precisa ter 11 caracteres)');
+ if(yt&&!/^[\w-]{11}$/.test(yt))return {erro:'youtubeId inválido (precisa ter 11 caracteres)'};
  var url=g('e8url');
- if(url&&/shorts\//i.test(url))return alert('URLs /shorts/ são rejeitadas — use o link normal do vídeo (watch?v=...)');
+ if(url&&/shorts\//i.test(url))return {erro:'URLs /shorts/ são rejeitadas — use o link normal do vídeo (watch?v=...)'};
  var antigo=EX_ADMIN.filter(function(x){return x.id==g('e8id')})[0]||{};
  var obj={id:g('e8id')||slugEx(nome),nome:nome,grupoMuscular:g('e8grupo')||'não confirmado',padraoMovimento:g('e8padrao')||'não confirmado',equipamento:g('e8equip')||'não confirmado',nivel:g('e8nivel')||'a validar pelo Jeronimo',instrucoes:$('e8instr').value||'a validar pelo Jeronimo',errosComuns:g('e8erros')?g('e8erros').split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean):['a validar pelo Jeronimo'],variacoes:g('e8vars')?g('e8vars').split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean):[],modulos:antigo.modulos||[],video:{url:url,youtubeId:yt,thumb:yt?('https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg'):'',status:$('e8status').value,canal:g('e8canal'),duracao:g('e8dur'),observacao:g('e8obs')},fonte:'videos.json (main 1203c78, 2026-11-29)',fonteVideo:antigo.fonteVideo||''};
- $('tx8').value=JSON.stringify(obj,null,1);
+ return {antes:antigo,depois:obj}}
+$('g8').onclick=function(){var c=coletarExercicioAdmin();if(c.erro)return alert(c.erro);
+ $('tx8').value=JSON.stringify(c.depois,null,1);
  if($('e8status').value=='aprovado')alert('Atenção: este trecho marca o vídeo como APROVADO. A aprovação final é manual do Jeronimo — só cole este trecho em exercicios.json num PR depois que ele validar o vídeo.')};
+$('s8').onclick=function(){var c=coletarExercicioAdmin();if(c.erro)return alert(c.erro);
+ var existe=EX_ADMIN.some(function(x){return x.id==c.depois.id});
+ if(!existe)return alert('Exercício novo: gere o trecho e abra o PR — o banco só guarda edições dos 106 exercícios do arquivo.');
+ if(c.depois.video.status=='aprovado'&&!confirm('Você confirma que o Jeronimo validou este vídeo manualmente? A aprovação será registrada no banco com o seu e-mail e a data de hoje.'))return;
+ salvarExercicioBanco82(c.antes,c.depois,ADM?ADM.email:'').then(function(r){if(!r.ok)return alert('Não foi possível salvar: '+r.erros.join('; '));
+  mostrarDiffAdmin('e8diff',r.alteracoes,ADM?ADM.email:'');$('e8msg').textContent='Salvo no banco em exercicios/'+c.antes.id+'.';
+  if(typeof auditarAdmin==='function')auditarAdmin('exercicio.salvo-banco',c.antes.id+' — '+(r.alteracoes||[]).length+' campo(s)');
+  carregarExerciciosAdmin()},function(e){alert('Erro: '+e.message)})};
+$('r8').onclick=function(){var id=g('e8id');if(!id)return alert('Selecione um exercício na lista (Editar).');
+ if(!confirm('Reverter "'+id+'" ao arquivo? A versão do banco será apagada e o arquivo volta a valer. O arquivo não é alterado.'))return;
+ reverterOverrideBanco82('exercicio',id,ADM?ADM.email:'',true).then(function(r){if(!r.ok)return alert('Não foi possível reverter: '+r.erros.join('; '));
+  if(typeof auditarAdmin==='function')auditarAdmin('exercicio.revertido-banco',id);$('ed8').style.display='none';carregarExerciciosAdmin();alert('Revertido ao arquivo.')},function(e){alert('Erro: '+e.message)})};
 $('n8').onclick=function(){$('ed8').style.display='block';$('edt8').textContent='Trecho para exercicios.json — exercício novo';
  $('e8nome').value='';$('e8nome').readOnly=false;$('e8id').value='';$('e8nome').placeholder='Nome exato (deve existir em videos.json)';
  $('e8grupo').value='não confirmado';$('e8padrao').value='não confirmado';$('e8equip').value='não confirmado';$('e8nivel').value='a validar pelo Jeronimo';
  $('e8instr').value='a validar pelo Jeronimo';$('e8erros').value='a validar pelo Jeronimo';$('e8vars').value='';
- $('e8yt').value='';$('e8url').value='';$('e8canal').value='';$('e8dur').value='';$('e8obs').value='';$('e8status').value='pendente';$('tx8').value='';
+ $('e8yt').value='';$('e8url').value='';$('e8canal').value='';$('e8dur').value='';$('e8obs').value='';$('e8status').value='pendente';$('tx8').value='';$('e8msg').textContent='';$('e8diff').innerHTML='';
  $('e8nome').oninput=function(){$('e8id').value=slugEx($('e8nome').value)};$('ed8').scrollIntoView({behavior:'smooth'})};
 $('fq8').oninput=listarExerciciosAdmin;$('ff8').onchange=listarExerciciosAdmin;
 document.querySelector('#tabs [data-t="t8"]').addEventListener('click',function(){carregarExerciciosAdmin()});
-/* ----- montagem de treinos (editor estruturado; SEM escrita no banco) -----
-   Edita o rascunho local e gera o trecho JSON para colar em treinos.json
-   num PR. A atribuição gera prescrições como trecho + rascunho local; a
-   escrita de prescricoes/ no Realtime Database continua pendente (D-5,
-   Etapa 6 — sem escrita no banco nesta fase). */
+/* ----- montagem de treinos (editor estruturado; COM escrita no banco) -----
+   Etapa 8-1: "Salvar no banco" grava o modelo em
+   conteudo/treino-estruturado-{id} (+ índice) e "Atribuir" escreve
+   prescricoes/ + espelho em conteudo/ + concessão em acessosUid/ — o
+   treino atribuído aparece na Área do aluno. O rascunho local e o trecho
+   JSON continuam como exportação/fallback (D-5 resolvida para t9). Cada
+   ação é registrada em auditoria/ no banco e no log local da t12. */
 var TREINO_EDIT = null;
 function metodosOpcoes(){if(typeof METODOS!=='undefined'&&METODOS.length)return METODOS.map(function(m){return {id:m.id,nome:m.nome}});return METODO_IDS_16.map(function(id){return {id:id,nome:id}})}
 function renderListaTreinosAdmin(){var box=$('mm9');if(!box)return;var f=g('fq9').toLowerCase(),o=$('ff9').value;
@@ -177,9 +273,10 @@ function renderListaTreinosAdmin(){var box=$('mm9');if(!box)return;var f=g('fq9'
   if(o=='previa'||o=='modulos-mulheres')return t.origem==o;
   if(o=='editor')return t.origem=='editor';if(o=='copia-de')return String(t.origem||'').indexOf('copia-de:')==0;return true});
  box.innerHTML='<p class="n">'+L.length+' de '+TREINOS.length+' treinos · '+TREINOS.filter(function(t){return t.origem=='previa'}).length+' programas-modelo v1 (previa.json) · '+TREINOS.filter(function(t){return t.origem=='modulos-mulheres'}).length+' módulos para mulheres · todos em rascunho até validação.</p><table><thead><tr><th>Treino</th><th>Origem</th><th>Versão</th><th>Estrutura</th><th>Status</th><th></th></tr></thead><tbody>'+L.map(function(t){var c=contarTreino(t);
-  return '<tr><td><b>'+esc(t.titulo&&t.titulo!='a validar pelo Jeronimo'?t.titulo:t.id)+'</b><br><small>'+esc(t.id)+'</small></td><td>'+esc(t.origem)+'</td><td>v'+esc(String(t.versao))+'</td><td>'+c.blocos+' blocos · '+c.itens+' itens</td><td><span class="st '+(t.status=='ativo'?'ok':'dr')+'">'+esc(t.status)+'</span></td><td><button class="s sm" data-t9e="'+esc(t.id)+'">Editar</button> <button class="s sm" data-t9d="'+esc(t.id)+'">Duplicar</button></td></tr>'}).join('')+'</tbody></table>';
+  var nb=(typeof TREINOS_BANCO!=='undefined'&&TREINOS_BANCO[t.id])?TREINOS_BANCO[t.id]:null;
+  return '<tr><td><b>'+esc(t.titulo&&t.titulo!='a validar pelo Jeronimo'?t.titulo:t.id)+'</b><br><small>'+esc(t.id)+'</small></td><td>'+esc(t.origem)+'</td><td>v'+esc(String(t.versao))+'</td><td>'+c.blocos+' blocos · '+c.itens+' itens</td><td><span class="st '+(t.status=='ativo'?'ok':'dr')+'">'+esc(t.status)+'</span>'+(nb?' <span class="st ok">no banco v'+esc(String(nb.versao))+'</span>':'')+'</td><td><button class="s sm" data-t9e="'+esc(t.id)+'">Editar</button> <button class="s sm" data-t9d="'+esc(t.id)+'">Duplicar</button></td></tr>'}).join('')+'</tbody></table>';
  Array.prototype.forEach.call(box.querySelectorAll('[data-t9e]'),function(b){b.onclick=function(){editarTreinoAdmin(b.getAttribute('data-t9e'))}});
- Array.prototype.forEach.call(box.querySelectorAll('[data-t9d]'),function(b){b.onclick=function(){var t=TREINOS_MAP[b.getAttribute('data-t9d')];if(!t)return;TREINO_EDIT=duplicarTreino(t);renderEditorTreino();alert('Cópia criada como "'+TREINO_EDIT.id+'" (rascunho, v1). Ajuste o id e gere o trecho para o PR.')}})}
+ Array.prototype.forEach.call(box.querySelectorAll('[data-t9d]'),function(b){b.onclick=function(){var t=TREINOS_MAP[b.getAttribute('data-t9d')];if(!t)return;TREINO_EDIT=duplicarTreino(t);renderEditorTreino();alert('Cópia criada como "'+TREINO_EDIT.id+'" (rascunho, v1). Ajuste o id e clique em "Salvar no banco" (ou gere o trecho para o PR).')}})}
 $('fq9').oninput=renderListaTreinosAdmin;$('ff9').onchange=renderListaTreinosAdmin;
 document.querySelector('#tabs [data-t="t9"]').addEventListener('click',function(){if(typeof carregarTreinos==='function')carregarTreinos();renderListaTreinosAdmin()});
 function campo(path,valor,ph,tipo){return '<input data-p="'+esc(path)+'" value="'+esc(valor==null?'':valor)+'" placeholder="'+esc(ph||'')+'"'+(tipo?' type="'+tipo+'"':'')+'>'}
@@ -228,22 +325,89 @@ $('n9').onclick=function(){TREINO_EDIT=novoTreino('','');renderEditorTreino()};
 $('s9sem').onclick=function(){coletarEditorTreino();TREINO_EDIT.semanas.push(novaSemana(TREINO_EDIT.semanas.length+1));renderEditorTreino()};
 $('s9rasc').onclick=function(){var t=coletarEditorTreino();var v=validarTreino(t);if(!v.ok)return alert('Não dá para salvar: '+v.erros.join('; '));
  try{localStorage.setItem('ts_montagem_rascunho_'+t.id,JSON.stringify(t));if(typeof auditarAdmin==='function')auditarAdmin('treino.rascunho-salvo',t.id+' v'+t.versao);alert('Rascunho local salvo neste aparelho (id '+t.id+', v'+t.versao+'). Nada foi escrito no banco — gere o trecho e abra o PR.')}catch(e){alert('Não foi possível salvar neste aparelho.')}};
-$('s9ver').onclick=function(){var t=coletarEditorTreino();var r=novaVersao(t,ADM?ADM.email:'');if(!r.ok)return alert('Não dá para versionar: '+r.erros.join('; '));renderEditorTreino();if(typeof auditarAdmin==='function')auditarAdmin('treino.nova-versao',t.id+' v'+r.versao);alert('Nova versão criada: v'+r.versao+'. Gere o trecho para o PR.')};
-$('s9dup').onclick=function(){var t=coletarEditorTreino();TREINO_EDIT=duplicarTreino(t);renderEditorTreino();alert('Cópia criada como "'+TREINO_EDIT.id+'" (rascunho, v1).')};
+$('s9ver').onclick=function(){var t=coletarEditorTreino();var r=novaVersao(t,ADM?ADM.email:'');if(!r.ok)return alert('Não dá para versionar: '+r.erros.join('; '));renderEditorTreino();if(typeof auditarAdmin==='function')auditarAdmin('treino.nova-versao',t.id+' v'+r.versao);alert('Nova versão criada: v'+r.versao+'. Clique em "Salvar no banco" para gravar esta versão (ou gere o trecho para o PR).')};
+$('s9banco').onclick=function(){var t=coletarEditorTreino();var v=validarTreino(t);if(!v.ok)return alert('Não dá para salvar: '+v.erros.join('; '));
+ $('s9msg').textContent='Salvando no banco…';
+ salvarTreinoBanco(t,ADM?ADM.email:'').then(function(r){
+  if(!r.ok){$('s9msg').textContent='Erro: '+(r.erros||[]).join('; ');return}
+  if(typeof auditarAdmin==='function')auditarAdmin('treino.salvo-banco',t.id+' v'+r.versao);
+  renderListaTreinosAdmin();renderEditorTreino();
+  $('s9msg').textContent='Salvo no banco: '+t.id+' v'+r.versao+' (conteudo/treino-estruturado-'+t.id+').';
+  alert('Treino salvo no banco: '+t.id+' v'+r.versao+'.');
+ })};
+$('s9dup').onclick=function(){var t=coletarEditorTreino();TREINO_EDIT=duplicarTreino(t);renderEditorTreino();alert('Cópia criada como "'+TREINO_EDIT.id+'" (rascunho, v1). Clique em "Salvar no banco" para gravar a cópia.')};
 $('g9').onclick=function(){var t=coletarEditorTreino();var r=gerarTrechoTreino(t);if(!r.ok)return alert('Não dá para gerar: '+r.erros.join('; '));$('tx9').value=r.trecho;if(typeof auditarAdmin==='function')auditarAdmin('treino.trecho-gerado',t.id+' v'+t.versao);alert('Trecho gerado. Copie e cole-o em treinos.json num PR (substituindo o objeto do mesmo id, ou acrescentando-o à lista).')};
 $('a9').onclick=function(){var t=coletarEditorTreino();var v=validarTreino(t);if(!v.ok)return alert('Não dá para atribuir: '+v.erros.join('; '));
  var uids=g('at9uids').split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean);
- var r=atribuirTreino(t.id,t.versao,uids,ADM?ADM.email:'');if(!r.ok)return alert('Não dá para atribuir: '+r.erros.join('; '));
- $('tx9').value=JSON.stringify(r.prescricoes,null,1);
- if(typeof auditarAdmin==='function')auditarAdmin('treino.atribuido',t.id+' v'+t.versao+' → '+r.prescricoes.length+' aluno(s) (rascunho local + trecho; sem escrita no banco)');
- alert(r.prescricoes.length+' prescrição(ões) gerada(s) para a versão v'+t.versao+' (rascunho local + trecho JSON). A escrita de prescricoes/ no banco continua pendente (D-5) — envie o trecho a cada aluno para importar na Área do aluno, ou cole-o no PR.')};
+ if(!uids.length)return alert('Informe ao menos um aluno (uid ou e-mail), um por linha.');
+ $('a9msg').textContent='Atribuindo no banco…';
+ atribuirTreinoBanco(t.id,t.versao,uids,ADM?ADM.email:'').then(function(r){
+  if(!r.ok){$('a9msg').textContent='Erro: '+(r.erros||[]).join('; ');return}
+  $('tx9').value=JSON.stringify(r.prescricoes,null,1);
+  if(typeof auditarAdmin==='function')auditarAdmin('treino.atribuido-banco',t.id+' v'+t.versao+' → '+r.prescricoes.length+' aluno(s)');
+  var msg=r.prescricoes.length+' prescrição(ões) salva(s) no banco para a versão v'+t.versao+'. O treino já aparece na Área do aluno.';
+  if(r.erros&&r.erros.length)msg+=' Não atribuído: '+(r.erros||[]).join('; ');
+  $('a9msg').textContent=msg;
+  alert(msg);
+  listarAtribuicoesBancoAdmin();
+ })};
+function listarAtribuicoesBancoAdmin(){
+ var t=TREINO_EDIT;if(!t)return;
+ var box=$('a9lista');if(!box)return;
+ box.innerHTML='<p class="n">Carregando atribuições no banco…</p>';
+ listarPrescricoesBanco(t.id).then(function(lista){
+  if(!lista.length){box.innerHTML='<p class="n">Nenhuma atribuição no banco para '+esc(t.id)+' ainda.</p>';return}
+  box.innerHTML='<table><thead><tr><th>Aluno</th><th>Versão</th><th>Atribuído em</th><th>Status</th><th></th></tr></thead><tbody>'+
+   lista.map(function(p){
+    return '<tr><td>'+esc(p.alunoEmail||p.alunoUid)+'<br><small>'+esc(p.alunoUid)+'</small></td><td>v'+esc(String(p.versao))+'</td><td>'+esc((p.atribuidoEm||'').slice(0,10))+'</td><td>'+esc(p.status||'')+'</td><td>'+(p.status==='ativa'?'<button class="s sm dg" data-revogar="'+esc(p.id)+'">Revogar</button>':'')+'</td></tr>';
+   }).join('')+'</tbody></table>';
+  Array.prototype.forEach.call(box.querySelectorAll('[data-revogar]'),function(b){
+   b.onclick=function(){
+    var id=b.getAttribute('data-revogar');
+    var p=null;lista.forEach(function(x){if(x.id===id)p=x});
+    if(!p)return;
+    if(!confirm('Revogar a atribuição de '+(p.alunoEmail||p.alunoUid)+' ('+p.treinoId+' v'+p.versao+')? O aluno deixa de ver o treino.'))return;
+    revogarAtribuicaoBanco(p).then(function(r){
+     if(!r.ok){alert('Erro ao revogar: '+(r.erros||[]).join('; '));return}
+     if(typeof auditarAdmin==='function')auditarAdmin('treino.atribuicao-revogada',p.treinoId+' v'+p.versao+' → '+(p.alunoEmail||p.alunoUid));
+     alert('Atribuição revogada.');
+     listarAtribuicoesBancoAdmin();
+    });
+   };
+  });
+ });
+}
+$('a9ver').onclick=function(){listarAtribuicoesBancoAdmin()};
 /* ----- dashboards — Etapa 6: alunos, indicadores, relatórios e auditoria -----
-   Novas abas t10/t11/t12 (dashboards.js). Gestão de alunos e auditoria NÃO
-   escrevem no banco nesta fase: rascunho local + trecho JSON (mesmo padrão
-   da aba t9). A escrita no servidor é a pendência D-5. */
+   Novas abas t10/t11/t12 (dashboards.js). Gestão de alunos (t10) e auditoria
+   (t12) NÃO escrevem no banco nesta fase: rascunho local + trecho JSON
+   (mesmo padrão da aba t9) — exceto a leitura do banco: t10 lê a visão do
+   aluno (Etapa 8-3) e t12 lê a auditoria do banco (Etapa 8-2). A escrita no
+   servidor da aba t9 (montagem.js) é a Etapa 8-1 — D-5 resolvida para t9. */
 document.querySelector('#tabs [data-t="t10"]').addEventListener('click',function(){if(typeof renderAlunosAdmin==='function')renderAlunosAdmin()});
 document.querySelector('#tabs [data-t="t11"]').addEventListener('click',function(){if(typeof renderIndicadoresAdmin==='function')renderIndicadoresAdmin()});
-document.querySelector('#tabs [data-t="t12"]').addEventListener('click',function(){if(typeof renderAuditoriaAdmin==='function')renderAuditoriaAdmin()});
+/* Etapa 8-2: a t12 mostra também a auditoria do banco (auditoria/, só
+   admin). A lista local (ts_auditoria_admin) continua abaixo, neste aparelho.
+   Etapa 8-3: filtro por texto (quem/ação/detalhe) e quantidade por página
+   (50/100/200), com exportação CSV dos filtrados. */
+var AUD12_ULTIMOS = [];
+function carregarAuditoriaBancoAdmin(){var box=$('mm12b');if(!box)return;box.innerHTML='<p class="n">Carregando…</p>';
+ if(typeof lerAuditoriaBanco82!=='function'){box.innerHTML='<p class="n">Auditoria do banco indisponível (admin-banco.js não carregado).</p>';return}
+ var limite=parseInt(($('fl12')||{}).value||'50',10)||50;
+ var filtro=(($('fq12')||{}).value||'').toLowerCase();
+ lerAuditoriaBanco82(limite).then(function(r){if(!r.ok){box.innerHTML='<p class="n">Não foi possível ler auditoria/ no banco: '+esc((r.erros||[]).join('; '))+'</p>';return}
+  AUD12_ULTIMOS=r.registros;
+  var lista=r.registros.filter(function(x){if(!filtro)return true;return ((x.por||'')+' '+(x.acao||'')+' '+(x.detalhe||'')).toLowerCase().indexOf(filtro)>=0});
+  if(!lista.length){box.innerHTML='<p class="n">'+(filtro?'Nenhum registro para esse filtro.':'Nenhum registro em auditoria/ ainda — a primeira ação salva no banco aparece aqui.')+'</p>';return}
+  box.innerHTML='<p class="n">'+lista.length+' registro(s)'+(filtro?' para "'+esc(filtro)+'"':'')+' (de '+r.registros.length+' carregados).</p><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody>'+lista.map(function(x){
+   var q=new Date(typeof x.em==='number'?x.em:Date.parse(x.em||''));var qStr=isNaN(q.getTime())?String(x.em||''):q.toLocaleString('pt-BR');
+   return '<tr><td>'+esc(qStr)+'</td><td>'+esc(x.por||'')+'</td><td><b>'+esc(x.acao||'')+'</b></td><td>'+esc(x.detalhe||'')+'</td></tr>'}).join('')+'</tbody></table>'})}
+document.querySelector('#tabs [data-t="t12"]').addEventListener('click',function(){if(typeof renderAuditoriaAdmin==='function')renderAuditoriaAdmin();carregarAuditoriaBancoAdmin()});
+$('fq12').oninput=function(){carregarAuditoriaBancoAdmin()};$('fl12').onchange=function(){carregarAuditoriaBancoAdmin()};$('bq12').onclick=function(){carregarAuditoriaBancoAdmin()};
+$('csv12').onclick=function(){if(typeof dashCSVAuditoriaBanco83!=='function'||typeof dashBaixar!=='function')return;
+ var filtro=(($('fq12')||{}).value||'').toLowerCase();
+ var lista=AUD12_ULTIMOS.filter(function(x){if(!filtro)return true;return ((x.por||'')+' '+(x.acao||'')+' '+(x.detalhe||'')).toLowerCase().indexOf(filtro)>=0});
+ dashBaixar('auditoria-banco.csv',dashCSVAuditoriaBanco83(lista),'text/csv;charset=utf-8')};
 function popularCadastroProgramas(){var s=$('c10prog');if(!s)return;s.innerHTML=Object.keys(PR).sort().map(function(k){return '<option value="'+esc(k)+'">'+esc(PR[k].titulo||k)+'</option>'}).join('')}
 $('fq10').oninput=function(){if(typeof renderAlunosAdmin==='function')renderAlunosAdmin()};
 $('bq10').onclick=function(){if(typeof renderAlunosAdmin==='function')renderAlunosAdmin()};
