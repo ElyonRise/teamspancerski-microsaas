@@ -28,8 +28,16 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 ## Documentação (Etapa 5 — Montagem de treinos)
 
 - `treinos.json` — 54 programas-modelo v1 (44 de `previa.json` + 10 módulos para mulheres), todos em rascunho; semanas → sessões → blocos com `metodoId` explícito (migrado da regex `metId()`, que passa a ser só sugestão); os 668 itens de `previa.json` preservam o nome vazio (`exercicioId: null` — a validar pelo Jeronimo); campos novos nascem vazios
-- `montagem.js` — editor estruturado, `sugerirMetodoId()`, `validarTreino()`, `duplicarTreino()`, `novaVersao()` (cada salvamento gera versão; atribuição aponta para uma versão), `atribuirTreino()` (individual ou em lote; rascunho local + trecho JSON — a escrita de `prescricoes/` no banco é a Etapa 6), execução do aluno em localStorage com a prescrição somente leitura
+- `montagem.js` — editor estruturado, `sugerirMetodoId()`, `validarTreino()`, `duplicarTreino()`, `novaVersao()` (cada salvamento gera versão; atribuição aponta para uma versão), `atribuirTreino()` (individual ou em lote; rascunho local + trecho JSON — a escrita de `prescricoes/` no banco segue pendente, D-5 da Etapa 6), execução do aluno em localStorage com a prescrição somente leitura
 - `montagem.md` — documentação da montagem, regras de derivação da migração e pendências T-1–T-10
 - `admin.html` — aba `t9` "Montagem de treinos" (lista, editor estruturado, duplicar, nova versão, atribuir, gerar trecho; sem escrita no banco)
 - `cliente.html` — seção "Meus treinos (montagem estruturada)": versão atribuída em somente leitura + registro de execução (feito, carga, RPE, observação)
 - `docs/validacao-etapa-5.md` — verificações da Etapa 5
+
+## Documentação (Etapa 6 — Dashboards)
+
+- `dashboards.js` — estados de tela (carregando, vazio, erro, sem permissão, offline); dashboard do aluno (treino do dia, módulos em andamento, histórico, evolução + medidas locais, avisos de segurança, perfil/suporte); dashboard admin (gestão de alunos por rascunho + trecho, indicadores com "não confirmado", relatórios CSV, auditoria local); **nenhuma escrita no banco**
+- `dashboards.md` — documentação dos dois painéis, fontes de cada seção, indicadores "não confirmado" e pendências D-1–D-8
+- `cliente.html` — painel do aluno (`#dash-aluno`); o aluno nunca vê rota, botão ou dado administrativo
+- `admin.html` — abas `t10` Alunos, `t11` Indicadores, `t12` Relatórios e auditoria; ganchos de auditoria nas ações existentes
+- `docs/validacao-etapa-6.md` — verificações da Etapa 6
