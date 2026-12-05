@@ -6,7 +6,8 @@
 ## O que muda
 
 - **Biblioteca pública dos métodos**: novo `metodos.json` com as 16 fichas
-  migradas do objeto `MT` em `exercicios.js` (main `1203c78`): id, nome exato,
+  migradas do objeto `MT` em `exercicios.js` (main `9e906885`, que já inclui
+  as Etapas 1–2 e os módulos para mulheres): id, nome exato,
   descrição curta (primeira frase da regra), **regra integral copiada palavra
   por palavra**, objetivo, nível, tipo de estímulo, capa tipográfica e
   `ativo: true`. Nível vale "a definir pelo Jeronimo" nos 16 — MT não informa
@@ -39,8 +40,9 @@
   `app.js`, `style.css`, `tema.css`.
 - Nenhuma metodologia, prescrição ou conteúdo técnico criado/alterado.
 - Nenhuma chave, credencial ou pagamento tocado.
-- Sequenciamento: este PR assume `feature/fundacao-etapa-2` e
-  `feature/modulos-mulheres` já mergeadas; rebasear antes de abrir (ver
+- Sequenciamento: `feature/fundacao-etapa-2` e
+  `feature/modulos-mulheres` já estão mergeadas na main (`9e906885`); esta
+  branch foi criada a partir dessa main e o PR já está aberto (ver
   `COMMITS.md`). O diretório de build desta etapa carrega a união dos três
   trabalhos só para validação local.
 
@@ -64,5 +66,3 @@
 5. Renderização visual das capas e das páginas não foi conferida em navegador
    (validação estática nesta etapa); conferir os títulos longos (ex.: EMOM)
    antes de aprovar.
-6. Push bloqueado (403 do GitHub App, sem escrita em Conteúdo): branch e PR
-   ainda não criados no GitHub — nada foi enviado.

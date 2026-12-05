@@ -1,21 +1,21 @@
 # Etapa 3 — Biblioteca de métodos: commits atômicos planejados
 
-Branch: `feature/metodos-etapa-3` (a partir da main `1203c78`).
-PR: draft de `feature/metodos-etapa-3` → `main` (a abrir após o push).
+Branch: `feature/metodos-etapa-3` (a partir da main `9e906885`).
+PR: #3, draft de `feature/metodos-etapa-3` → `main`, já aberto em 2026-12-05.
 
-> **Bloqueio em 2026-12-05**: `create_branch` e `push_files` retornaram 403
-> "Resource not accessible by integration" — a instalação do Muse GitHub App
-> não tem escrita em Conteúdo no repositório. Nada foi commitado nem enviado.
-> Os arquivos abaixo estão prontos neste diretório de build. Não usar nenhuma
-> rota alternativa de autenticação (sem PAT/token).
+> **Nota histórica (2026-12-05)**: no build local, `create_branch` e
+> `push_files` retornaram 403 "Resource not accessible by integration"
+> porque a instalação do Muse GitHub App ainda não tinha escrita em Conteúdo.
+> O bloqueio foi resolvido com a instalação do app Meta Muse AI no
+> repositório; a branch e o PR #3 foram criados no GitHub em 2026-12-05.
 
 > **Sequenciamento**: este diretório de build carrega a UNIÃO dos três
 > trabalhos (fundação Etapa 2 + módulos para mulheres + métodos Etapa 3)
 > para validação local. Os commits 1–8 abaixo são só o delta da Etapa 3,
-> assumindo as branches `feature/fundacao-etapa-2` e `feature/modulos-mulheres`
-> já mergeadas. Antes de abrir o PR, rebasear `feature/metodos-etapa-3` sobre
-> a main com essas duas branches mergeadas — senão o diff incluirá os
-> arquivos delas. A fusão dos módulos neste build também corrige um bug
+> com as branches `feature/fundacao-etapa-2` e `feature/modulos-mulheres`
+> já mergeadas na main (`9e906885`); a branch `feature/metodos-etapa-3` foi
+> criada a partir dessa main e o PR #3 já está aberto — não é preciso
+> rebasear antes de abrir. A fusão dos módulos neste build também corrige um bug
 > latente do build de módulos (ver `docs/validacao-etapa-3.md`): o
 > `admin.html` de módulos não carregava `mulheres.js`, e a aba t6 falharia
 > silenciosamente. Levar esse carregamento para a branch de módulos.
