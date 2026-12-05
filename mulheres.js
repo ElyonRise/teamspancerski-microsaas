@@ -1,4 +1,4 @@
-/* Módulos para Mulheres — Team Spancerski (v12)
+/* Módulos para Mulheres — Team Spancerski (v13)
    Carrega modulos-mulheres.json (metadados editoriais públicos), renderiza a
    seção da vitrine com filtros por categoria e guarda o progresso da aluna
    só neste aparelho (localStorage). Nada aqui publica um módulo: todos nascem
@@ -6,12 +6,12 @@
    Vídeo só é incorporado quando video.status === 'aprovado' e o youtubeId é
    válido; URLs /shorts/ são sempre rejeitadas.
    ETAPA 8-2: os metadados editados no painel (t6) vivem no banco em
-   conteudo/modulos-mulheres/{id} (só admin lê/escreve — não existe um nó
-   modulos-mulheres/ nas regras; criar o nó é mudança de regra da Etapa 3).
-   A mescla só é tentada com usuário autenticado: a vitrine anônima não lê
-   conteudo/ (a regra negaria) e o arquivo continua sendo a fonte pública
-   até a mudança de regra; sem banco, o arquivo vale sozinho. Ids fora do
-   arquivo são ignorados. */
+   conteudo/modulos-mulheres/{id} (só admin escreve).
+   ETAPA 8-3: a regra nova de database.rules.json deixa a vitrine pública
+   ler conteudo/modulos-mulheres (só esse prefixo — o resto de conteudo/
+   continua fechado), então a mescla é tentada sempre, com ou sem login;
+   sem banco (ou com a regra antiga ainda não publicada), o arquivo vale
+   sozinho. Ids fora do arquivo são ignorados. */
 var CATEGORIAS_MULHERES = {
  'emagrecimento-condicionamento': 'Emagrecimento e condicionamento',
  'iniciantes': 'Iniciantes',
@@ -77,8 +77,9 @@ function carregarModulos() {
       MULHERES = (j && j.modulos) || [];
       renderMulheres();
       if (typeof renderMulheresAluno === 'function') renderMulheresAluno();
-      /* Etapa 8-2: overrides do banco (t6) vencem o arquivo por id — só
-         com usuário autenticado (ver lerModulosBanco). */
+      /* Etapa 8-3: overrides do banco (t6) vencem o arquivo por id — a
+         vitrine pública lê conteudo/modulos-mulheres (regra nova), com
+         ou sem login; sem banco, o arquivo vale sozinho. */
       return lerModulosBanco().then(function () { return MULHERES; });
     })
     .catch(function () { MULHERES = []; });
@@ -102,13 +103,12 @@ function mesclarModulosBanco(overrides) {
   return n;
 }
 
-/* Lê conteudo/modulos-mulheres (só admin). Só tenta com usuário autenticado:
-   a vitrine anônima não lê conteudo/ (a regra negaria) e o arquivo continua
-   sendo a fonte pública. Falha silenciosa de propósito: sem banco, o
+/* Lê conteudo/modulos-mulheres (leitura pública desde a Etapa 8-3; escrita
+   só admin). Tentada sempre — vitrine anônima incluída. Falha silenciosa
+   de propósito: sem banco (ou com a regra antiga ainda não publicada), o
    arquivo vale sozinho. */
 function lerModulosBanco() {
   try {
-    if (typeof firebase === 'undefined' || !firebase.auth || !firebase.auth().currentUser) return Promise.resolve(0);
     if (typeof DB !== 'function') return Promise.resolve(0);
   } catch (e) { return Promise.resolve(0); }
   return DB('conteudo/modulos-mulheres').once('value').then(function (s) {
