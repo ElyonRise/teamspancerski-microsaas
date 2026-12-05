@@ -360,13 +360,13 @@
     "emagrecimento-15-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=pyKPIQJSTig",
-    "youtubeId": "pyKPIQJSTig",
-    "thumb": "https://i.ytimg.com/vi/pyKPIQJSTig/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "canal não confirmado",
-    "duracao": "~10 min — fora da faixa, a validar",
-    "observacao": "peso corporal, em casa. Alternativa com barra (Treino Mestre rM6SDUdl9fs) — NÃO usar (módulo é sem equipamento)."
+    "url": "https://www.youtube.com/watch?v=rM6SDUdl9fs",
+    "youtubeId": "rM6SDUdl9fs",
+    "thumb": "https://i.ytimg.com/vi/rM6SDUdl9fs/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Treino Mestre",
+    "duracao": "0:57",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -547,13 +547,13 @@
     "inchaco-pernas-mobilidade"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=s4W8QPNJe9I",
-    "youtubeId": "s4W8QPNJe9I",
-    "thumb": "https://i.ytimg.com/vi/s4W8QPNJe9I/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "Dr. David Gusmão",
-    "duracao": "~14 min — fora da faixa, a validar",
-    "observacao": "rotina de 5 alongamentos, flexor aos 7:06."
+    "url": "https://www.youtube.com/watch?v=LkEC8QO0ITk",
+    "youtubeId": "LkEC8QO0ITk",
+    "thumb": "https://i.ytimg.com/vi/LkEC8QO0ITk/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Vida Ativa",
+    "duracao": "0:22",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -860,13 +860,13 @@
     "linfedema-orientacao-geral"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
-    "youtubeId": "Ey8f6VYNgZs",
-    "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "Improved Health",
-    "duracao": "~18 min — fora da faixa, a validar",
-    "observacao": "rotina inteira, não demonstração isolada. PRIMARY para Caminhada leve (conflito com 2ZlnNl4Uje8 do M1: usar Ey8f6VYNgZs como único vídeo de Caminhada leve; 2ZlnNl4Uje8 fica como alternativa para Marcha)."
+    "url": "https://www.youtube.com/watch?v=pRvzvfxUrK4",
+    "youtubeId": "pRvzvfxUrK4",
+    "thumb": "https://i.ytimg.com/vi/pRvzvfxUrK4/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Dr Daniel Camargo Pimentel",
+    "duracao": "3:00",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -912,13 +912,13 @@
     "pernas-gluteos-casa-15-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=L5Fu_X9yhk4",
-    "youtubeId": "L5Fu_X9yhk4",
-    "thumb": "https://i.ytimg.com/vi/L5Fu_X9yhk4/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "canal não confirmado",
-    "duracao": "~8 min — fora da faixa, a validar",
-    "observacao": "\"Coice no tapete\" a partir de 0:49."
+    "url": "https://www.youtube.com/watch?v=G9ql-irptfk",
+    "youtubeId": "G9ql-irptfk",
+    "thumb": "https://i.ytimg.com/vi/G9ql-irptfk/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Treino Correto",
+    "duracao": "0:17",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -1199,13 +1199,13 @@
     "pernas-gluteos-casa-15-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=uh2mvqe9umc",
-    "youtubeId": "uh2mvqe9umc",
-    "thumb": "https://i.ytimg.com/vi/uh2mvqe9umc/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "canal não confirmado",
-    "duracao": "não confirmado (provável >2 min)",
-    "observacao": "título com tom inadequado (\"MONSTRUOSAS\") — validar. Alternativa -M4-G8p8fmc."
+    "url": "https://www.youtube.com/watch?v=cklp_Xh5V8M",
+    "youtubeId": "cklp_Xh5V8M",
+    "thumb": "https://i.ytimg.com/vi/cklp_Xh5V8M/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Four Fit Academia",
+    "duracao": "0:14",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -1695,13 +1695,13 @@
     "emagrecimento-15-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=48rixjcYQHc",
-    "youtubeId": "48rixjcYQHc",
-    "thumb": "https://i.ytimg.com/vi/48rixjcYQHc/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "canal não confirmado",
-    "duracao": "~15 min — fora da faixa, a validar",
-    "observacao": "marcha no lugar a 0:19 e 7:39; treino em pé sem saltos."
+    "url": "https://www.youtube.com/watch?v=SU4gKTV4ZAQ",
+    "youtubeId": "SU4gKTV4ZAQ",
+    "thumb": "https://i.ytimg.com/vi/SU4gKTV4ZAQ/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Suporte Saúde",
+    "duracao": "0:24",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -1722,13 +1722,13 @@
     "bracos-postura-10-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=cLN1jBZGiN4",
-    "youtubeId": "cLN1jBZGiN4",
-    "thumb": "https://i.ytimg.com/vi/cLN1jBZGiN4/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "canal não confirmado",
-    "duracao": "~4–5 min — fora da faixa, a validar",
-    "observacao": "\"Mergulho na cadeira/sofá\"."
+    "url": "https://www.youtube.com/watch?v=LdfpvZPnUSI",
+    "youtubeId": "LdfpvZPnUSI",
+    "thumb": "https://i.ytimg.com/vi/LdfpvZPnUSI/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Treino Correto",
+    "duracao": "0:17",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -2279,13 +2279,13 @@
     "desafio-7-dias-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=Leh5USTxfNk",
-    "youtubeId": "Leh5USTxfNk",
-    "thumb": "https://i.ytimg.com/vi/Leh5USTxfNk/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "O Cara Cinza",
-    "duracao": "não confirmado",
-    "observacao": "cobre mochila, NÃO garrafas — validar."
+    "url": "https://www.youtube.com/watch?v=mFaqJdGHCR0",
+    "youtubeId": "mFaqJdGHCR0",
+    "thumb": "https://i.ytimg.com/vi/mFaqJdGHCR0/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Miqueias Alves Personal",
+    "duracao": "1:01",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
@@ -2406,13 +2406,13 @@
     "bracos-postura-10-mulheres"
    ],
    "video": {
-    "url": "https://www.youtube.com/watch?v=L78DMyr41iQ",
-    "youtubeId": "L78DMyr41iQ",
-    "thumb": "https://i.ytimg.com/vi/L78DMyr41iQ/hqdefault.jpg",
-    "status": "pendente",
-    "canal": "canal não confirmado",
-    "duracao": "não confirmado",
-    "observacao": "vídeo multi-exercício, rosca aos 3:59."
+    "url": "https://www.youtube.com/watch?v=c__3LAiXYOk",
+    "youtubeId": "c__3LAiXYOk",
+    "thumb": "https://i.ytimg.com/vi/c__3LAiXYOk/hqdefault.jpg",
+    "status": "aprovado",
+    "canal": "Miqueias Alves Personal",
+    "duracao": "1:14",
+    "observacao": ""
    },
    "fonte": "videos.json (main 1203c78, 2026-11-29)",
    "fonteVideo": "modulos-mulheres-consolidado.md (pesquisa de vídeos dos 10 módulos, 2026-12-05)"
