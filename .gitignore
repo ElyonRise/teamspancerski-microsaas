@@ -1,1 +1,10 @@
 *.bak
+# Etapa 2 — Fundação: nunca versionar cache do Wrangler, binários ou o
+# catálogo completo (o arquivo com os treinos completos nunca vai para o repo).
+.wrangler/
+*.zip
+*.log
+.env*
+catalogo*.json
+node_modules/
+.DS_Store
