@@ -196,9 +196,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/emagrecimento-15-mulheres.svg"
+        "arquivo": "img/capas-foto-mulheres/emagrecimento-15-mulheres.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -334,9 +334,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/baixo-impacto-iniciantes-mulheres.svg"
+        "arquivo": "img/capas-foto-mulheres/baixo-impacto-iniciantes-mulheres.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -488,9 +488,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/mobilidade-bem-estar-10-mulheres.svg"
+        "arquivo": "img/capas-foto-mulheres/mobilidade-bem-estar-10-mulheres.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -641,9 +641,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/pernas-gluteos-casa-15-mulheres.svg"
+        "arquivo": "img/capas-foto-mulheres/pernas-gluteos-casa-15-mulheres.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -811,9 +811,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/bracos-postura-10-mulheres.svg"
+        "arquivo": "img/capas-foto-mulheres/bracos-postura-10-mulheres.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -965,9 +965,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/barriga-core-10-sem-pular.svg"
+        "arquivo": "img/capas-foto-mulheres/barriga-core-10-sem-pular.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -1121,9 +1121,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/disposicao-energia-15.svg"
+        "arquivo": "img/capas-foto-mulheres/disposicao-energia-15.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -1275,9 +1275,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/inchaco-pernas-mobilidade.svg"
+        "arquivo": "img/capas-foto-mulheres/inchaco-pernas-mobilidade.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -1429,9 +1429,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/linfedema-orientacao-geral.svg"
+        "arquivo": "img/capas-foto-mulheres/linfedema-orientacao-geral.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
@@ -1531,9 +1531,9 @@
         "status": "pendente"
       },
       "capa": {
-        "tipo": "tipografica",
+        "tipo": "foto",
         "status": "a validar",
-        "arquivo": "img/capas/desafio-7-dias-mulheres.svg"
+        "arquivo": "img/capas-foto-mulheres/desafio-7-dias-mulheres.svg"
       },
       "avisosSeguranca": [
         "Respeite seus limites e interrompa se sentir dor ou desconforto.",
