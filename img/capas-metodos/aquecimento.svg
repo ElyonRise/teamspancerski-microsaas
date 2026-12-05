@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img">
+<title>Aquecimento — Método de treino — Team Spancerski</title>
+<rect width="1200" height="675" fill="#0A0C0E"/>
+<rect x="80" y="80" width="72" height="10" fill="#04FF4A"/>
+<text x="80" y="300" font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-size="88" font-weight="900" fill="#FFFFFF" letter-spacing="1">AQUECIMENTO</text>
+<rect x="80" y="452" width="520" height="12" fill="#04FF4A"/>
+<text x="80" y="524" font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="700" fill="#FFFFFF" letter-spacing="4">MÉTODO DE TREINO</text>
+<text x="80" y="600" font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-size="40" font-weight="900" fill="#FFFFFF" letter-spacing="3">TEAM <tspan fill="#8050f0">SPANCERSKI</tspan></text>
+</svg>
