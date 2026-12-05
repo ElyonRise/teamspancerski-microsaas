@@ -9,3 +9,11 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `docs/catalogo.md` — fonte canônica do catálogo (não existe `catalogo.json` no repo)
 - `docs/app-check.md` — App Check (pendente: ativação no console do Firebase)
 - `docs/seguranca-webhook.md` — proposta de assinatura HMAC do webhook (não implementada)
+
+## Documentação (Etapa 3 — Biblioteca de métodos)
+
+- `metodos.json` — as 16 fichas migradas de `exercicios.js` (MT), regra integral palavra por palavra; 17 a definir, sem nada inventado
+- `metodos.js` — grade + ficha de detalhe (`#metodo-{id}`); `linkFichaMetodo()` e `anotarMetodoId()` preparam a migração de `metodoId` da Etapa 5
+- `metodos.md` — ficha editorial: os 16 métodos, campos, pendências M-1–M-4
+- `img/capas-metodos/*.svg` — 16 capas tipográficas (status `a validar`)
+- `docs/validacao-etapa-3.md` — 122/122 verificações
