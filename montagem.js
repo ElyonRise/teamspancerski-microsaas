@@ -1,5 +1,5 @@
-/* Montagem de treinos — Team Spancerski (v12)
-   Editor estruturado de treinos (Etapas 5 + 8-1):
+/* Montagem de treinos — Team Spancerski (v13)
+   Editor estruturado de treinos (Etapas 5 + 8-1 + 8-3):
      Programa -> semanas -> sessões (A/B/C) -> blocos (metodoId explícito,
      um dos 16) -> itens de exercício (exercicioId da biblioteca da Etapa 4).
    - metodoId é CAMPO EXPLÍCITO. A detecção por regex (metId(), de
@@ -16,10 +16,7 @@
      prescricoes/{uid}/{id} (registro canônico, só admin) + um espelho da
      versão atribuída em conteudo/{prescId} + a concessão
      acessosUid/{uid}/{prescId} = true, que é o que torna o espelho
-     legível por aquele aluno — e só por ele — com as regras atuais
-     (prescricoes/ hoje é só-admin, então o aluno NÃO lê prescricoes/
-     direto; a leitura direta pelo próprio aluno é a mudança de regra
-     da Etapa 3 desta Etapa 8, junto com o guia de publicação).
+     legível por aquele aluno — e só por ele.
      Por que conteudo/? É o único nó que o aluno já lê por concessão
      (acessosUid) e que o admin já escreve; o nó treinos/ não existe nas
      regras e seria negado por padrão. O prefixo treino-estruturado-
@@ -28,15 +25,33 @@
      treinos.json continua como fallback/leitura atual: modelos do banco
      com versão maior que a do arquivo sobrescrevem o modelo local na
      aba t9; nada é apagado do arquivo.
+   - ETAPA 8-3 — LEITURA DIRETA DA PRESCRIÇÃO + MIGRAÇÃO DA EXECUÇÃO:
+     com a regra nova de database.rules.json (prescricoes/{uid} legível
+     pelo próprio aluno), carregarPrescricoesBanco() tenta a leitura
+     direta do nó próprio e a mescla com a lista do espelho (a direta é
+     canônica para status/revogada; o espelho continua sendo a fonte do
+     instantâneo do treino). Se a regra ainda não foi publicada, a
+     leitura é negada e o fluxo segue só pelo espelho (Etapa 8-1), sem
+     quebrar nada. Execução e medidas do aluno migram para o banco
+     (execucoes/{uid} e medidas/{uid} — as regras atuais já permitem
+     escrita só do próprio aluno e leitura própria + admin):
+     registrarExecucao() continua salvando local primeiro (offline) e
+     espelha o registro no banco sem bloquear; na primeira sincronização,
+     sincronizarExecucoesBanco83() sobe os registros locais existentes
+     sem duplicar (só o que falta ou é mais novo, por atualizadoEm) e
+     carregarExecucaoBanco83() passa a ler do banco com fallback local.
+     O aluno continua sem editar a prescrição — nada aqui escreve em
+     prescricoes/ nem em conteudo/.
    - Atribuição: individual ou em lote. O rascunho local (localStorage)
      + trecho JSON versionado CONTINUAM existindo como exportação e
      fallback, mas o botão principal agora é "Salvar no banco" e a
      atribuição escreve de verdade (atribuirTreinoBanco).
    - Execução (aluno): feito, carga usada, RPE e observação por
-     série/exercício, guardados SÓ neste aparelho (localStorage, mesmo
-     padrão da Etapa 2). A PRESCRIÇÃO É SOMENTE LEITURA para o aluno: o
+     série/exercício, guardados no banco (execucoes/{uid}, Etapa 8-3) com
+     cópia local neste aparelho como fallback/offline (mesmo padrão da
+     Etapa 2). A PRESCRIÇÃO É SOMENTE LEITURA para o aluno: o
      aluno nunca edita a prescrição — registrarExecucao() só escreve nas
-     chaves ts_execucao_* e nunca toca no treino.
+     chaves ts_execucao_* e em execucoes/{uid}, nunca toca no treino.
    - Auditoria: cada ação (criar/editar/duplicar/versionar/atribuir/
      revogar/salvar-no-banco) é registrada em auditoria/ no banco
      (só admin lê/escreve, regras já permitem) E no log local da t12
@@ -410,18 +425,18 @@ function listarPrescricoesBanco(treinoId) {
     return lista;
   }).catch(function () { return []; });
 }
-/* ---------- leitura do aluno a partir do banco (Etapa 8-1) ----------
+/* ---------- leitura do aluno a partir do banco (Etapa 8-1 + 8-3) ----------
    O aluno lê SÓ as suas concessões em acessosUid/{uid} e, para cada chave
-   presc-*, o espelho em conteudo/{chave}. Nunca lê prescricoes/ (a regra
-   atual negaria) nem a chave de outro aluno. Enquanto a regra nova de
-   prescricoes/ não estiver publicada (Etapa 3 desta Etapa 8), este é o
-   caminho pelo qual a atribuição aparece na Área do aluno. */
+   presc-*, o espelho em conteudo/{chave} — e, desde a Etapa 8-3 (regra
+   nova), o próprio nó prescricoes/{uid} (só o dele; a leitura de outro
+   aluno continua negada). Nunca lê o dado de outro aluno. Enquanto a
+   regra nova não estiver publicada, só o espelho funciona. */
 function carregarPrescricoesBanco(uid) {
   if (!uid || !bancoDisponivel()) return Promise.resolve({ ok: false, total: 0, erros: ['banco indisponível'] });
   return DB('acessosUid/' + uid).once('value').then(function (s) {
     var mapa = s.val() || {};
     var chaves = Object.keys(mapa).filter(function (k) { return mapa[k] === true && k.indexOf('presc-') === 0; });
-    if (!chaves.length) { PRESCRICOES_BANCO = []; PRESCRICOES_BANCO_CARREGADO = true; return { ok: true, total: 0 }; }
+    if (!chaves.length) return [];
     return Promise.all(chaves.map(function (k) {
       return DB('conteudo/' + k).once('value').then(function (s2) { return s2.val(); }).catch(function () { return null; });
     })).then(function (espelhos) {
@@ -432,9 +447,33 @@ function carregarPrescricoesBanco(uid) {
         lista.push(e.presc);
         PRESCRICOES_BANCO_TREINOS[e.presc.id] = e.treino;
       });
+      return lista;
+    });
+  }).then(function (lista) {
+    /* Etapa 8-3: leitura direta do nó próprio prescricoes/{uid} (regra
+       nova). A lista direta é canônica para status/revogada; o espelho
+       continua sendo a fonte do instantâneo do treino. Se a regra ainda
+       não foi publicada, a leitura é negada e segue só o espelho. */
+    return DB('prescricoes/' + uid).once('value').then(function (s) {
+      var v = s.val() || {};
+      var porId = {};
+      lista.forEach(function (p) { porId[p.id] = p; });
+      Object.keys(v).forEach(function (id) {
+        var p = v[id];
+        if (!p) return;
+        if (p.status === 'revogada') { delete porId[id]; return; }
+        if (!porId[id]) porId[id] = p;
+        else porId[id].status = p.status;
+      });
+      var final = Object.keys(porId).map(function (k) { return porId[k]; });
+      final.sort(function (a, b) { return String(b.atribuidoEm || '').localeCompare(String(a.atribuidoEm || '')); });
+      PRESCRICOES_BANCO = final;
+      PRESCRICOES_BANCO_CARREGADO = true;
+      return { ok: true, total: final.length, viaDireta: true };
+    }).catch(function () {
       PRESCRICOES_BANCO = lista;
       PRESCRICOES_BANCO_CARREGADO = true;
-      return { ok: true, total: lista.length };
+      return { ok: true, total: lista.length, viaDireta: false };
     });
   }).catch(function (e) {
     PRESCRICOES_BANCO_CARREGADO = true;
@@ -496,7 +535,143 @@ function registrarExecucao(uid, prescricaoId, refItem, registro) {
     series: registro.series || {}, atualizadoEm: new Date().toISOString() };
   try { localStorage.setItem(chaveExecucao(uid, prescricaoId), JSON.stringify(ex)); }
   catch (e) { return { ok: false, erros: ['não foi possível salvar neste aparelho'] }; }
+  /* Etapa 8-3: espelha o registro no banco sem bloquear o salvamento local.
+     Falha no banco (offline, regra) não desfaz o local — a sincronização
+     sobe o que faltou na próxima abertura (sincronizarExecucoesBanco83). */
+  try { registrarExecucaoBanco83(uid, prescricaoId, refItem, ex[refItem]); } catch (e) {}
   return { ok: true };
+}
+
+/* ---------- execução e medidas no banco (Etapa 8-3) ----------
+   Nós execucoes/{uid} e medidas/{uid}: as regras atuais já permitem
+   escrita SÓ pelo próprio aluno e leitura própria + admin — nenhuma
+   mudança de regra. O aluno nunca escreve em prescricoes/ nem em
+   conteudo/; o admin nunca escreve aqui (só lê, na visão do aluno). */
+function validarRegistroExecucao83(reg) {
+  var r = reg || {};
+  var carga = String(r.cargaUsada || '').slice(0, 40);
+  var obs = String(r.observacao || '').slice(0, 200);
+  var rpe = String(r.rpe || '').trim();
+  if (rpe !== '' && !/^(10|[0-9])([.,][0-9])?$/.test(rpe)) return { ok: false, erros: ['RPE inválido (0–10)'] };
+  var series = {};
+  Object.keys(r.series || {}).forEach(function (n) {
+    var s = r.series[n] || {};
+    series[n] = { feito: !!s.feito, cargaUsada: String(s.cargaUsada || '').slice(0, 40), rpe: String(s.rpe || '').slice(0, 6) };
+  });
+  return { ok: true, reg: { feito: !!r.feito, cargaUsada: carga, rpe: rpe, observacao: obs, series: series, atualizadoEm: r.atualizadoEm || new Date().toISOString() } };
+}
+function validarMedida83(m) {
+  var d = m || {};
+  var data = String(d.data || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return { ok: false, erros: ['data inválida'] };
+  return { ok: true, reg: { data: data, pesoKg: String(d.pesoKg || '').slice(0, 12), cinturaCm: String(d.cinturaCm || '').slice(0, 12), observacao: String(d.observacao || '').slice(0, 200), registradoEm: d.registradoEm || new Date().toISOString() } };
+}
+function registrarExecucaoBanco83(uid, prescId, ref, reg) {
+  if (!uid || uid === 'anonimo' || !prescId || !ref || !bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível'] });
+  var v = validarRegistroExecucao83(reg);
+  if (!v.ok) return Promise.resolve(v);
+  return DB('execucoes/' + uid + '/' + prescId + '/' + ref).set(v.reg)
+    .then(function () { return { ok: true }; })
+    .catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+/* Sobe os registros locais existentes para o banco, sem duplicar: só o que
+   falta no banco ou é mais novo que o que está lá (por atualizadoEm). Não
+   apaga nada do local — o local continua como cópia/offline. */
+function sincronizarExecucoesBanco83(uid) {
+  if (!uid || uid === 'anonimo' || !bancoDisponivel()) return Promise.resolve({ ok: false, total: 0, erros: ['banco indisponível'] });
+  var chaves = [];
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('ts_execucao_' + uid + '_') === 0) chaves.push(k);
+    }
+  } catch (e) { return Promise.resolve({ ok: false, total: 0, erros: ['não foi possível ler os registros locais'] }); }
+  if (!chaves.length) return Promise.resolve({ ok: true, total: 0 });
+  return DB('execucoes/' + uid).once('value').then(function (s) {
+    var noBanco = s.val() || {};
+    var up = {}, n = 0;
+    chaves.forEach(function (k) {
+      var prescId = k.slice(('ts_execucao_' + uid + '_').length);
+      var local = lerExecucao(uid, prescId);
+      Object.keys(local).forEach(function (ref) {
+        var atual = (noBanco[prescId] || {})[ref];
+        if (atual && String(atual.atualizadoEm || '') >= String((local[ref] || {}).atualizadoEm || '')) return;
+        var v = validarRegistroExecucao83(local[ref]);
+        if (!v.ok) return;
+        up[prescId + '/' + ref] = v.reg; n++;
+      });
+    });
+    if (!n) return { ok: true, total: 0 };
+    return DB('execucoes/' + uid).update(up).then(function () { return { ok: true, total: n }; });
+  }).catch(function (e) { return { ok: false, total: 0, erros: [String(e && e.message || e)] }; });
+}
+/* Lê a execução do banco e mescla com o local: o banco vence por ref quando
+   é mais novo; sem banco (offline/regra), o local vale sozinho. */
+function carregarExecucaoBanco83(uid, prescId) {
+  if (!uid || uid === 'anonimo' || !prescId || !bancoDisponivel()) return Promise.resolve({ ok: false, total: 0, erros: ['banco indisponível'] });
+  return DB('execucoes/' + uid + '/' + prescId).once('value').then(function (s) {
+    var doBanco = s.val() || {};
+    var local = lerExecucao(uid, prescId);
+    var mesclado = JSON.parse(JSON.stringify(local));
+    var n = 0;
+    Object.keys(doBanco).forEach(function (ref) {
+      var b = doBanco[ref] || {}, l = local[ref] || {};
+      if (!l.atualizadoEm || String(b.atualizadoEm || '') >= String(l.atualizadoEm || '')) { mesclado[ref] = b; n++; }
+    });
+    try { localStorage.setItem(chaveExecucao(uid, prescId), JSON.stringify(mesclado)); } catch (e) {}
+    return { ok: true, total: n };
+  }).catch(function (e) { return { ok: false, total: 0, erros: [String(e && e.message || e)] }; });
+}
+/* Medidas: mesma lógica — sobe as locais que faltam no banco (dedupe por
+   registradoEm + data + peso + cintura) e lê do banco com fallback local. */
+function registrarMedidaBanco83(uid, medida) {
+  if (!uid || uid === 'anonimo' || !bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível'] });
+  var v = validarMedida83(medida);
+  if (!v.ok) return Promise.resolve(v);
+  return DB('medidas/' + uid).push(v.reg)
+    .then(function () { return { ok: true }; })
+    .catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+function chaveMedidaDedupe83(m) { return [m.registradoEm || '', m.data || '', m.pesoKg || '', m.cinturaCm || ''].join('|'); }
+function sincronizarMedidasBanco83(uid) {
+  if (!uid || uid === 'anonimo' || !bancoDisponivel()) return Promise.resolve({ ok: false, total: 0, erros: ['banco indisponível'] });
+  var locais = [];
+  try { locais = JSON.parse(localStorage.getItem('ts_medidas_' + uid) || '[]'); } catch (e) { locais = []; }
+  if (!Array.isArray(locais) || !locais.length) return Promise.resolve({ ok: true, total: 0 });
+  return DB('medidas/' + uid).once('value').then(function (s) {
+    var noBanco = s.val() || {};
+    var vistos = {};
+    Object.keys(noBanco).forEach(function (k) { vistos[chaveMedidaDedupe83(noBanco[k] || {})] = true; });
+    var n = 0, jobs = [];
+    locais.forEach(function (m) {
+      var v = validarMedida83(m);
+      if (!v.ok) return;
+      if (vistos[chaveMedidaDedupe83(v.reg)]) return;
+      vistos[chaveMedidaDedupe83(v.reg)] = true; n++;
+      jobs.push(DB('medidas/' + uid).push(v.reg));
+    });
+    if (!jobs.length) return { ok: true, total: 0 };
+    return Promise.all(jobs).then(function () { return { ok: true, total: n }; });
+  }).catch(function (e) { return { ok: false, total: 0, erros: [String(e && e.message || e)] }; });
+}
+function carregarMedidasBanco83(uid) {
+  if (!uid || uid === 'anonimo' || !bancoDisponivel()) return Promise.resolve({ ok: false, total: 0, erros: ['banco indisponível'] });
+  return DB('medidas/' + uid).once('value').then(function (s) {
+    var doBanco = s.val() || {};
+    var lista = Object.keys(doBanco).map(function (k) { return doBanco[k]; }).filter(function (m) { return m && validarMedida83(m).ok; });
+    var locais = [];
+    try { locais = JSON.parse(localStorage.getItem('ts_medidas_' + uid) || '[]'); } catch (e) { locais = []; }
+    if (!Array.isArray(locais)) locais = [];
+    var vistos = {}, mesclado = [];
+    lista.concat(locais).forEach(function (m) {
+      var chave = chaveMedidaDedupe83(m);
+      if (vistos[chave]) return;
+      vistos[chave] = true; mesclado.push(m);
+    });
+    mesclado.sort(function (a, b) { return String(a.data || '').localeCompare(String(b.data || '')); });
+    try { localStorage.setItem('ts_medidas_' + uid, JSON.stringify(mesclado)); } catch (e) {}
+    return { ok: true, total: lista.length };
+  }).catch(function (e) { return { ok: false, total: 0, erros: [String(e && e.message || e)] }; });
 }
 function uidAtualMontagem() {
   try {
@@ -566,7 +741,7 @@ function treinoAtribuidoHTML(presc, treino, execucao) {
     });
   });
   h += '<div class="bar"><i style="width:' + (total ? Math.round(feitos / total * 100) : 0) + '%"></i></div>' +
-    '<p class="n">' + feitos + ' de ' + total + ' exercícios registrados (salvo neste aparelho)</p></div>';
+    '<p class="n">' + feitos + ' de ' + total + ' exercícios registrados (salvo no banco, com cópia neste aparelho)</p></div>';
   return h;
 }
 
@@ -591,7 +766,7 @@ function renderTreinosAluno() {
   });
   var h = '<h2 style="margin-top:26px">Meus treinos (montagem estruturada)</h2>' +
     '<p class="n">Versão estruturada dos treinos: semanas, sessões, blocos com método e itens. ' +
-    'A prescrição é somente leitura; o registro de execução fica salvo neste aparelho. ' +
+    'A prescrição é somente leitura; o registro de execução fica salvo no banco (execucoes/{uid}, com cópia neste aparelho). ' +
     'Treinos atribuídos pelo treinador aparecem aqui direto do banco (só você lê a sua atribuição).</p>';
   if (!atribuicoes.length && !modelosAcesso.length) {
     h += '<p class="n">Nenhum treino estruturado atribuído ainda. Os programas liberados para você aparecem aqui com a versão estruturada (modelo v1) quando houver.</p>';
@@ -670,6 +845,14 @@ function mostrarTreinoAtribuido(presc, treino) {
   var uid = uidAtualMontagem();
   var ex = lerExecucao(uid, presc.id);
   box.innerHTML = treinoAtribuidoHTML(presc, treino, ex);
+  /* Etapa 8-3: busca a execução do banco (outro aparelho, ou registro
+     anterior) e redesenha se chegou algo mais novo; sem banco, o local
+     vale sozinho. */
+  if (typeof carregarExecucaoBanco83 === 'function') {
+    carregarExecucaoBanco83(uid, presc.id).then(function (r) {
+      if (r.ok && r.total) mostrarTreinoAtribuido(presc, treino);
+    });
+  }
   var voltar = box.querySelector('[data-voltar-treinos]');
   if (voltar) voltar.onclick = function (ev) { ev.preventDefault(); box.innerHTML = ''; box.scrollIntoView({ behavior: 'smooth' }); };
   Array.prototype.forEach.call(box.querySelectorAll('[data-salvar-exec]'), function (btn) {
