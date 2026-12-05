@@ -17,3 +17,10 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `metodos.md` — ficha editorial: os 16 métodos, campos, pendências M-1–M-4
 - `img/capas-metodos/*.svg` — 16 capas tipográficas (status `a validar`)
 - `docs/validacao-etapa-3.md` — 122/122 verificações
+
+## Documentação (Etapa 4 — Biblioteca de exercícios)
+
+- `exercicios.json` — os 106 exercícios de `videos.json`, nomes exatos; 40 com vídeo pesquisado (todos `pendente`), 66 sem vídeo; classificação "não confirmado" / "a validar pelo Jeronimo", sem nada inventado
+- `biblioteca.js` — busca e filtros (grupo muscular, equipamento, nível, status de vídeo), ficha de detalhe (`#exercicio-{id}`), `videoAprovadoEx()` (só embed youtube-nocookie se aprovado, rejeitando `/shorts/`), `linkFichaExercicio()`
+- `exercicios.md` — ficha editorial: os 106 exercícios com status, reconciliação de 2 nomes, arquivos não tocados, pendências E-1–E-6
+- `docs/validacao-etapa-4.md` — verificações da Etapa 4
