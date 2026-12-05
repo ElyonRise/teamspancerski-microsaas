@@ -1,5 +1,5 @@
-/* Montagem de treinos — Team Spancerski (v11)
-   Editor estruturado de treinos (Etapa 5):
+/* Montagem de treinos — Team Spancerski (v12)
+   Editor estruturado de treinos (Etapas 5 + 8-1):
      Programa -> semanas -> sessões (A/B/C) -> blocos (metodoId explícito,
      um dos 16) -> itens de exercício (exercicioId da biblioteca da Etapa 4).
    - metodoId é CAMPO EXPLÍCITO. A detecção por regex (metId(), de
@@ -10,16 +10,37 @@
      nascem VAZIOS — nunca preenchidos por inferência.
    - Versionamento: cada salvamento gera uma versão; a atribuição aponta
      para UMA versão; o aluno vê a versão atribuída.
-   - Atribuição: individual ou em lote. Nesta fase a atribuição é um
-     RASCUNHO LOCAL (localStorage) + trecho JSON versionado para o PR — a
-     escrita de prescricoes/ no Realtime Database é a migração da Etapa 6
-     (database.rules.json NÃO muda aqui). Nada neste arquivo escreve no
-     banco: não há nenhuma chamada a firebase.database().
+   - ETAPA 8-1 — ESCRITA REAL NO BANCO (database.rules.json NÃO muda):
+     o admin salva o treino em conteudo/treino-estruturado-{id} (+ índice
+     em conteudo/treino-estruturado-indice/{id}) e atribui escrevendo
+     prescricoes/{uid}/{id} (registro canônico, só admin) + um espelho da
+     versão atribuída em conteudo/{prescId} + a concessão
+     acessosUid/{uid}/{prescId} = true, que é o que torna o espelho
+     legível por aquele aluno — e só por ele — com as regras atuais
+     (prescricoes/ hoje é só-admin, então o aluno NÃO lê prescricoes/
+     direto; a leitura direta pelo próprio aluno é a mudança de regra
+     da Etapa 3 desta Etapa 8, junto com o guia de publicação).
+     Por que conteudo/? É o único nó que o aluno já lê por concessão
+     (acessosUid) e que o admin já escreve; o nó treinos/ não existe nas
+     regras e seria negado por padrão. O prefixo treino-estruturado-
+     evita colisão com os ids de produto em conteudo/; o espelho usa o
+     próprio prescId (prefixo presc-), que nunca é id de produto.
+     treinos.json continua como fallback/leitura atual: modelos do banco
+     com versão maior que a do arquivo sobrescrevem o modelo local na
+     aba t9; nada é apagado do arquivo.
+   - Atribuição: individual ou em lote. O rascunho local (localStorage)
+     + trecho JSON versionado CONTINUAM existindo como exportação e
+     fallback, mas o botão principal agora é "Salvar no banco" e a
+     atribuição escreve de verdade (atribuirTreinoBanco).
    - Execução (aluno): feito, carga usada, RPE e observação por
      série/exercício, guardados SÓ neste aparelho (localStorage, mesmo
      padrão da Etapa 2). A PRESCRIÇÃO É SOMENTE LEITURA para o aluno: o
      aluno nunca edita a prescrição — registrarExecucao() só escreve nas
      chaves ts_execucao_* e nunca toca no treino.
+   - Auditoria: cada ação (criar/editar/duplicar/versionar/atribuir/
+     revogar/salvar-no-banco) é registrada em auditoria/ no banco
+     (só admin lê/escreve, regras já permitem) E no log local da t12
+     (auditarAdmin), que continua existindo.
    - Os 10 módulos para mulheres entram como programas-modelo v1 em
      treinos.json (origem 'modulos-mulheres'), com exercícios, métodos e
      vídeos pendentes herdados de modulos-mulheres.json. */
@@ -36,6 +57,10 @@ function carregarTreinos() {
       TREINOS.forEach(function (t) { TREINOS_MAP[t.id] = t; });
       if (typeof renderListaTreinosAdmin === 'function') renderListaTreinosAdmin();
       if (typeof renderTreinosAluno === 'function') renderTreinosAluno();
+      /* Etapa 8-1: na aba t9 do admin, modelos salvos no banco com versão
+         maior que a do arquivo sobrescrevem o modelo local (o arquivo
+         continua como fallback). Só roda onde existe a lista da t9. */
+      if (typeof mesclarModelosBanco === 'function') mesclarModelosBanco();
       return TREINOS;
     })
     .catch(function () { TREINOS = []; TREINOS_MAP = {}; });
@@ -148,9 +173,11 @@ function novaVersao(t, autor) {
 }
 
 /* ---------- atribuição (rascunho local + trecho versionado) ----------
-   Nesta fase NÃO escreve no Realtime Database (Etapa 6). Gera as
-   prescrições como objetos + trecho JSON para o PR, e guarda um rascunho
-   local no aparelho do admin. A prescrição aponta para treinoId+versão. */
+   Mantida como exportação/fallback: gera as prescrições como objetos +
+   trecho JSON para o PR e guarda um rascunho local no aparelho do admin.
+   A atribuição REAL no banco é atribuirTreinoBanco() (Etapa 8-1), que
+   chama esta função depois de escrever — os ids são os mesmos
+   (idPrescricao). A prescrição aponta para treinoId+versão. */
 function atribuirTreino(treinoId, versao, alunoUids, atribuidoPor) {
   var t = TREINOS_MAP[treinoId];
   if (!t) return { ok: false, erros: ['treino não encontrado: ' + treinoId] };
@@ -174,13 +201,263 @@ function atribuirTreino(treinoId, versao, alunoUids, atribuidoPor) {
   } catch (e) {}
   return { ok: true, prescricoes: prescricoes };
 }
+/* ---------- camada de banco — Etapa 8-1 (escrita real) ----------
+   Nós usados (database.rules.json NÃO muda nesta etapa):
+   - conteudo/treino-estruturado-{id}: modelo do treino (admin escreve;
+     aluno não tem concessão para esta chave, então não lê).
+   - conteudo/treino-estruturado-indice/{id}: {versao, salvoEm, salvoPor,
+     titulo} — índice barato para a aba t9 saber o que está no banco sem
+     ler todos os modelos.
+   - prescricoes/{uid}/{id}: registro canônico da atribuição (só admin
+     lê/escreve, pelas regras atuais).
+   - conteudo/{prescId}: espelho da versão atribuída (presc + treino sem
+     historicoVersoes) — o que o aluno lê.
+   - acessosUid/{uid}/{prescId} = true: concessão que torna o espelho
+     legível por aquele aluno, e só por ele (a regra de conteudo/$p exige
+     a concessão; outro aluno não tem a chave, então a leitura é negada).
+   - auditoria/: um registro por ação (só admin lê/escreve).
+   O nó treinos/ NÃO é usado: não existe nas regras e seria negado.
+   Revogar = status 'revogada' em prescricoes/ + espelho e concessão
+   apagados (null); o registro em prescricoes/ fica, para auditoria. */
+var MODELO_BANCO_PREFIXO = 'treino-estruturado-';
+var INDICE_MODELOS_BANCO = 'treino-estruturado-indice';
+var TREINOS_BANCO = {};
+var PRESCRICOES_BANCO = [];
+var PRESCRICOES_BANCO_TREINOS = {};
+var PRESCRICOES_BANCO_CARREGADO = false;
+
+function bancoDisponivel() {
+  try { return typeof firebase !== 'undefined' && firebase.database && typeof DB === 'function'; }
+  catch (e) { return false; }
+}
+function DBRaiz() { return firebase.database().ref(); }
+function chaveModeloBanco(treinoId) { return MODELO_BANCO_PREFIXO + treinoId; }
+function idPrescricao(treinoId, versao, uid) {
+  return 'presc-' + treinoId + '-v' + versao + '-' + String(uid || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 12);
+}
+function carimboBanco() {
+  try { return firebase.database.ServerValue.TIMESTAMP; } catch (e) { return Date.now(); }
+}
+function emailAdminBanco() {
+  try {
+    if (typeof firebase !== 'undefined' && firebase.auth().currentUser) return firebase.auth().currentUser.email || firebase.auth().currentUser.uid || '';
+  } catch (e) {}
+  return '';
+}
+/* Auditoria no banco (só admin lê/escreve). Falha de auditoria nunca
+   bloqueia a ação principal: resolve {ok:false} e segue. */
+function auditarBanco(acao, detalhe, extra) {
+  if (!bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível'] });
+  var reg = { em: carimboBanco(), por: emailAdminBanco(), acao: acao, detalhe: detalhe || '' };
+  if (extra) Object.keys(extra).forEach(function (k) { reg[k] = extra[k]; });
+  return DB('auditoria').push(reg).then(function () { return { ok: true }; })
+    .catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+/* Salva o treino no banco (modelo + índice, numa única atualização
+   multi-caminho) e registra em auditoria/. Atualiza TREINOS/TREINOS_MAP
+   para a lista da t9 refletir o que foi salvo. */
+function salvarTreinoBanco(t, autor) {
+  var v = validarTreino(t);
+  if (!v.ok) return Promise.resolve({ ok: false, erros: v.erros });
+  if (!bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível (Firebase não carregado)'] });
+  var c = contarTreino(t);
+  t.totalBlocos = c.blocos; t.totalItens = c.itens;
+  var agora = new Date().toISOString();
+  var copia = JSON.parse(JSON.stringify(t));
+  copia.salvoNoBancoEm = agora; copia.salvoNoBancoPor = autor || '';
+  var up = {};
+  up['conteudo/' + chaveModeloBanco(t.id)] = copia;
+  up['conteudo/' + INDICE_MODELOS_BANCO + '/' + t.id] = { versao: t.versao, salvoEm: agora, salvoPor: autor || '', titulo: t.titulo || t.id };
+  return DBRaiz().update(up).then(function () {
+    TREINOS_MAP[t.id] = JSON.parse(JSON.stringify(t));
+    var i = -1;
+    for (var k = 0; k < TREINOS.length; k++) if (TREINOS[k].id === t.id) i = k;
+    if (i >= 0) TREINOS[i] = TREINOS_MAP[t.id]; else TREINOS.push(TREINOS_MAP[t.id]);
+    TREINOS_BANCO[t.id] = { versao: t.versao, salvoEm: agora, salvoPor: autor || '' };
+    return auditarBanco('treino.salvo-banco', t.id + ' v' + t.versao, { treinoId: t.id, versao: t.versao })
+      .then(function () { return { ok: true, versao: t.versao }; });
+  }).catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+/* Na aba t9 do admin, modelos do banco com versão maior que a do arquivo
+   sobrescrevem o modelo local. Só roda onde existe a lista da t9 (#mm9):
+   na Área do aluno a leitura do índice seria negada (sem concessão) e é
+   desnecessária — o aluno lê o treino pelo espelho da prescrição. */
+function mesclarModelosBanco() {
+  if (!bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível'] });
+  try { if (!document.getElementById('mm9')) return Promise.resolve({ ok: false, erros: ['fora da aba t9'] }); }
+  catch (e) { return Promise.resolve({ ok: false, erros: ['sem DOM'] }); }
+  return DB('conteudo/' + INDICE_MODELOS_BANCO).once('value').then(function (s) {
+    var indice = s.val() || {};
+    TREINOS_BANCO = indice;
+    var paraBuscar = Object.keys(indice).filter(function (id) {
+      var local = TREINOS_MAP[id];
+      return !local || (indice[id].versao || 0) > (local.versao || 0);
+    });
+    if (!paraBuscar.length) {
+      if (typeof renderListaTreinosAdmin === 'function') renderListaTreinosAdmin();
+      return { ok: true, atualizados: 0 };
+    }
+    return Promise.all(paraBuscar.map(function (id) {
+      return DB('conteudo/' + chaveModeloBanco(id)).once('value')
+        .then(function (s2) { return { id: id, treino: s2.val() }; })
+        .catch(function () { return { id: id, treino: null }; });
+    })).then(function (res) {
+      var n = 0;
+      res.forEach(function (r) {
+        if (!r.treino || !validarTreino(r.treino).ok) return;
+        r.treino.fonteBanco = true;
+        TREINOS_MAP[r.id] = r.treino;
+        var i = -1;
+        for (var k = 0; k < TREINOS.length; k++) if (TREINOS[k].id === r.id) i = k;
+        if (i >= 0) TREINOS[i] = r.treino; else TREINOS.push(r.treino);
+        n++;
+      });
+      if (typeof renderListaTreinosAdmin === 'function') renderListaTreinosAdmin();
+      return { ok: true, atualizados: n };
+    });
+  }).catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+/* Resolve e-mail -> uid lendo users/ (só o admin lê users/). O aluno só
+   existe em users/ depois de entrar ao menos uma vez; sem perfil, a
+   atribuição pelo banco não é possível e a linha volta no erro. */
+function resolverAlunoPorEmail(email) {
+  if (!bancoDisponivel()) return Promise.resolve(null);
+  var alvo = String(email || '').trim().toLowerCase();
+  return DB('users').once('value').then(function (s) {
+    var v = s.val() || {}, achado = null;
+    Object.keys(v).forEach(function (uid) {
+      if (String((v[uid] || {}).email || '').toLowerCase() === alvo) achado = uid;
+    });
+    return achado;
+  }).catch(function () { return null; });
+}
+/* Atribuição real no banco, individual ou em lote. Escreve, por aluno,
+   prescricoes/{uid}/{id} + espelho em conteudo/{id} + concessão em
+   acessosUid/{uid}/{id}, tudo numa única atualização multi-caminho, e
+   registra cada atribuição em auditoria/. Mantém o rascunho local +
+   trecho JSON (atribuirTreino) como exportação/fallback. Retorna
+   {ok, prescricoes, erros}: erros de resolução não cancelam os acertos. */
+function atribuirTreinoBanco(treinoId, versao, entradas, atribuidoPor) {
+  var t = TREINOS_MAP[treinoId];
+  if (!t) return Promise.resolve({ ok: false, erros: ['treino não encontrado: ' + treinoId] });
+  if (t.versao !== versao) return Promise.resolve({ ok: false, erros: ['versão ' + versao + ' não é a atual do treino (atual: ' + t.versao + ')'] });
+  if (!bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível (Firebase não carregado)'] });
+  var linhas = (entradas || []).map(function (e) { return String(e || '').trim(); }).filter(Boolean);
+  if (!linhas.length) return Promise.resolve({ ok: false, erros: ['informe ao menos um aluno (uid ou e-mail)'] });
+  var agora = new Date().toISOString();
+  var resolucoes = linhas.map(function (linha) {
+    if (linha.indexOf('@') < 0) return Promise.resolve({ entrada: linha, uid: linha, email: '' });
+    return resolverAlunoPorEmail(linha).then(function (uid) { return { entrada: linha, uid: uid, email: linha }; });
+  });
+  return Promise.all(resolucoes).then(function (resolvidos) {
+    var ok = resolvidos.filter(function (r) { return !!r.uid; });
+    var erros = resolvidos.filter(function (r) { return !r.uid; })
+      .map(function (r) { return 'aluno não encontrado em users/: ' + r.entrada + ' (o aluno precisa ter entrado ao menos uma vez)'; });
+    if (!ok.length) return { ok: false, erros: erros.length ? erros : ['nenhum aluno resolvido'] };
+    /* Instantâneo da versão atribuída, sem o histórico de versões (o
+       histórico fica no modelo; o espelho é o que o aluno lê). */
+    var snap = JSON.parse(JSON.stringify(t));
+    delete snap.historicoVersoes;
+    var up = {}, prescs = [];
+    ok.forEach(function (r) {
+      var presc = { id: idPrescricao(treinoId, versao, r.uid), treinoId: treinoId, versao: versao,
+        alunoUid: r.uid, alunoEmail: r.email || '', atribuidoPor: atribuidoPor || '',
+        atribuidoEm: agora, status: 'ativa' };
+      prescs.push(presc);
+      up['prescricoes/' + r.uid + '/' + presc.id] = presc;
+      up['conteudo/' + presc.id] = { presc: presc, treino: snap };
+      up['acessosUid/' + r.uid + '/' + presc.id] = true;
+    });
+    return DBRaiz().update(up).then(function () {
+      try { atribuirTreino(treinoId, versao, ok.map(function (r) { return r.uid; }), atribuidoPor); } catch (e) {}
+      var jobs = prescs.map(function (p) {
+        return auditarBanco('treino.atribuido-banco', p.treinoId + ' v' + p.versao + ' → ' + (p.alunoEmail || p.alunoUid),
+          { treinoId: p.treinoId, versao: p.versao, alunoUid: p.alunoUid, prescId: p.id });
+      });
+      return Promise.all(jobs).then(function () { return { ok: true, prescricoes: prescs, erros: erros }; });
+    }).catch(function (e) { return { ok: false, prescricoes: [], erros: erros.concat([String(e && e.message || e)]) }; });
+  });
+}
+/* Revoga: marca 'revogada' em prescricoes/ e apaga espelho + concessão —
+   o aluno deixa de ver o treino. O registro em prescricoes/ fica, para
+   auditoria. */
+function revogarAtribuicaoBanco(presc) {
+  if (!presc || !presc.id || !presc.alunoUid) return Promise.resolve({ ok: false, erros: ['prescrição inválida'] });
+  if (!bancoDisponivel()) return Promise.resolve({ ok: false, erros: ['banco indisponível'] });
+  var up = {};
+  up['prescricoes/' + presc.alunoUid + '/' + presc.id + '/status'] = 'revogada';
+  up['conteudo/' + presc.id] = null;
+  up['acessosUid/' + presc.alunoUid + '/' + presc.id] = null;
+  return DBRaiz().update(up).then(function () {
+    return auditarBanco('treino.atribuicao-revogada', presc.treinoId + ' v' + presc.versao + ' → ' + (presc.alunoEmail || presc.alunoUid),
+      { treinoId: presc.treinoId, versao: presc.versao, alunoUid: presc.alunoUid, prescId: presc.id })
+      .then(function () { return { ok: true }; });
+  }).catch(function (e) { return { ok: false, erros: [String(e && e.message || e)] }; });
+}
+/* Lista as prescrições do banco (só admin lê prescricoes/), opcionalmente
+   filtradas por treino. Volume pequeno (um registro por atribuição). */
+function listarPrescricoesBanco(treinoId) {
+  if (!bancoDisponivel()) return Promise.resolve([]);
+  return DB('prescricoes').once('value').then(function (s) {
+    var v = s.val() || {}, lista = [];
+    Object.keys(v).forEach(function (uid) {
+      Object.keys(v[uid] || {}).forEach(function (id) {
+        var p = v[uid][id];
+        if (p && (!treinoId || p.treinoId === treinoId)) lista.push(p);
+      });
+    });
+    lista.sort(function (a, b) { return String(b.atribuidoEm || '').localeCompare(String(a.atribuidoEm || '')); });
+    return lista;
+  }).catch(function () { return []; });
+}
+/* ---------- leitura do aluno a partir do banco (Etapa 8-1) ----------
+   O aluno lê SÓ as suas concessões em acessosUid/{uid} e, para cada chave
+   presc-*, o espelho em conteudo/{chave}. Nunca lê prescricoes/ (a regra
+   atual negaria) nem a chave de outro aluno. Enquanto a regra nova de
+   prescricoes/ não estiver publicada (Etapa 3 desta Etapa 8), este é o
+   caminho pelo qual a atribuição aparece na Área do aluno. */
+function carregarPrescricoesBanco(uid) {
+  if (!uid || !bancoDisponivel()) return Promise.resolve({ ok: false, total: 0, erros: ['banco indisponível'] });
+  return DB('acessosUid/' + uid).once('value').then(function (s) {
+    var mapa = s.val() || {};
+    var chaves = Object.keys(mapa).filter(function (k) { return mapa[k] === true && k.indexOf('presc-') === 0; });
+    if (!chaves.length) { PRESCRICOES_BANCO = []; PRESCRICOES_BANCO_CARREGADO = true; return { ok: true, total: 0 }; }
+    return Promise.all(chaves.map(function (k) {
+      return DB('conteudo/' + k).once('value').then(function (s2) { return s2.val(); }).catch(function () { return null; });
+    })).then(function (espelhos) {
+      var lista = [];
+      espelhos.forEach(function (e) {
+        if (!e || !e.presc || !e.treino) return;
+        if (e.presc.status === 'revogada') return;
+        lista.push(e.presc);
+        PRESCRICOES_BANCO_TREINOS[e.presc.id] = e.treino;
+      });
+      PRESCRICOES_BANCO = lista;
+      PRESCRICOES_BANCO_CARREGADO = true;
+      return { ok: true, total: lista.length };
+    });
+  }).catch(function (e) {
+    PRESCRICOES_BANCO_CARREGADO = true;
+    return { ok: false, total: 0, erros: [String(e && e.message || e)] };
+  });
+}
+function lerPrescricoesBancoCache() { return PRESCRICOES_BANCO.slice(); }
+/* Treino de uma prescrição: instantâneo do espelho do banco quando houver,
+   senão o modelo de treinos.json (fallback). */
+function treinoDePresc(presc) {
+  if (!presc) return null;
+  if (PRESCRICOES_BANCO_TREINOS[presc.id]) return PRESCRICOES_BANCO_TREINOS[presc.id];
+  return TREINOS_MAP[presc.treinoId] || null;
+}
+
 function gerarTrechoTreino(t) {
   var v = validarTreino(t);
   if (!v.ok) return { ok: false, erros: v.erros };
   return { ok: true, trecho: JSON.stringify(t, null, 1) };
 }
-/* O aluno importa a atribuição no próprio aparelho (rascunho local até a
-   migração para o servidor na Etapa 6): cola o trecho gerado pelo admin. */
+/* O aluno importa a atribuição no próprio aparelho (fallback local da
+   Etapa 8-1: a atribuição pelo banco não precisa disto): cola o trecho
+   gerado pelo admin. */
 function importarAtribuicaoAluno(trechoJson, uid) {
   var p;
   try { p = JSON.parse(trechoJson); } catch (e) { return { ok: false, erros: ['trecho inválido: ' + e.message] }; }
@@ -299,6 +576,15 @@ function renderTreinosAluno() {
   if (!box) return;
   var uid = uidAtualMontagem();
   var atribuicoes = lerAtribuicoesAluno(uid);
+  /* Etapa 8-1: prescrições do banco (espelhos em conteudo/) entram junto
+     com as locais; o banco vence em caso de mesmo id. */
+  var doBanco = lerPrescricoesBancoCache();
+  if (doBanco.length) {
+    var vistos = {};
+    atribuicoes.forEach(function (p) { vistos[p.id] = p; });
+    doBanco.forEach(function (p) { vistos[p.id] = p; });
+    atribuicoes = Object.keys(vistos).map(function (k) { return vistos[k]; });
+  }
   var meus = window.MEUS_IDS || [];
   var modelosAcesso = TREINOS.filter(function (t) {
     return t.origem === 'previa' && meus.indexOf(t.id) >= 0;
@@ -306,13 +592,13 @@ function renderTreinosAluno() {
   var h = '<h2 style="margin-top:26px">Meus treinos (montagem estruturada)</h2>' +
     '<p class="n">Versão estruturada dos treinos: semanas, sessões, blocos com método e itens. ' +
     'A prescrição é somente leitura; o registro de execução fica salvo neste aparelho. ' +
-    'Atribuições individuais chegam por trecho gerado pelo treinador (migração para o servidor na Etapa 6).</p>';
+    'Treinos atribuídos pelo treinador aparecem aqui direto do banco (só você lê a sua atribuição).</p>';
   if (!atribuicoes.length && !modelosAcesso.length) {
     h += '<p class="n">Nenhum treino estruturado atribuído ainda. Os programas liberados para você aparecem aqui com a versão estruturada (modelo v1) quando houver.</p>';
   }
   if (atribuicoes.length) {
     h += '<h3>Atribuídos a você</h3><div class="pgs">' + atribuicoes.map(function (p) {
-      var t = TREINOS_MAP[p.treinoId];
+      var t = treinoDePresc(p);
       return '<div class="pgc"><div class="bd3"><span class="tg g">versão ' + esc(String(p.versao)) + '</span>' +
         '<h3 style="margin:4px 0">' + esc(t ? (t.titulo !== 'a validar pelo Jeronimo' ? t.titulo : t.id) : p.treinoId) + '</h3>' +
         '<small class="n">atribuído em ' + esc((p.atribuidoEm || '').slice(0, 10)) + ' · ' + esc(p.status || '') + '</small>' +
@@ -328,11 +614,22 @@ function renderTreinosAluno() {
     }).join('') + '</div>';
   }
   h += '<details style="margin-top:10px"><summary class="n" style="cursor:pointer">Receber atribuição por trecho (rascunho local)</summary>' +
-    '<p class="n">Cole o trecho JSON gerado pelo treinador na aba Montagem do painel. Ele fica salvo só neste aparelho até a migração para o servidor (Etapa 6).</p>' +
+    '<p class="n">Cole o trecho JSON gerado pelo treinador na aba Montagem do painel. Ele fica salvo só neste aparelho (fallback — a atribuição pelo banco não precisa disto).</p>' +
     '<textarea id="imp-presc" rows="4" placeholder=\'[{"id":"presc-...","treinoId":"...","versao":1,"alunoUid":"..."}]\'></textarea>' +
     '<button class="s" id="imp-presc-btn">Importar atribuição</button> <span class="n" id="imp-presc-msg"></span></details>' +
     '<div id="treino-atribuido-detalhe"></div>';
   box.innerHTML = h;
+  /* Etapa 8-1: busca as prescrições do banco uma vez por carregamento da
+     página e redesenha quando chegarem — sem elas, só o fallback local
+     aparece. Também redesenha o dashboard do aluno, que usa as mesmas
+     prescrições. */
+  if (!PRESCRICOES_BANCO_CARREGADO && typeof carregarPrescricoesBanco === 'function') {
+    PRESCRICOES_BANCO_CARREGADO = 'carregando';
+    carregarPrescricoesBanco(uid).then(function () {
+      renderTreinosAluno();
+      if (typeof renderDashAluno === 'function') { try { renderDashAluno(); } catch (e) {} }
+    });
+  }
   Array.prototype.forEach.call(box.querySelectorAll('[data-abrir-presc]'), function (b) {
     b.onclick = function () { abrirTreinoAtribuido(b.getAttribute('data-abrir-presc')); };
   });
@@ -353,10 +650,12 @@ function renderTreinosAluno() {
 
 function abrirTreinoAtribuido(prescId) {
   var uid = uidAtualMontagem();
-  var presc = lerAtribuicoesAluno(uid).filter(function (p) { return p.id === prescId; })[0];
+  var presc = null;
+  lerPrescricoesBancoCache().forEach(function (p) { if (p.id === prescId) presc = p; });
+  if (!presc) presc = lerAtribuicoesAluno(uid).filter(function (p) { return p.id === prescId; })[0];
   if (!presc) return;
-  var treino = TREINOS_MAP[presc.treinoId];
-  if (!treino) { alert('Treino ' + presc.treinoId + ' (versão ' + presc.versao + ') não encontrado em treinos.json.'); return; }
+  var treino = treinoDePresc(presc);
+  if (!treino) { alert('Treino ' + presc.treinoId + ' (versão ' + presc.versao + ') não encontrado — nem no banco nem em treinos.json. Fale com o treinador.'); return; }
   mostrarTreinoAtribuido(presc, treino);
 }
 function abrirTreinoModelo(t) {
