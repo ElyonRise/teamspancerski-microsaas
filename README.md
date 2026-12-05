@@ -24,3 +24,12 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `biblioteca.js` — busca e filtros (grupo muscular, equipamento, nível, status de vídeo), ficha de detalhe (`#exercicio-{id}`), `videoAprovadoEx()` (só embed youtube-nocookie se aprovado, rejeitando `/shorts/`), `linkFichaExercicio()`
 - `exercicios.md` — ficha editorial: os 106 exercícios com status, reconciliação de 2 nomes, arquivos não tocados, pendências E-1–E-6
 - `docs/validacao-etapa-4.md` — verificações da Etapa 4
+
+## Documentação (Etapa 5 — Montagem de treinos)
+
+- `treinos.json` — 54 programas-modelo v1 (44 de `previa.json` + 10 módulos para mulheres), todos em rascunho; semanas → sessões → blocos com `metodoId` explícito (migrado da regex `metId()`, que passa a ser só sugestão); os 668 itens de `previa.json` preservam o nome vazio (`exercicioId: null` — a validar pelo Jeronimo); campos novos nascem vazios
+- `montagem.js` — editor estruturado, `sugerirMetodoId()`, `validarTreino()`, `duplicarTreino()`, `novaVersao()` (cada salvamento gera versão; atribuição aponta para uma versão), `atribuirTreino()` (individual ou em lote; rascunho local + trecho JSON — a escrita de `prescricoes/` no banco é a Etapa 6), execução do aluno em localStorage com a prescrição somente leitura
+- `montagem.md` — documentação da montagem, regras de derivação da migração e pendências T-1–T-10
+- `admin.html` — aba `t9` "Montagem de treinos" (lista, editor estruturado, duplicar, nova versão, atribuir, gerar trecho; sem escrita no banco)
+- `cliente.html` — seção "Meus treinos (montagem estruturada)": versão atribuída em somente leitura + registro de execução (feito, carga, RPE, observação)
+- `docs/validacao-etapa-5.md` — verificações da Etapa 5
