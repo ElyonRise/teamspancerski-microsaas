@@ -51,6 +51,16 @@ Vitrine + quiz + captacao + area do aluno + admin + webhook de pagamento, tudo e
 - `montagem.md` — seção da Etapa 8-1, T-5 resolvida para t9, T-11 (regra de `prescricoes/` a publicar na Etapa 3 desta Etapa 8)
 - `docs/validacao-etapa-8-1.md` — 52/52 verificações com mock do RTDB; conteúdo ao vivo do RTDB nunca lido ("não confirmado"); sem teste em navegador nem atribuição real ainda
 
+## Documentação (Etapa 8 — Painel Admin Real, parte 2: t8, t7 e t6 salvam no banco)
+
+- `admin-banco.js` (novo, v12) — camada de banco das abas t6/t7/t8: `salvarExercicioBanco82()`, `salvarMetodoBanco82()`, `salvarModuloBanco82()`, `reverterOverrideBanco82()` (só o override, com `confirm()` + auditoria), `carregarOverridesBanco82()`, `lerAuditoriaBanco82()`, `mesclarComBanco82()`, `diffAntesDepois82()`; validação de vídeo (rejeita `/shorts/`) e de frases proibidas nos módulos (por palavra inteira); reusa `auditarBanco()` da Etapa 8-1; `database.rules.json` não muda
+- `biblioteca.js` (v12) e `metodos.js` (v12) — vitrine e Área do aluno leem `exercicios/` e `metodos/` no banco (leitura pública) e mesclam sobre o arquivo por id, com fallback ao arquivo; nome do exercício e `regra` do método sempre vêm do arquivo (o banco nunca recebe `regra`); ids fora do arquivo são ignorados
+- `mulheres.js` (v12) — mescla de `conteudo/modulos-mulheres/{id}` só com usuário autenticado; a vitrine anônima continua lendo `modulos-mulheres.json` até a mudança de regra da Etapa 3 (não existe nó `modulos-mulheres/` nas regras); avisos médicos dos módulos 8 e 9 e avisos de segurança imutáveis no painel; vídeos dos módulos seguem pendentes
+- `admin.html` — abas t8/t7/t6 escrevem no banco ("Salvar no banco", selo "no banco", antes/depois + quem fez); t8 registra quem aprovou o vídeo e quando (com confirmação de validação manual) e trava exercício novo (só por PR); t12 lista a auditoria do banco (últimas 50) além da lista local
+- `index.html`, `cliente.html`, `produto.html` — só o bump `mulheres.js`/`metodos.js`/`biblioteca.js` `?v=11` → `?v=12`; `montagem.js`/`dashboards.js` byte a byte idênticos aos da Etapa 8-1 (t9 intacto)
+- `exercicios.md`, `metodos.md`, `modulos-mulheres.md` — seção da Etapa 8-2 em cada um
+- `docs/validacao-etapa-8-2.md` — 115/115 verificações com mock do RTDB (inclui regressão 52/52 da Etapa 8-1); conteúdo ao vivo do RTDB nunca lido ("não confirmado"); sem teste em navegador nem edição real ainda
+
 ## Documentação (Etapa 7 — Testes, revisão e entrega)
 
 - `TESTES.md` — testes finais executados, resultados, falhas corrigidas e as que ficaram (validador 194/195 + smoke 56/56)
