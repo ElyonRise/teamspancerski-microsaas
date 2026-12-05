@@ -1,0 +1,270 @@
+{
+ "versao": 11,
+ "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29). A regra de cada método é copiada palavra por palavra de MT.",
+ "totalPlanejado": 33,
+ "definidos": 16,
+ "aDefinir": 17,
+ "nota": "Os 16 métodos abaixo são os únicos definidos no código hoje. Os 17 restantes para completar 33 serão definidos pelo Jeronimo (nome + regra); nenhum nome, regra ou conteúdo foi inventado nesta entrega. A regra integral nunca é editada pelo admin: mudanças passam por este arquivo num PR versionado.",
+ "metodos": [
+  {
+   "id": "aquecimento",
+   "nome": "Aquecimento",
+   "descricaoCurta": "Movimentos leves para aquecer articulações e músculos.",
+   "regra": "Movimentos leves para aquecer articulações e músculos. Faça sem pressa e sem carga pesada; o objetivo é preparar o corpo, não cansar.",
+   "objetivo": "Preparar o corpo para o treino, sem cansar",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "preparação — movimentos leves",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/aquecimento.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "alongamento",
+   "nome": "Alongamento e mobilidade",
+   "descricaoCurta": "Alongue até sentir tensão leve, nunca dor.",
+   "regra": "Alongue até sentir tensão leve, nunca dor. Respire fundo e devagar em cada posição e mantenha o tempo indicado.",
+   "objetivo": "Alongar até tensão leve, com respiração lenta",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "mobilidade — alongamento sustentado",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/alongamento.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "fluxo",
+   "nome": "Fluxo de mobilidade",
+   "descricaoCurta": "Sequência contínua guiada pela respiração: inspire ao abrir o movimento e solte o ar devagar ao aprofundar.",
+   "regra": "Sequência contínua guiada pela respiração: inspire ao abrir o movimento e solte o ar devagar ao aprofundar. Movimentos lentos, sem forçar a amplitude e sem dor.",
+   "objetivo": "Mover em sequência contínua guiada pela respiração",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "mobilidade — fluxo contínuo",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/fluxo.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "cardio",
+   "nome": "Cardio contínuo",
+   "descricaoCurta": "Mantenha um ritmo constante e moderado, em que você ainda consegue conversar.",
+   "regra": "Mantenha um ritmo constante e moderado, em que você ainda consegue conversar. Pare se sentir tontura ou mal-estar.",
+   "objetivo": "Manter ritmo constante e moderado",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "aeróbio contínuo",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/cardio.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "circuito",
+   "nome": "Circuito",
+   "descricaoCurta": "Faça os exercícios na ordem, um logo após o outro, sem parar.",
+   "regra": "Faça os exercícios na ordem, um logo após o outro, sem parar. Ao terminar o último, descanse {r} segundos e recomece do primeiro, até completar {v} voltas. Se precisar, reduza o ritmo, mas mantenha a técnica.",
+   "objetivo": "Encadear os exercícios sem parar até completar as voltas",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "resistência — circuito com voltas",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/circuito.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "intervalado",
+   "nome": "Intervalado",
+   "descricaoCurta": "Trabalho e descanso cronometrados: faça cada exercício pelo tempo indicado e descanse o tempo seguinte antes de ir ao próximo.",
+   "regra": "Trabalho e descanso cronometrados: faça cada exercício pelo tempo indicado e descanse o tempo seguinte antes de ir ao próximo. Ao terminar o último, descanse {r} segundos e recomece, até completar {v} voltas.",
+   "objetivo": "Alternar trabalho e descanso cronometrados",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "intervalos cronometrados",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/intervalado.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "amrap",
+   "nome": "AMRAP (máximo de rodadas)",
+   "descricaoCurta": "Faça o máximo de rodadas possível dentro do tempo do bloco, na ordem, sem pressa e sem perder a técnica.",
+   "regra": "Faça o máximo de rodadas possível dentro do tempo do bloco, na ordem, sem pressa e sem perder a técnica. Anote quantas rodadas completou para tentar superar na próxima sessão.",
+   "objetivo": "Completar o máximo de rodadas no tempo do bloco",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "volume máximo em tempo fixo",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/amrap.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "emom",
+   "nome": "EMOM (um exercício por minuto)",
+   "descricaoCurta": "No início de cada minuto faça o exercício da vez e descanse no tempo que sobrar.",
+   "regra": "No início de cada minuto faça o exercício da vez e descanse no tempo que sobrar. Os exercícios se alternam minuto a minuto até completar o tempo do bloco. Se não terminar as repetições em cerca de 45 segundos, reduza o número.",
+   "objetivo": "Fazer um exercício por minuto, descansando o restante",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "densidade — um exercício por minuto",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/emom.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "triset",
+   "nome": "Tri-set",
+   "descricaoCurta": "Três exercícios em sequência, sem pausa entre eles.",
+   "regra": "Três exercícios em sequência, sem pausa entre eles. Ao terminar o terceiro, descanse o tempo indicado e repita o trio até completar as séries.",
+   "objetivo": "Encadear três exercícios sem pausa",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "sequência de três exercícios",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/triset.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "biset",
+   "nome": "Bi-set",
+   "descricaoCurta": "Dois exercícios seguidos, sem descanso entre eles (um par).",
+   "regra": "Dois exercícios seguidos, sem descanso entre eles (um par). Ao terminar o segundo, descanse o tempo indicado e repita o par até completar as séries. Depois passe para o próximo par.",
+   "objetivo": "Encadear dois exercícios sem pausa",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "sequência de dois exercícios",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/biset.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "piramide",
+   "nome": "Pirâmide",
+   "descricaoCurta": "O mesmo exercício em séries com repetições que diminuem e carga que aumenta (ex.: 12, 10, 8).",
+   "regra": "O mesmo exercício em séries com repetições que diminuem e carga que aumenta (ex.: 12, 10, 8). Descanse o tempo indicado entre as séries e escolha cargas que deixem 1 a 2 repetições sobrando.",
+   "objetivo": "Variar repetições e carga no mesmo exercício",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "progressão de carga com repetições decrescentes",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/piramide.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "isometria",
+   "nome": "Isometria",
+   "descricaoCurta": "Segure a posição pelo tempo indicado, com respiração contínua (sem prender o ar).",
+   "regra": "Segure a posição pelo tempo indicado, com respiração contínua (sem prender o ar). Se a técnica falhar, encerre a série e descanse. Para evoluir, aumente o tempo em 5 a 10 segundos.",
+   "objetivo": "Sustentar a posição pelo tempo indicado",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "contração sustentada",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/isometria.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "tempo",
+   "nome": "Tempo sob tensão",
+   "descricaoCurta": "Controle a velocidade: cerca de 3 segundos para descer (ou alongar o elástico), 1 segundo de pausa e 1 a 2 segundos para voltar.",
+   "regra": "Controle a velocidade: cerca de 3 segundos para descer (ou alongar o elástico), 1 segundo de pausa e 1 a 2 segundos para voltar. Use uma carga menor que a habitual; o esforço vem da lentidão.",
+   "objetivo": "Controlar a velocidade de cada repetição",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "velocidade controlada",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/tempo.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "pico",
+   "nome": "Pausa no pico",
+   "descricaoCurta": "Em cada repetição, segure a contração máxima por 2 segundos no ponto mais alto, apertando o músculo trabalhado, e desça devagar.",
+   "regra": "Em cada repetição, segure a contração máxima por 2 segundos no ponto mais alto, apertando o músculo trabalhado, e desça devagar. Use carga leve a moderada.",
+   "objetivo": "Segurar a contração máxima no ponto mais alto",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "pausa na contração máxima",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/pico.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "unilateral",
+   "nome": "Unilateral",
+   "descricaoCurta": "Trabalhe um lado de cada vez: faça todas as repetições de um lado e depois do outro, começando pelo lado mais fraco.",
+   "regra": "Trabalhe um lado de cada vez: faça todas as repetições de um lado e depois do outro, começando pelo lado mais fraco. Iguale o número de repetições nos dois lados.",
+   "objetivo": "Trabalhar um lado de cada vez, começando pelo mais fraco",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "um lado por vez",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/unilateral.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  },
+  {
+   "id": "series",
+   "nome": "Séries tradicionais",
+   "descricaoCurta": "Faça todas as séries de um exercício, descansando o tempo indicado entre elas, antes de passar para o próximo.",
+   "regra": "Faça todas as séries de um exercício, descansando o tempo indicado entre elas, antes de passar para o próximo. Escolha uma carga com a qual você termine cada série com 1 a 2 repetições sobrando.",
+   "objetivo": "Completar as séries de um exercício antes do próximo",
+   "nivel": "a definir pelo Jeronimo",
+   "tipoDeEstimulo": "séries por exercício",
+   "capa": {
+    "tipo": "tipografica",
+    "arquivo": "img/capas-metodos/series.svg",
+    "status": "a validar"
+   },
+   "ativo": true,
+   "fonte": "exercicios.js — objeto MT (main 1203c78, 2026-11-29)"
+  }
+ ],
+ "metodosADefinir": {
+  "total": 17,
+  "nota": "A definir pelo Jeronimo. Sem nomes, sem regras, sem ids reservados — qualquer placeholder inventado divergiria do catálogo oficial."
+ }
+}
