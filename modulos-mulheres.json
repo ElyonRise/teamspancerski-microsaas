@@ -1,0 +1,1974 @@
+{
+  "versao": 11,
+  "atualizadoEm": "2026-12-05",
+  "descricao": "Metadados editoriais (públicos por desenho) dos 10 novos módulos para mulheres do Team Spancerski. Somente metadados: a sessão completa (séries/reps) NÃO está neste arquivo — todos os campos quantitativos valem 'a validar pelo Jeronimo'. Todos os vídeos com status pendente até validação manual. Todos os módulos com ativo=false até aprovação manual.",
+  "categoriasMulheres": [
+    {
+      "id": "emagrecimento-condicionamento",
+      "titulo": "Emagrecimento e condicionamento"
+    },
+    {
+      "id": "iniciantes",
+      "titulo": "Iniciantes"
+    },
+    {
+      "id": "mobilidade-bem-estar",
+      "titulo": "Mobilidade e bem-estar"
+    },
+    {
+      "id": "pernas-gluteos",
+      "titulo": "Pernas e glúteos"
+    },
+    {
+      "id": "bracos-postura",
+      "titulo": "Braços e postura"
+    },
+    {
+      "id": "core-barriga",
+      "titulo": "Core e barriga"
+    },
+    {
+      "id": "disposicao-energia",
+      "titulo": "Disposição e energia"
+    },
+    {
+      "id": "baixo-impacto",
+      "titulo": "Baixo impacto"
+    },
+    {
+      "id": "desafios",
+      "titulo": "Desafios"
+    }
+  ],
+  "modulos": [
+    {
+      "id": "emagrecimento-15-mulheres",
+      "titulo": "Emagrecimento em 15 minutos — treino em casa para mulheres",
+      "subtitulo": "Treino curto em casa, com movimentos de corpo inteiro.",
+      "descricao": "Sessão de 15 minutos com exercícios de corpo inteiro para mulheres que querem começar ou retomar uma rotina de treino em casa, sem equipamento. Os movimentos podem ser adaptados para menor impacto.",
+      "publicoAlvo": "Mulheres iniciantes a intermediárias que querem treinar em casa, sem equipamento.",
+      "objetivo": "Construir uma rotina curta e regular de movimento, com exercícios de corpo inteiro.",
+      "nivel": "iniciante a intermediário",
+      "duracaoMin": 15,
+      "duracao": "15 min",
+      "equipamento": "nenhum ou garrafa d'água",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "emagrecimento-condicionamento",
+        "baixo-impacto"
+      ],
+      "exercicios": [
+        {
+          "nome": "Polichinelo",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Sem salto: passo lateral alternado.",
+          "opcoesSemImpacto": [
+            "Polichinelo sem salto (passo lateral)"
+          ],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=S2uqQ9zHZMc",
+            "youtubeId": "S2uqQ9zHZMc",
+            "thumb": "https://i.ytimg.com/vi/S2uqQ9zHZMc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "cardio"
+        },
+        {
+          "nome": "Agachamento livre",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos em uma cadeira se precisar de equilíbrio.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=pyKPIQJSTig",
+            "youtubeId": "pyKPIQJSTig",
+            "thumb": "https://i.ytimg.com/vi/pyKPIQJSTig/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Flexão de braços com joelhos apoiados",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos em uma superfície elevada para reduzir a carga.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=TvHKKSpnXbA",
+            "youtubeId": "TvHKKSpnXbA",
+            "thumb": "https://i.ytimg.com/vi/TvHKKSpnXbA/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Escalador (mountain climber)",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Faça em ritmo lento, sem saltos.",
+          "opcoesSemImpacto": [
+            "Escalador lento com apoio"
+          ],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=CQk4MHY2_Tc",
+            "youtubeId": "CQk4MHY2_Tc",
+            "thumb": "https://i.ytimg.com/vi/CQk4MHY2_Tc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "circuito"
+        },
+        {
+          "nome": "Ponte de glúteos",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Mantenha os pés apoiados no chão, joelhos alinhados.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=6LThpnVWas0",
+            "youtubeId": "6LThpnVWas0",
+            "thumb": "https://i.ytimg.com/vi/6LThpnVWas0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Caminhada leve",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Ritmo confortável, em casa ou no lugar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
+            "youtubeId": "Ey8f6VYNgZs",
+            "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        },
+        {
+          "nome": "Marcha com joelho alto",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Eleve o joelho só até onde for confortável.",
+          "opcoesSemImpacto": [
+            "Marcha no lugar em ritmo lento"
+          ],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=48rixjcYQHc",
+            "youtubeId": "48rixjcYQHc",
+            "thumb": "https://i.ytimg.com/vi/48rixjcYQHc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=S2uqQ9zHZMc",
+        "youtubeId": "S2uqQ9zHZMc",
+        "thumb": "https://i.ytimg.com/vi/S2uqQ9zHZMc/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/emagrecimento-15-mulheres.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde.",
+        "Os resultados dependem de alimentação, sono, rotina e acompanhamento individual."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "baixo-impacto-iniciantes-mulheres",
+      "titulo": "Treino de baixo impacto para mulheres iniciantes",
+      "subtitulo": "Movimentos suaves para começar com segurança, no seu ritmo.",
+      "descricao": "Treino de baixo impacto para mulheres iniciantes, com apoio de cadeira quando necessário e foco em mobilidade, equilíbrio e fortalecimento leve.",
+      "publicoAlvo": "Mulheres iniciantes, incluindo quem está retomando a atividade física depois de um período parada.",
+      "objetivo": "Aprender os movimentos básicos com segurança e criar o hábito de treinar.",
+      "nivel": "iniciante",
+      "duracaoMin": 15,
+      "duracao": "10 a 15 min",
+      "equipamento": "nenhum",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "iniciantes",
+        "baixo-impacto"
+      ],
+      "exercicios": [
+        {
+          "nome": "Sentar e levantar da cadeira",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Use uma cadeira firme, sem rodinhas.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+            "youtubeId": "ITv-_BkcrD0",
+            "thumb": "https://i.ytimg.com/vi/ITv-_BkcrD0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Agachamento profundo com apoio",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Segure-se em uma cadeira ou na parede.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=MWPO9eM9kfk",
+            "youtubeId": "MWPO9eM9kfk",
+            "thumb": "https://i.ytimg.com/vi/MWPO9eM9kfk/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Ponte de glúteos",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Mantenha os pés apoiados no chão.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=6LThpnVWas0",
+            "youtubeId": "6LThpnVWas0",
+            "thumb": "https://i.ytimg.com/vi/6LThpnVWas0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Cachorro-passaro (bird dog)",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Faça em quatro apoios, em ritmo lento.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=M_8k_xWoCOk",
+            "youtubeId": "M_8k_xWoCOk",
+            "thumb": "https://i.ytimg.com/vi/M_8k_xWoCOk/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "isometria"
+        },
+        {
+          "nome": "Alongamento do flexor do quadril",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie o joelho em uma superfície confortável.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=s4W8QPNJe9I",
+            "youtubeId": "s4W8QPNJe9I",
+            "thumb": "https://i.ytimg.com/vi/s4W8QPNJe9I/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+        "youtubeId": "ITv-_BkcrD0",
+        "thumb": "https://i.ytimg.com/vi/ITv-_BkcrD0/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/baixo-impacto-iniciantes-mulheres.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "mobilidade-bem-estar-10-mulheres",
+      "titulo": "Mobilidade e bem-estar para mulheres — 10 minutos",
+      "subtitulo": "Dez minutos de mobilidade e respiração para o dia a dia.",
+      "descricao": "Sessão de 10 minutos de mobilidade e respiração para começar ou encerrar o dia com mais leveza. Movimentos lentos, controlados e sem impacto.",
+      "publicoAlvo": "Mulheres de qualquer idade que querem cuidar da mobilidade e do bem-estar em casa.",
+      "objetivo": "Cuidar da mobilidade e do bem-estar com uma rotina curta e regular.",
+      "nivel": "iniciante",
+      "duracaoMin": 10,
+      "duracao": "10 min",
+      "equipamento": "tapete ou superfície confortável",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "mobilidade-bem-estar",
+        "baixo-impacto"
+      ],
+      "exercicios": [
+        {
+          "nome": "Gato-camelo",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento guiado pela respiração, sem forçar a amplitude.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+            "youtubeId": "YPFu9Rw-aRc",
+            "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "fluxo"
+        },
+        {
+          "nome": "Posição da criança",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie a testa em uma almofada se for mais confortável.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=Lk5lVVIM3JM",
+            "youtubeId": "Lk5lVVIM3JM",
+            "thumb": "https://i.ytimg.com/vi/Lk5lVVIM3JM/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        },
+        {
+          "nome": "Alongamento do pombo (adaptado)",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Faça a versão adaptada, sem forçar o quadril.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=ah90CmXus_I",
+            "youtubeId": "ah90CmXus_I",
+            "thumb": "https://i.ytimg.com/vi/ah90CmXus_I/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        },
+        {
+          "nome": "Mobilidade de quadril 90/90",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Sente-se no chão com as pernas em 90 graus.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=j3AL5h1gTeQ",
+            "youtubeId": "j3AL5h1gTeQ",
+            "thumb": "https://i.ytimg.com/vi/j3AL5h1gTeQ/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        },
+        {
+          "nome": "Rotação torácica em quatro apoios",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Gire só até onde for confortável, sem dor.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=k9eXso8IyZE",
+            "youtubeId": "k9eXso8IyZE",
+            "thumb": "https://i.ytimg.com/vi/k9eXso8IyZE/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "fluxo"
+        },
+        {
+          "nome": "Mobilidade de tornozelo na parede",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos na parede para equilibrar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=qfYK67wfcLM",
+            "youtubeId": "qfYK67wfcLM",
+            "thumb": "https://i.ytimg.com/vi/qfYK67wfcLM/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+        "youtubeId": "YPFu9Rw-aRc",
+        "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/mobilidade-bem-estar-10-mulheres.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "pernas-gluteos-casa-15-mulheres",
+      "titulo": "Fortalecimento de pernas e glúteos em casa — 15 minutos",
+      "subtitulo": "Fortalecimento de pernas e glúteos com o peso do corpo.",
+      "descricao": "Sessão de 15 minutos para fortalecer pernas e glúteos em casa, com o peso do corpo e objetos simples como elástico ou garrafa d'água.",
+      "publicoAlvo": "Mulheres iniciantes a intermediárias que querem fortalecer pernas e glúteos em casa.",
+      "objetivo": "Fortalecer pernas e glúteos com uma rotina curta e regular.",
+      "nivel": "iniciante a intermediário",
+      "duracaoMin": 15,
+      "duracao": "15 min",
+      "equipamento": "nenhum, elástico ou garrafa d'água",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "pernas-gluteos"
+      ],
+      "exercicios": [
+        {
+          "nome": "Agachamento sumo",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Pés afastados, joelhos alinhados com as pontas dos pés.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=SozaXNWVZxA",
+            "youtubeId": "SozaXNWVZxA",
+            "thumb": "https://i.ytimg.com/vi/SozaXNWVZxA/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Afundo reverso",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Dê o passo para trás e volte com controle.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=s7RKlqL0lqk",
+            "youtubeId": "s7RKlqL0lqk",
+            "thumb": "https://i.ytimg.com/vi/s7RKlqL0lqk/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "unilateral"
+        },
+        {
+          "nome": "Agachamento búlgaro",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie o pé de trás em uma cadeira firme.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=qepBcFFMzhM",
+            "youtubeId": "qepBcFFMzhM",
+            "thumb": "https://i.ytimg.com/vi/qepBcFFMzhM/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "unilateral"
+        },
+        {
+          "nome": "Ponte de glúteos unilateral",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Faça um lado de cada vez, começando pelo mais fraco.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=epusC6u8bu8",
+            "youtubeId": "epusC6u8bu8",
+            "thumb": "https://i.ytimg.com/vi/epusC6u8bu8/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "unilateral"
+        },
+        {
+          "nome": "Elevação de panturrilha em pé",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie-se em uma cadeira ou na parede.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=uh2mvqe9umc",
+            "youtubeId": "uh2mvqe9umc",
+            "thumb": "https://i.ytimg.com/vi/uh2mvqe9umc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Coice de glúteo em quatro apoios",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Mantenha o abdômen firme, sem arquear a lombar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=L5Fu_X9yhk4",
+            "youtubeId": "L5Fu_X9yhk4",
+            "thumb": "https://i.ytimg.com/vi/L5Fu_X9yhk4/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=SozaXNWVZxA",
+        "youtubeId": "SozaXNWVZxA",
+        "thumb": "https://i.ytimg.com/vi/SozaXNWVZxA/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/pernas-gluteos-casa-15-mulheres.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "bracos-postura-10-mulheres",
+      "titulo": "Braços firmes e postura — treino de 10 minutos para mulheres",
+      "subtitulo": "Dez minutos para fortalecer braços e ombros e cuidar da postura.",
+      "descricao": "Treino de 10 minutos para fortalecer braços e ombros e cuidar da postura, com garrafas d'água, mochila ou sem carga.",
+      "publicoAlvo": "Mulheres iniciantes que querem fortalecer braços e ombros e cuidar da postura.",
+      "objetivo": "Fortalecer braços e ombros e apoiar uma postura mais alinhada no dia a dia.",
+      "nivel": "iniciante",
+      "duracaoMin": 10,
+      "duracao": "10 min",
+      "equipamento": "garrafa d'água, mochila ou sem carga",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "bracos-postura"
+      ],
+      "exercicios": [
+        {
+          "nome": "Flexão de braços inclinada",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos em uma mesa ou bancada firme.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=9ozLIq3Nmkw",
+            "youtubeId": "9ozLIq3Nmkw",
+            "thumb": "https://i.ytimg.com/vi/9ozLIq3Nmkw/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Remada curvada com mochila ou garrafas",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Use uma mochila com peso leve; o vídeo mostra mochila, não garrafas — a validar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=Leh5USTxfNk",
+            "youtubeId": "Leh5USTxfNk",
+            "thumb": "https://i.ytimg.com/vi/Leh5USTxfNk/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Elevação lateral",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Use garrafas d'água como carga leve.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=jannLx4RxKo",
+            "youtubeId": "jannLx4RxKo",
+            "thumb": "https://i.ytimg.com/vi/jannLx4RxKo/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Desenvolvimento de ombros com halteres",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Use garrafas d'água no lugar dos halteres.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=dgnvHzvNOIk",
+            "youtubeId": "dgnvHzvNOIk",
+            "thumb": "https://i.ytimg.com/vi/dgnvHzvNOIk/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Rosca direta com halteres",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Use garrafas d'água no lugar dos halteres.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=L78DMyr41iQ",
+            "youtubeId": "L78DMyr41iQ",
+            "thumb": "https://i.ytimg.com/vi/L78DMyr41iQ/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Tríceps francês com halter",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Use uma garrafa d'água no lugar do halter.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=lA58ysSA-m0",
+            "youtubeId": "lA58ysSA-m0",
+            "thumb": "https://i.ytimg.com/vi/lA58ysSA-m0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Mergulho de tríceps no banco",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Opção para o mesmo momento do treino; use uma cadeira firme, sem rodinhas.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=cLN1jBZGiN4",
+            "youtubeId": "cLN1jBZGiN4",
+            "thumb": "https://i.ytimg.com/vi/cLN1jBZGiN4/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=9ozLIq3Nmkw",
+        "youtubeId": "9ozLIq3Nmkw",
+        "thumb": "https://i.ytimg.com/vi/9ozLIq3Nmkw/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/bracos-postura-10-mulheres.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "barriga-core-10-sem-pular",
+      "titulo": "Treino para barriga e core — 10 minutos sem pular",
+      "subtitulo": "Treino de barriga e core sem pular, com apoio no tapete.",
+      "descricao": "Sessão de 10 minutos para fortalecer a barriga e o core, sem pular e com apoio no tapete. Movimentos controlados, com respiração contínua.",
+      "publicoAlvo": "Mulheres iniciantes que querem fortalecer a barriga e o core em casa.",
+      "objetivo": "Fortalecer o core com movimentos controlados e sem impacto.",
+      "nivel": "iniciante",
+      "duracaoMin": 10,
+      "duracao": "10 min",
+      "equipamento": "tapete",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "core-barriga",
+        "baixo-impacto"
+      ],
+      "exercicios": [
+        {
+          "nome": "Prancha",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Mantenha o corpo alinhado, sem deixar o quadril cair.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=YBOXaSVswP0",
+            "youtubeId": "YBOXaSVswP0",
+            "thumb": "https://i.ytimg.com/vi/YBOXaSVswP0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "isometria"
+        },
+        {
+          "nome": "Prancha com joelhos apoiados",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Versão com menos carga: apoie os joelhos no chão.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=4HQoS-Z3rWU",
+            "youtubeId": "4HQoS-Z3rWU",
+            "thumb": "https://i.ytimg.com/vi/4HQoS-Z3rWU/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "isometria"
+        },
+        {
+          "nome": "Dead bug",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Pressione a lombar no chão durante todo o movimento.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=aL0c2eHtu4w",
+            "youtubeId": "aL0c2eHtu4w",
+            "thumb": "https://i.ytimg.com/vi/aL0c2eHtu4w/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Abdominal bicicleta",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento lento, sem puxar o pescoço.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=HWX93vAoLvw",
+            "youtubeId": "HWX93vAoLvw",
+            "thumb": "https://i.ytimg.com/vi/HWX93vAoLvw/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Elevação de pernas deitada",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Não deixe a lombar sair do chão.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=0tzBVqiDwSs",
+            "youtubeId": "0tzBVqiDwSs",
+            "thumb": "https://i.ytimg.com/vi/0tzBVqiDwSs/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Prancha lateral",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie o joelho inferior no chão para reduzir a carga.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=IXRr5j50nys",
+            "youtubeId": "IXRr5j50nys",
+            "thumb": "https://i.ytimg.com/vi/IXRr5j50nys/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "isometria"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=YBOXaSVswP0",
+        "youtubeId": "YBOXaSVswP0",
+        "thumb": "https://i.ytimg.com/vi/YBOXaSVswP0/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/barriga-core-10-sem-pular.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde.",
+        "Este módulo não promete perda de gordura localizada. O fortalecimento do core complementa uma rotina de treino e alimentação equilibradas."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "disposicao-energia-15",
+      "titulo": "Rotina de 15 minutos para disposição e energia",
+      "subtitulo": "Rotina leve de 15 minutos para movimentar o corpo.",
+      "descricao": "Rotina leve de 15 minutos para movimentar o corpo e começar o dia com mais disposição, com caminhada no lugar, mobilidade e alongamento.",
+      "publicoAlvo": "Mulheres iniciantes que querem uma rotina curta para movimentar o corpo no dia a dia.",
+      "objetivo": "Criar uma rotina curta e regular de movimento para o dia a dia.",
+      "nivel": "iniciante",
+      "duracaoMin": 15,
+      "duracao": "15 min",
+      "equipamento": "nenhum",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "disposicao-energia"
+      ],
+      "exercicios": [
+        {
+          "nome": "Caminhada leve",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Ritmo confortável, em casa ou no lugar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
+            "youtubeId": "Ey8f6VYNgZs",
+            "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        },
+        {
+          "nome": "Marcha com joelho alto",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Eleve o joelho só até onde for confortável.",
+          "opcoesSemImpacto": [
+            "Marcha no lugar em ritmo lento"
+          ],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=48rixjcYQHc",
+            "youtubeId": "48rixjcYQHc",
+            "thumb": "https://i.ytimg.com/vi/48rixjcYQHc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        },
+        {
+          "nome": "Círculos de ombro",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento lento, nos dois sentidos.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=XjoFLjp7Dsc",
+            "youtubeId": "XjoFLjp7Dsc",
+            "thumb": "https://i.ytimg.com/vi/XjoFLjp7Dsc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        },
+        {
+          "nome": "Gato-camelo",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento guiado pela respiração.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+            "youtubeId": "YPFu9Rw-aRc",
+            "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "fluxo"
+        },
+        {
+          "nome": "Agachamento livre",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos em uma cadeira se precisar de equilíbrio.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=pyKPIQJSTig",
+            "youtubeId": "pyKPIQJSTig",
+            "thumb": "https://i.ytimg.com/vi/pyKPIQJSTig/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Alongamento de posteriores de coxa",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Faça sentado, sem forçar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=ykOlGxeEnr0",
+            "youtubeId": "ykOlGxeEnr0",
+            "thumb": "https://i.ytimg.com/vi/ykOlGxeEnr0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
+        "youtubeId": "Ey8f6VYNgZs",
+        "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/disposicao-energia-15.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "inchaco-pernas-mobilidade",
+      "titulo": "Mobilidade e fortalecimento para mulheres com inchaço e sensação de peso nas pernas",
+      "subtitulo": "Movimentos suaves para mobilidade e fortalecimento leve das pernas.",
+      "descricao": "Mobilidade e fortalecimento leve para mulheres que sentem inchaço e sensação de peso nas pernas, com movimentos suaves e sem impacto. Conteúdo educativo e geral.",
+      "publicoAlvo": "Mulheres que sentem inchaço e sensação de peso nas pernas e querem se movimentar com orientação geral.",
+      "objetivo": "Apoiar a mobilidade e o fortalecimento leve das pernas com movimentos suaves.",
+      "nivel": "iniciante",
+      "duracaoMin": 15,
+      "duracao": "10 a 15 min",
+      "equipamento": "nenhum",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "mobilidade-bem-estar",
+        "baixo-impacto"
+      ],
+      "exercicios": [
+        {
+          "nome": "Mobilidade de tornozelo na parede",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos na parede para equilibrar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=qfYK67wfcLM",
+            "youtubeId": "qfYK67wfcLM",
+            "thumb": "https://i.ytimg.com/vi/qfYK67wfcLM/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        },
+        {
+          "nome": "Elevação de panturrilha em pé",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie-se em uma cadeira ou na parede.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=uh2mvqe9umc",
+            "youtubeId": "uh2mvqe9umc",
+            "thumb": "https://i.ytimg.com/vi/uh2mvqe9umc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Caminhada lateral com mini band",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Faça sem o elástico se preferir.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=VuwNgZRlH1E",
+            "youtubeId": "VuwNgZRlH1E",
+            "thumb": "https://i.ytimg.com/vi/VuwNgZRlH1E/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Agachamento com apoio",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Exercício novo, fora da lista de 106 — a validar pelo Jeronimo. Mais próximo na lista: Agachamento profundo com apoio. Faça só o nível 1 do vídeo, com apoio na parede ou na cadeira.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=bfSstlRtEQ0",
+            "youtubeId": "bfSstlRtEQ0",
+            "thumb": "https://i.ytimg.com/vi/bfSstlRtEQ0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Ponte de glúteos",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Mantenha os pés apoiados no chão.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=6LThpnVWas0",
+            "youtubeId": "6LThpnVWas0",
+            "thumb": "https://i.ytimg.com/vi/6LThpnVWas0/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Alongamento do flexor do quadril",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie o joelho em uma superfície confortável.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=s4W8QPNJe9I",
+            "youtubeId": "s4W8QPNJe9I",
+            "thumb": "https://i.ytimg.com/vi/s4W8QPNJe9I/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=qfYK67wfcLM",
+        "youtubeId": "qfYK67wfcLM",
+        "thumb": "https://i.ytimg.com/vi/qfYK67wfcLM/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/inchaco-pernas-mobilidade.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "Conteúdo educativo e geral. Inchaço e sensação de peso nas pernas podem ter várias causas — procure avaliação de um profissional de saúde antes de iniciar e interrompa se houver dor, piora do inchaço ou desconforto. Este módulo não diagnostica nem trata nenhuma condição.",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "linfedema-orientacao-geral",
+      "titulo": "Mobilidade e bem-estar para mulheres com linfedema — orientação geral",
+      "subtitulo": "Orientação geral e educativa sobre mobilidade e bem-estar.",
+      "descricao": "Orientação geral e educativa sobre mobilidade e bem-estar para mulheres com linfedema, com movimentos suaves. Este conteúdo não substitui o acompanhamento de um profissional de saúde habilitado.",
+      "publicoAlvo": "Mulheres com linfedema que buscam orientação geral sobre mobilidade e bem-estar, com acompanhamento profissional.",
+      "objetivo": "Apoiar a mobilidade e o bem-estar com movimentos suaves, como complemento ao acompanhamento profissional.",
+      "nivel": "iniciante",
+      "duracaoMin": 15,
+      "duracao": "10 a 15 min",
+      "equipamento": "nenhum",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "mobilidade-bem-estar",
+        "baixo-impacto"
+      ],
+      "exercicios": [
+        {
+          "nome": "Círculos de ombro",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento lento, nos dois sentidos.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=XjoFLjp7Dsc",
+            "youtubeId": "XjoFLjp7Dsc",
+            "thumb": "https://i.ytimg.com/vi/XjoFLjp7Dsc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        },
+        {
+          "nome": "Gato-camelo",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento guiado pela respiração, sem forçar a amplitude.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+            "youtubeId": "YPFu9Rw-aRc",
+            "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "fluxo"
+        },
+        {
+          "nome": "Posição da criança",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie a testa em uma almofada se for mais confortável.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=Lk5lVVIM3JM",
+            "youtubeId": "Lk5lVVIM3JM",
+            "thumb": "https://i.ytimg.com/vi/Lk5lVVIM3JM/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        },
+        {
+          "nome": "Mobilidade de quadril 90/90",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Sente-se no chão com as pernas em 90 graus.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=j3AL5h1gTeQ",
+            "youtubeId": "j3AL5h1gTeQ",
+            "thumb": "https://i.ytimg.com/vi/j3AL5h1gTeQ/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        },
+        {
+          "nome": "Caminhada leve",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Ritmo confortável, em casa ou no lugar.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
+            "youtubeId": "Ey8f6VYNgZs",
+            "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "aquecimento"
+        },
+        {
+          "nome": "Alongamento de peitoral na porta",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Alongue até sentir tensão leve, nunca dor.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=n5blyqxEX7c",
+            "youtubeId": "n5blyqxEX7c",
+            "thumb": "https://i.ytimg.com/vi/n5blyqxEX7c/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "alongamento"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=XjoFLjp7Dsc",
+        "youtubeId": "XjoFLjp7Dsc",
+        "thumb": "https://i.ytimg.com/vi/XjoFLjp7Dsc/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/linfedema-orientacao-geral.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "Orientação geral e educativa sobre mobilidade e bem-estar. Linfedema exige acompanhamento de profissional de saúde habilitado. Não inicie, não altere e não interrompa nenhum tratamento por causa deste conteúdo. Em caso de dor, vermelhidão, calor local, febre ou piora do inchaço, procure atendimento de saúde.",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "sessao-unica",
+        "dias": 1
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": ""
+    },
+    {
+      "id": "desafio-7-dias-mulheres",
+      "titulo": "Desafio de 7 dias para mulheres — treino em casa",
+      "subtitulo": "Sete dias de treinos curtos em casa para criar uma rotina.",
+      "descricao": "Sete dias de treinos curtos em casa para criar uma rotina: um tema por dia — mobilidade, pernas, core, braços e postura, baixo impacto, mobilidade e respiração — com uma revisão leve no último dia.",
+      "publicoAlvo": "Mulheres iniciantes que querem uma rotina guiada de 7 dias para começar a treinar em casa.",
+      "objetivo": "Criar o hábito de treinar com uma rotina curta e guiada de 7 dias.",
+      "nivel": "iniciante",
+      "duracaoMin": 15,
+      "duracao": "10 a 15 min/dia",
+      "equipamento": "nenhum ou garrafa d'água",
+      "frequencia": "a validar pelo Jeronimo",
+      "categoria": "mulheres",
+      "modalidade": "casa",
+      "categorias": [
+        "mulheres"
+      ],
+      "categoriasMulheres": [
+        "desafios"
+      ],
+      "exercicios": [
+        {
+          "nome": "Gato-camelo",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Movimento guiado pela respiração.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+            "youtubeId": "YPFu9Rw-aRc",
+            "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "fluxo"
+        },
+        {
+          "nome": "Agachamento livre",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Apoie as mãos em uma cadeira se precisar de equilíbrio.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=pyKPIQJSTig",
+            "youtubeId": "pyKPIQJSTig",
+            "thumb": "https://i.ytimg.com/vi/pyKPIQJSTig/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "series"
+        },
+        {
+          "nome": "Prancha com joelhos apoiados",
+          "series": "a validar pelo Jeronimo",
+          "reps": "a validar pelo Jeronimo",
+          "tempoSeg": "a validar pelo Jeronimo",
+          "intervaloSeg": "a validar pelo Jeronimo",
+          "observacoes": "a validar pelo Jeronimo",
+          "adaptacoes": "Versão com menos carga: apoie os joelhos no chão.",
+          "opcoesSemImpacto": [],
+          "video": {
+            "url": "https://www.youtube.com/watch?v=4HQoS-Z3rWU",
+            "youtubeId": "4HQoS-Z3rWU",
+            "thumb": "https://i.ytimg.com/vi/4HQoS-Z3rWU/hqdefault.jpg",
+            "status": "pendente"
+          },
+          "metodoId": "isometria"
+        }
+      ],
+      "video": {
+        "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+        "youtubeId": "YPFu9Rw-aRc",
+        "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+        "status": "pendente"
+      },
+      "capa": {
+        "tipo": "tipografica",
+        "status": "a validar",
+        "arquivo": "img/capas/desafio-7-dias-mulheres.svg"
+      },
+      "avisosSeguranca": [
+        "Respeite seus limites e interrompa se sentir dor ou desconforto.",
+        "Procure avaliação de um profissional de saúde antes de iniciar, principalmente se você tem alguma condição de saúde."
+      ],
+      "avisoMedico": "",
+      "ctaConsultoria": {
+        "texto": "Quero uma consultoria personalizada",
+        "href": "https://wa.me/5549991901800"
+      },
+      "progresso": {
+        "tipo": "desafio-7-dias",
+        "dias": 7
+      },
+      "ativo": false,
+      "preco": 0,
+      "gatilho": "a definir pelo Jeronimo",
+      "inclui": "",
+      "dias": [
+        {
+          "dia": 1,
+          "titulo": "Mobilidade",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Gato-camelo",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Movimento guiado pela respiração.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=YPFu9Rw-aRc",
+                "youtubeId": "YPFu9Rw-aRc",
+                "thumb": "https://i.ytimg.com/vi/YPFu9Rw-aRc/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "fluxo"
+            },
+            {
+              "nome": "Posição da criança",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Apoie a testa em uma almofada se for mais confortável.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=Lk5lVVIM3JM",
+                "youtubeId": "Lk5lVVIM3JM",
+                "thumb": "https://i.ytimg.com/vi/Lk5lVVIM3JM/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "alongamento"
+            },
+            {
+              "nome": "Mobilidade de quadril 90/90",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Sente-se no chão com as pernas em 90 graus.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=j3AL5h1gTeQ",
+                "youtubeId": "j3AL5h1gTeQ",
+                "thumb": "https://i.ytimg.com/vi/j3AL5h1gTeQ/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "alongamento"
+            }
+          ]
+        },
+        {
+          "dia": 2,
+          "titulo": "Pernas",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Agachamento livre",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Apoie as mãos em uma cadeira se precisar de equilíbrio.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=pyKPIQJSTig",
+                "youtubeId": "pyKPIQJSTig",
+                "thumb": "https://i.ytimg.com/vi/pyKPIQJSTig/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Ponte de glúteos",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Mantenha os pés apoiados no chão.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=6LThpnVWas0",
+                "youtubeId": "6LThpnVWas0",
+                "thumb": "https://i.ytimg.com/vi/6LThpnVWas0/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Elevação de panturrilha em pé",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Apoie-se em uma cadeira ou na parede.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=uh2mvqe9umc",
+                "youtubeId": "uh2mvqe9umc",
+                "thumb": "https://i.ytimg.com/vi/uh2mvqe9umc/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            }
+          ]
+        },
+        {
+          "dia": 3,
+          "titulo": "Core",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Prancha com joelhos apoiados",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Versão com menos carga: apoie os joelhos no chão.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=4HQoS-Z3rWU",
+                "youtubeId": "4HQoS-Z3rWU",
+                "thumb": "https://i.ytimg.com/vi/4HQoS-Z3rWU/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "isometria"
+            },
+            {
+              "nome": "Dead bug",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Pressione a lombar no chão durante todo o movimento.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=aL0c2eHtu4w",
+                "youtubeId": "aL0c2eHtu4w",
+                "thumb": "https://i.ytimg.com/vi/aL0c2eHtu4w/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Abdominal bicicleta",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Movimento lento, sem puxar o pescoço.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=HWX93vAoLvw",
+                "youtubeId": "HWX93vAoLvw",
+                "thumb": "https://i.ytimg.com/vi/HWX93vAoLvw/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            }
+          ]
+        },
+        {
+          "dia": 4,
+          "titulo": "Braços e postura",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Flexão de braços inclinada",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Apoie as mãos em uma mesa ou bancada firme.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=9ozLIq3Nmkw",
+                "youtubeId": "9ozLIq3Nmkw",
+                "thumb": "https://i.ytimg.com/vi/9ozLIq3Nmkw/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Remada curvada com mochila ou garrafas",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Use uma mochila com peso leve; o vídeo mostra mochila, não garrafas — a validar.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=Leh5USTxfNk",
+                "youtubeId": "Leh5USTxfNk",
+                "thumb": "https://i.ytimg.com/vi/Leh5USTxfNk/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Elevação lateral",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Use garrafas d'água como carga leve.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=jannLx4RxKo",
+                "youtubeId": "jannLx4RxKo",
+                "thumb": "https://i.ytimg.com/vi/jannLx4RxKo/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            }
+          ]
+        },
+        {
+          "dia": 5,
+          "titulo": "Baixo impacto",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Sentar e levantar da cadeira",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Use uma cadeira firme, sem rodinhas.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=ITv-_BkcrD0",
+                "youtubeId": "ITv-_BkcrD0",
+                "thumb": "https://i.ytimg.com/vi/ITv-_BkcrD0/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Marcha com joelho alto",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Eleve o joelho só até onde for confortável.",
+              "opcoesSemImpacto": [
+                "Marcha no lugar em ritmo lento"
+              ],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=48rixjcYQHc",
+                "youtubeId": "48rixjcYQHc",
+                "thumb": "https://i.ytimg.com/vi/48rixjcYQHc/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "aquecimento"
+            },
+            {
+              "nome": "Cachorro-passaro (bird dog)",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Faça em quatro apoios, em ritmo lento.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=M_8k_xWoCOk",
+                "youtubeId": "M_8k_xWoCOk",
+                "thumb": "https://i.ytimg.com/vi/M_8k_xWoCOk/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "isometria"
+            }
+          ]
+        },
+        {
+          "dia": 6,
+          "titulo": "Mobilidade e respiração",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Alongamento do pombo (adaptado)",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Faça a versão adaptada, sem forçar o quadril.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=ah90CmXus_I",
+                "youtubeId": "ah90CmXus_I",
+                "thumb": "https://i.ytimg.com/vi/ah90CmXus_I/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "alongamento"
+            },
+            {
+              "nome": "Rotação torácica em quatro apoios",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Gire só até onde for confortável, sem dor.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=k9eXso8IyZE",
+                "youtubeId": "k9eXso8IyZE",
+                "thumb": "https://i.ytimg.com/vi/k9eXso8IyZE/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "fluxo"
+            },
+            {
+              "nome": "Mobilidade de tornozelo na parede",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Apoie as mãos na parede para equilibrar.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=qfYK67wfcLM",
+                "youtubeId": "qfYK67wfcLM",
+                "thumb": "https://i.ytimg.com/vi/qfYK67wfcLM/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "alongamento"
+            }
+          ]
+        },
+        {
+          "dia": 7,
+          "titulo": "Revisão leve",
+          "duracaoMin": 15,
+          "duracao": "10 a 15 min",
+          "exercicios": [
+            {
+              "nome": "Caminhada leve",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Ritmo confortável, em casa ou no lugar.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=Ey8f6VYNgZs",
+                "youtubeId": "Ey8f6VYNgZs",
+                "thumb": "https://i.ytimg.com/vi/Ey8f6VYNgZs/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "aquecimento"
+            },
+            {
+              "nome": "Agachamento sumo",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Pés afastados, joelhos alinhados com as pontas dos pés.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=SozaXNWVZxA",
+                "youtubeId": "SozaXNWVZxA",
+                "thumb": "https://i.ytimg.com/vi/SozaXNWVZxA/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "series"
+            },
+            {
+              "nome": "Prancha",
+              "series": "a validar pelo Jeronimo",
+              "reps": "a validar pelo Jeronimo",
+              "tempoSeg": "a validar pelo Jeronimo",
+              "intervaloSeg": "a validar pelo Jeronimo",
+              "observacoes": "a validar pelo Jeronimo",
+              "adaptacoes": "Mantenha o corpo alinhado, sem deixar o quadril cair.",
+              "opcoesSemImpacto": [],
+              "video": {
+                "url": "https://www.youtube.com/watch?v=YBOXaSVswP0",
+                "youtubeId": "YBOXaSVswP0",
+                "thumb": "https://i.ytimg.com/vi/YBOXaSVswP0/hqdefault.jpg",
+                "status": "pendente"
+              },
+              "metodoId": "isometria"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
