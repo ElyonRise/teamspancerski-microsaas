@@ -1,10 +1,17 @@
-/* Módulos para Mulheres — Team Spancerski (v11)
+/* Módulos para Mulheres — Team Spancerski (v12)
    Carrega modulos-mulheres.json (metadados editoriais públicos), renderiza a
    seção da vitrine com filtros por categoria e guarda o progresso da aluna
    só neste aparelho (localStorage). Nada aqui publica um módulo: todos nascem
    com ativo=false e todos os vídeos com status pendente até validação manual.
    Vídeo só é incorporado quando video.status === 'aprovado' e o youtubeId é
-   válido; URLs /shorts/ são sempre rejeitadas. */
+   válido; URLs /shorts/ são sempre rejeitadas.
+   ETAPA 8-2: os metadados editados no painel (t6) vivem no banco em
+   conteudo/modulos-mulheres/{id} (só admin lê/escreve — não existe um nó
+   modulos-mulheres/ nas regras; criar o nó é mudança de regra da Etapa 3).
+   A mescla só é tentada com usuário autenticado: a vitrine anônima não lê
+   conteudo/ (a regra negaria) e o arquivo continua sendo a fonte pública
+   até a mudança de regra; sem banco, o arquivo vale sozinho. Ids fora do
+   arquivo são ignorados. */
 var CATEGORIAS_MULHERES = {
  'emagrecimento-condicionamento': 'Emagrecimento e condicionamento',
  'iniciantes': 'Iniciantes',
@@ -17,6 +24,7 @@ var CATEGORIAS_MULHERES = {
  'desafios': 'Desafios'
 };
 var MULHERES = [], MULHERES_CAT = '';
+var MULHERES_BANCO_IDS = {};
 var ZAP_MULHERES = 'https://wa.me/5549991901800';
 
 function ytIdValido(s) { return /^[\w-]{11}$/.test(String(s || '')); }
@@ -64,14 +72,53 @@ function uidAtual() {
 }
 
 function carregarModulos() {
-  return fetch('modulos-mulheres.json?v=11').then(function (r) { return r.json(); })
+  return fetch('modulos-mulheres.json?v=12').then(function (r) { return r.json(); })
     .then(function (j) {
       MULHERES = (j && j.modulos) || [];
       renderMulheres();
       if (typeof renderMulheresAluno === 'function') renderMulheresAluno();
-      return MULHERES;
+      /* Etapa 8-2: overrides do banco (t6) vencem o arquivo por id — só
+         com usuário autenticado (ver lerModulosBanco). */
+      return lerModulosBanco().then(function () { return MULHERES; });
     })
     .catch(function () { MULHERES = []; });
+}
+
+/* Mescla os overrides do banco sobre a lista do arquivo, por id. O banco
+   vence por campo; `video`/`capa` mesclam por campo; id nunca vem do banco.
+   Ids fora do arquivo são ignorados. Devolve quantos foram mesclados. */
+function mesclarModulosBanco(overrides) {
+  var ov = overrides || {}, n = 0;
+  MULHERES = MULHERES.map(function (m) {
+    var o = ov[m.id];
+    if (!o) return m;
+    var x = Object.assign({}, m, o);
+    x.id = m.id;
+    x.video = Object.assign({}, m.video || {}, o.video || {});
+    x.capa = Object.assign({}, m.capa || {}, o.capa || {});
+    MULHERES_BANCO_IDS[m.id] = true; n++;
+    return x;
+  });
+  return n;
+}
+
+/* Lê conteudo/modulos-mulheres (só admin). Só tenta com usuário autenticado:
+   a vitrine anônima não lê conteudo/ (a regra negaria) e o arquivo continua
+   sendo a fonte pública. Falha silenciosa de propósito: sem banco, o
+   arquivo vale sozinho. */
+function lerModulosBanco() {
+  try {
+    if (typeof firebase === 'undefined' || !firebase.auth || !firebase.auth().currentUser) return Promise.resolve(0);
+    if (typeof DB !== 'function') return Promise.resolve(0);
+  } catch (e) { return Promise.resolve(0); }
+  return DB('conteudo/modulos-mulheres').once('value').then(function (s) {
+    var n = mesclarModulosBanco(s.val() || {});
+    if (n) {
+      renderMulheres();
+      if (typeof renderMulheresAluno === 'function') renderMulheresAluno();
+    }
+    return n;
+  }).catch(function () { return 0; });
 }
 
 function cardMulheres(m) {

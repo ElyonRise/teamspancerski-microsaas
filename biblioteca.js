@@ -1,4 +1,4 @@
-/* Biblioteca de exercícios — Team Spancerski (v11)
+/* Biblioteca de exercícios — Team Spancerski (v12)
    Carrega exercicios.json (os 106 exercícios de videos.json, main 1203c78)
    e renderiza a listagem com busca e filtros + a ficha de detalhe na
    vitrine (index.html) e na Área do aluno (cliente.html).
@@ -10,10 +10,17 @@
    Vídeo só é incorporado quando video.status === 'aprovado' e o youtubeId
    é válido; URLs /shorts/ são sempre rejeitadas. Enquanto pendente, a
    ficha mostra o cartão "vídeo pendente" — nunca o embed e nunca a
-   miniatura de um vídeo não aprovado. */
+   miniatura de um vídeo não aprovado.
+   ETAPA 8-2: a vitrine e a Área do aluno leem os overrides do banco
+   (nó exercicios/, leitura pública, escrita só admin) e mesclam sobre o
+   arquivo, por id — o banco vence. Sem banco (ou sem rede), o arquivo
+   continua valendo sozinho. O banco nunca cria exercício novo: overrides
+   de ids fora do arquivo são ignorados; o nome sempre vem do arquivo
+   (videos.json). */
 var EXERCICIOS = [], EXERCICIOS_MAP = {};
 var EX_Q = '', EX_GRUPO = '', EX_EQUIP = '', EX_NIVEL = '', EX_VIDEO = '';
 var EX_HASH_LIDO = false;
+var EX_BANCO_IDS = {};
 
 function ytIdValidoEx(s) { return /^[\w-]{11}$/.test(String(s || '')); }
 /* Só aprova embed quando o vídeo foi validado manualmente (status aprovado),
@@ -31,7 +38,7 @@ function videoThumbEx(e) {
 }
 
 function carregarExercicios() {
-  return fetch('exercicios.json?v=11').then(function (r) { return r.json(); })
+  return fetch('exercicios.json?v=12').then(function (r) { return r.json(); })
     .then(function (j) {
       EXERCICIOS = (j && j.exercicios) || [];
       EXERCICIOS_MAP = {};
@@ -39,9 +46,46 @@ function carregarExercicios() {
       renderFiltrosEx('');
       renderFiltrosEx('-aluno');
       renderExercicios();
-      return EXERCICIOS;
+      /* Etapa 8-2: overrides do banco (t8) vencem o arquivo por id. */
+      return lerExerciciosBanco().then(function () { return EXERCICIOS; });
     })
     .catch(function () { EXERCICIOS = []; EXERCICIOS_MAP = {}; });
+}
+
+/* Mescla os overrides do banco sobre a lista do arquivo, por id. O banco
+   vence por campo; `video` mescla por campo; id e nome NUNCA vêm do banco
+   (o nome vem de videos.json). Ids fora do arquivo são ignorados: o banco
+   nunca cria exercício novo na vitrine. Devolve quantos foram mesclados. */
+function mesclarExerciciosBanco(overrides) {
+  var ov = overrides || {}, n = 0;
+  EXERCICIOS = EXERCICIOS.map(function (e) {
+    var o = ov[e.id];
+    if (!o) return e;
+    var m = Object.assign({}, e, o);
+    m.id = e.id; m.nome = e.nome;
+    m.video = Object.assign({}, e.video || {}, o.video || {});
+    EX_BANCO_IDS[e.id] = true; n++;
+    return m;
+  });
+  EXERCICIOS_MAP = {};
+  EXERCICIOS.forEach(function (e) { EXERCICIOS_MAP[e.id] = e; });
+  return n;
+}
+
+function bancoLeituraEx() {
+  try { return typeof firebase !== 'undefined' && firebase.database && typeof DB === 'function'; }
+  catch (e) { return false; }
+}
+
+/* Lê exercicios/ (leitura pública) e mescla. Falha silenciosa de propósito:
+   sem banco, o arquivo continua valendo sozinho. */
+function lerExerciciosBanco() {
+  if (!bancoLeituraEx()) return Promise.resolve(0);
+  return DB('exercicios').once('value').then(function (s) {
+    var n = mesclarExerciciosBanco(s.val() || {});
+    if (n) { renderFiltrosEx(''); renderFiltrosEx('-aluno'); renderExercicios(); }
+    return n;
+  }).catch(function () { return 0; });
 }
 
 function seloVideoEx(e) {
