@@ -13,8 +13,18 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function R(n){return 'R$ '+Number(n||0).toFixed(2).replace('.',',')}
 function DB(p){return firebase.database().ref(p)}
-function capa(p){return p.id?'img/capas/'+encodeURIComponent(p.id)+'.svg?v=11':(p.img||'img/capa-'+(C[p.categoria]?p.categoria:'qualidade')+'.svg')}
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName=='IMG'&&!t.dataset.fb&&/img\/capas\//.test(t.src)){t.dataset.fb='1';var k=t.getAttribute('data-cat');t.src='img/capa-'+(C[k]?k:'qualidade')+'.svg'}},true);
+/* Capa do programa/combo: o admin pode fixar um caminho exato em
+   produtos/{id}/img (campo "img" da aba t2 do painel); sem override, usa a
+   capa de foto gerada img/capas-foto/{id}.svg (uma por programa/combo,
+   status pendente de validação visual — ver docs/admin-routing-capas.md);
+   sem id, usa a capa da categoria. Se a foto faltar, o ouvinte de erro
+   abaixo troca pela capa SVG atual (o desenho de palito), que continua
+   existindo como fallback. */
+function capa(p){if(p.img)return p.img;return p.id?'img/capas-foto/'+encodeURIComponent(p.id)+'.svg?v=12':('img/capa-'+(C[p.categoria]?p.categoria:'qualidade')+'.svg')}
+/* Fallback de capa em 2 estágios (não apaga o placeholder):
+   1º a foto gerada que faltar vira a capa SVG do mesmo id;
+   2º a SVG que faltar vira a capa da categoria. */
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!='IMG')return;var s=t.src||'',f=t.dataset.fb||'';var m=s.match(/img\/capas-foto(-metodos|-mulheres)?\/([^\/\?]+)\.svg/);if(m&&f!=='1'&&f!=='2'){t.dataset.fb='1';t.src=(m[1]==='-metodos'?'img/capas-metodos/':'img/capas/')+decodeURIComponent(m[2])+'.svg';return}if(f!=='2'&&(/img\/capas\//.test(s)||/img\/capas-metodos\//.test(s))){t.dataset.fb='2';var k=t.getAttribute('data-cat');t.src='img/capa-'+(C[k]?k:'qualidade')+'.svg'}},true);
 function emailKey(e){return String(e||'').trim().toLowerCase().replace(/\./g,',')}
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','ref'].forEach(function(k){try{if(q.get(k))localStorage.setItem(k,q.get(k));if(localStorage.getItem(k))o[k]=localStorage.getItem(k)}catch(e){}});return o}
 function funil(t,id){try{var o=utm();o.tipo=t;o.id=id||'';o.t=Date.now();DB('funil').push(o)}catch(e){}}

@@ -49,6 +49,34 @@ document.addEventListener('DOMContentLoaded',function(){
  document.body.insertAdjacentHTML('afterbegin','<div class="shbk" id="shbk"></div><aside class="sd" id="shsd"><a class="brand" href="'+brand+'"><img src="img/logo.png?v=11" alt="Spancerski Team"></a><div class="mn">'+lab+'</div><nav>'+nav+'</nav><div class="sf">'+foot+'</div></aside><header class="tp"><button class="mb" id="shmb" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="tl" href="'+brand+'"><img src="img/logo.png?v=11" alt="Spancerski Team"></a>'+(!ADMIN&&(pg==''||pg=='index.html'||pg=='index')?'<div class="sr"><input id="shq" type="search" placeholder="Buscar programa..." aria-label="Buscar programa"></div><div class="sp"></div>':'<div class="sp"></div>')+topbtn+'</header>');
  $('shmb').onclick=function(){document.body.classList.toggle('mo')};$('shbk').onclick=function(){document.body.classList.remove('mo')};
  Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(l){l.addEventListener('click',function(ev){document.body.classList.remove('mo');var t=l.getAttribute('data-tab');if(t){ev.preventDefault();var b=document.querySelector('#tabs [data-t="'+t+'"]');if(b)b.click();Array.prototype.forEach.call(document.querySelectorAll('#shsd nav a'),function(x){x.classList.toggle('on',x===l)});window.scrollTo(0,0)}})});
+ /* Entrada do admin no menu, por papel (não por página).
+    Antes, o menu era decidido só pelo nome da página: quem entrava por
+    "Entrar / Meus treinos" com o Gmail de admin caía na Área do aluno e
+    não via nenhuma entrada para o painel — era preciso digitar admin.html
+    na mão. Agora, com o usuário logado, lemos users/{uid}/role (o próprio
+    usuário pode ler o próprio papel, pelas regras do banco) e, se for
+    'admin', injetamos "Painel do admin" no menu lateral de TODAS as
+    páginas. O aluno comum não vê nada diferente. A barreira real continua
+    sendo o /admin e as regras do banco: mostrar o botão não é segurança. */
+ function mostrarEntradaAdmin(on){
+   var ex=document.getElementById('shadmin');
+   if(ADMIN){if(ex)ex.remove();return}
+   if(on){
+     if(ex)return;
+     var nav=document.querySelector('#shsd nav');
+     if(!nav)return;
+     var a=document.createElement('a');
+     a.id='shadmin';a.href='admin.html';
+     a.innerHTML=ic.t+'<span>Painel do admin</span>';
+     nav.appendChild(a);
+   }else if(ex){ex.remove()}
+ }
+ try{
+   firebase.auth().onAuthStateChanged(function(u){
+     if(!u||!u.uid){mostrarEntradaAdmin(false);return}
+     if(typeof TS!=='undefined'&&TS.getPapel){TS.getPapel(u.uid).then(function(p){mostrarEntradaAdmin(p==='admin')}).catch(function(){mostrarEntradaAdmin(false)})}
+   });
+ }catch(e){}
  if(!ADMIN)document.body.insertAdjacentHTML('beforeend','<footer class="ft"><p><b>Spancerski Team</b> · Pagamento processado pela plataforma de checkout; este site não recebe dados de cartão.</p><p>Conteúdo educativo, sem promessa de resultado individual. Consulte um profissional de saúde antes de iniciar qualquer programa de exercícios. Você pode pedir a exclusão dos seus dados pelo WhatsApp.</p></footer>');
  try{firebase.auth().getRedirectResult().catch(function(e){say('lmsg',authMsg(e),'er')})}catch(e){}
 });
